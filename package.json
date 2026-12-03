@@ -37,6 +37,7 @@
     "mobile:build": "bun run scripts/mobile-build.mjs",
     "mobile:lan": "bun run scripts/mobile-lan.mjs",
     "mobile:sync": "bun run scripts/mobile-sync.mjs",
+    "version:sync": "bun run scripts/sync-version.mjs",
     "build:itch": "bun run scripts/build-itch.mjs",
     "verify": "bun run format:check && bun run typecheck && bun run lint && bun run test && bun run build && bun run test:smoke"
   },

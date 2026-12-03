@@ -17,6 +17,9 @@ function run(cmd, args, cwd = root) {
 
 const isCI = !!(process.env.CI || process.env.GITHUB_ACTIONS);
 
+console.log('0/4 Sync version from root package.json …');
+run('bun', ['run', 'version:sync']);
+
 console.log('1/4 Build Phaser …');
 run('bun', ['run', 'build']);
 

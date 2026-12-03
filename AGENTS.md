@@ -37,6 +37,7 @@ bun run build
 bun run test             # unit tests under src/
 bun run test:smoke       # Playwright hub + SHIFT specs → artifacts/
 bun run test:e2e         # Full Playwright suite (23 tests); CI uses this
+bun run version:sync     # root package.json → mobile + Gradle versionCode
 bun run verify           # format:check → typecheck → lint → test → build → smoke
                          # (non-mutating except build/smoke artifacts)
 # CI also: bun run build + bun check -p mobile (before Playwright)
@@ -191,5 +192,5 @@ Save version is in `SaveStore` / `CharacterSave` (v5). Mid-rift runs persist via
 
 ## Current work
 
-See [`ROADMAP.md`](ROADMAP.md) — **Now** is Version + tag (I7);
+See [`ROADMAP.md`](ROADMAP.md) — **Now** is Wire shard reroll (P1);
 feature backlog under **Later**.

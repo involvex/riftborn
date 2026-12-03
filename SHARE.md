@@ -3,6 +3,32 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (v0.2.2)
+
+### Audience
+
+Friends who want a downloadable Windows portable or Android APK without
+building from source.
+
+### Announcement
+
+Riftborn **v0.2.2** is on GitHub Releases — Windows portable EXE and
+Android APK, same hub → rift loop (8-dir heroes, co-op host URL,
+replay intro). Grab one build, play a short session, send one top
+complaint.
+
+Release: https://github.com/involvex/riftborn/releases/tag/v0.2.2
+
+### Free channels (pick one)
+
+- Discord / DM with the release link
+- GitHub release notes / README Releases badge
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+- Cold-message strangers at scale
+
 ## Share draft (Replay intro)
 
 ### Audience
