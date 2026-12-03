@@ -44,6 +44,12 @@ if (!existsSync(www)) {
   }
 }
 
+// Patch Gradle once the native tree exists (skipped earlier on CI).
+if (existsSync(join(androidDir, 'app', 'build.gradle'))) {
+  console.log('Sync version into Gradle …');
+  run('bun', ['run', 'version:sync']);
+}
+
 writeFileSync(
   join(mobile, '.env'),
   `# Release — bundled game, no LAN server\n` +

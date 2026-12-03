@@ -4,7 +4,7 @@
  * Usage: bun run version:sync
  * Bump only the root "version", then run this before tag / mobile:build.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -48,19 +48,26 @@ export function syncVersionFromRoot(repoRoot = root) {
     console.log(`mobile/package.json already ${version}`);
   }
 
-  const gradle = readFileSync(gradlePath, 'utf8');
-  const nextGradle = gradle
-    .replace(/versionCode\s+\d+/, `versionCode ${versionCode}`)
-    .replace(/versionName\s+"[^"]*"/, `versionName "${version}"`);
-  if (nextGradle === gradle) {
+  // CI clones without mobile/android (gitignored); prebuild creates it later.
+  if (!existsSync(gradlePath)) {
     console.log(
-      `Gradle already versionName "${version}" / versionCode ${versionCode}`,
+      'Skip Gradle (no mobile/android — run again after expo prebuild)',
     );
   } else {
-    writeFileSync(gradlePath, nextGradle, 'utf8');
-    console.log(
-      `Gradle → versionName "${version}" / versionCode ${versionCode}`,
-    );
+    const gradle = readFileSync(gradlePath, 'utf8');
+    const nextGradle = gradle
+      .replace(/versionCode\s+\d+/, `versionCode ${versionCode}`)
+      .replace(/versionName\s+"[^"]*"/, `versionName "${version}"`);
+    if (nextGradle === gradle) {
+      console.log(
+        `Gradle already versionName "${version}" / versionCode ${versionCode}`,
+      );
+    } else {
+      writeFileSync(gradlePath, nextGradle, 'utf8');
+      console.log(
+        `Gradle → versionName "${version}" / versionCode ${versionCode}`,
+      );
+    }
   }
 
   console.log(
