@@ -17,6 +17,9 @@ function run(cmd, args, cwd = root) {
 
 const isCI = !!(process.env.CI || process.env.GITHUB_ACTIONS);
 
+console.log('0/4 Sync version from root package.json …');
+run('bun', ['run', 'version:sync']);
+
 console.log('1/4 Build Phaser …');
 run('bun', ['run', 'build']);
 
@@ -39,6 +42,12 @@ if (!existsSync(www)) {
     );
     process.exit(1);
   }
+}
+
+// Patch Gradle once the native tree exists (skipped earlier on CI).
+if (existsSync(join(androidDir, 'app', 'build.gradle'))) {
+  console.log('Sync version into Gradle …');
+  run('bun', ['run', 'version:sync']);
 }
 
 writeFileSync(

@@ -1,11 +1,29 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 /** @type {import('expo/config').ExpoConfig} */
 const bundled = process.env.EXPO_PUBLIC_GAME_BUNDLE === '1';
 const gameUrl = process.env.EXPO_PUBLIC_GAME_URL?.trim() || '';
 
+const pkg = JSON.parse(
+  readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), 'package.json'),
+    'utf8',
+  ),
+);
+
+/** @param {string} version */
+function versionCodeFromSemver(version) {
+  const m = /^(\d+)\.(\d+)\.(\d+)/.exec(version);
+  if (!m) return 1;
+  return Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+}
+
 export default {
   name: 'Riftborn',
   slug: 'riftborn',
-  version: '0.2.0',
+  version: pkg.version,
   orientation: 'default',
   icon: './assets/icon.png',
   userInterfaceStyle: 'dark',
@@ -26,6 +44,7 @@ export default {
   },
   android: {
     package: 'dev.riftborn.mobile',
+    versionCode: versionCodeFromSemver(pkg.version),
     usesCleartextTraffic: true,
     adaptiveIcon: {
       backgroundColor: '#0e1218',

@@ -2,13 +2,26 @@
 
 ## Creating a release
 
-You can create a release in two ways:
+**One version source:** root [`package.json`](../package.json) `version`.
+Before tagging, bump that field and sync mobile + Gradle:
+
+```bash
+# edit package.json "version" first, then:
+bun run version:sync
+```
+
+That writes `mobile/package.json`, Expo `app.config.js` (reads the mobile
+package), and `mobile/android/app/build.gradle` (`versionName` +
+`versionCode` = major×10000 + minor×100 + patch). `mobile:build` runs
+`version:sync` automatically.
+
+You can create a GitHub Release in two ways:
 
 ### Option 1: Push a git tag
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.2
+git push origin v0.2.2
 ```
 
 ### Option 2: Manual workflow dispatch

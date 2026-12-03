@@ -77,16 +77,17 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **Full e2e suite (I3)** — `bun run test:e2e` runs all 23 Playwright tests; CI uses full suite; screenshots assert non-blank canvas via `e2e/canvasShot.ts`
 - **Co-op host URL (I4)** — Pause → Co-op edits/persists `coopHostUrl`; server drops unused enemy/node broadcasts; hub seed aligned to **42**; LAN URL in `coop-port.json`
 - **CI build + mobile (I5)** — CI already runs `bun run build` + `bun check -p mobile`; confirmed green locally (prod bundle + Expo shell types)
+- **Version + tag (I7)** — `bun run version:sync` (root → mobile/Gradle); `versionCode` 202; `v0.2.2` tag fires `release.yml`
 
 ## Now
 
 Post-Store feature track. One unchecked slice at a time (`/ship`).
 
-| #   | Slice                  | Why it matters                                    | Done when                                                                              |
-| --- | ---------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| ☐   | **Version + tag (I7)** | Root 0.2.2 / mobile 0.2.0 / Gradle code 1; no tag | One version source (root → mobile/Gradle) and a `v0.2.2` tag so `release.yml` can fire |
+| #   | Slice                      | Why it matters                            | Done when                                                                                     |
+| --- | -------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
+| ☐   | **Wire shard reroll (P1)** | `AffixReroll` is complete but unreachable | "Reroll · 1 shard" button on selected gear in bag; shards spent, affixes rolled, save + toast |
 
-Next `/ship` takes I7. Player-facing quick wins stay under **Next**.
+Next `/ship` takes P1. Remaining player-facing quick wins stay under **Next**.
 
 ## Next — verification & infra
 
@@ -100,7 +101,7 @@ Keep the green gate honest; these are one-session slices, no new frameworks.
 | ✓   | **Co-op host URL**      | `ws://127.0.0.1` fails on remote devices          | Shipped: Pause → Co-op URL + seed 42 + no unused enemy/node broadcast                  |
 | ✓   | **CI build + mobile**   | CI never bundled prod or checked the APK shell    | Shipped: CI `build` + `bun check -p mobile`; verified green                            |
 | ✓   | **Replay intro**        | Intro cannot be reopened by a player              | Shipped: Settings → Replay intro via `resetIntroProgress` + `ui:showTutorial`          |
-| I7  | **Version + tag**       | Root 0.2.2 / mobile 0.2.0 / Gradle code 1; no tag | One version source (root → mobile/Gradle) and a `v0.2.2` tag so `release.yml` can fire |
+| ✓   | **Version + tag**       | Root 0.2.2 / mobile 0.2.0 / Gradle code 1; no tag | Shipped: `version:sync` + `v0.2.2` tag → `release.yml` EXE/APK                         |
 
 ## Next — player-facing quick wins
 
@@ -234,6 +235,7 @@ or an external decision.
 
 ### Content & chase
 
+- **Share v0.2.2:** free announcement draft in `SHARE.md` (GitHub portable EXE + APK)
 - **Share Replay intro:** free note in `SHARE.md` (Esc → Settings → Replay intro)
 - **Share hero 8-dir:** free announcement draft in `SHARE.md` (turn-in-place reads as real facings)
 - **Hero facing walk paint** — non-SE rows still bob from idle; optional painted walk cycles per facing
