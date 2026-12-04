@@ -447,6 +447,7 @@ export class UIScene extends Phaser.Scene {
           ruleName?: string;
           biomeName?: string;
           championAlive?: boolean;
+          pressureLabel?: string | null;
         };
         if (!d.active) {
           this.riftHud.hide();
@@ -462,6 +463,7 @@ export class UIScene extends Phaser.Scene {
           d.ruleName,
           d.biomeName,
           !!d.championAlive,
+          d.pressureLabel ?? null,
         );
       }),
       gameEvents.on('ui:dismissSummary', () => {

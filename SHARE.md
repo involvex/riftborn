@@ -3,6 +3,28 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (pressure HUD)
+
+### Audience
+
+Friends playing post-50 runs who felt pressure scaling was hidden.
+
+### Announcement
+
+Rift pressure is now visible while you play and on clear: the rift HUD
+shows `P#`, and the return card includes `Pressure P#` plus run time.
+Push past cap, clear a few runs, and tell me if the pressure readout
+feels clear enough without extra UI noise.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (shard reroll)
 
 ### Audience

@@ -64,6 +64,8 @@ export function riftHudLabel(opts: {
   phase: 'fill' | 'boss' | 'exit';
   modName?: string;
   ruleName?: string;
+  /** Optional post-cap pressure marker, e.g. P3. */
+  pressureLabel?: string | null;
   /** Optional spur champion still alive. */
   championAlive?: boolean;
 }): string {
@@ -71,8 +73,9 @@ export function riftHudLabel(opts: {
   const mod =
     opts.modName && opts.modName !== 'Calm Rift' ? shortMod(opts.modName) : '';
   const rule = opts.ruleName ? shortRule(opts.ruleName) : '';
+  const pressure = opts.pressureLabel?.trim() ?? '';
   const elite = opts.championAlive ? 'Elite' : '';
-  const tail = [mod, rule, elite].filter(Boolean);
+  const tail = [pressure, mod, rule, elite].filter(Boolean);
   if (opts.phase === 'boss') return [head, 'Boss', ...tail].join('\n');
   if (opts.phase === 'exit') return [head, 'Exit', ...tail].join('\n');
   return [head, `${opts.kills}/${opts.goal}`, ...tail].join('\n');

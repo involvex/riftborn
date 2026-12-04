@@ -104,6 +104,7 @@ export class RiftProgressHud {
     ruleName?: string,
     biomeName?: string,
     championAlive = false,
+    pressureLabel?: string | null,
   ): void {
     const ratio = goal <= 0 ? 1 : Phaser.Math.Clamp(kills / goal, 0, 1);
     this.lastRatio = phase === 'fill' ? ratio : 1;
@@ -123,6 +124,7 @@ export class RiftProgressHud {
         phase,
         modName,
         ruleName,
+        pressureLabel,
         championAlive,
       }),
     );

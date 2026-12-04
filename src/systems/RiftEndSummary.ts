@@ -4,7 +4,11 @@ import {
   formatCompareDelta,
   summarizeCompare,
 } from './GearCompare';
-import { clampPressureStep, pressureMults } from './RiftPressure';
+import {
+  clampPressureStep,
+  pressureHudLabel,
+  pressureMults,
+} from './RiftPressure';
 
 export type RiftEndKind = 'clear' | 'abandon' | 'death';
 
@@ -136,6 +140,8 @@ export function riftEndLines(raw: Partial<RiftEndFacts>): { text: string }[] {
     lines.push({ text: `Kills ${facts.kills}${goal}` });
     const spur = championEndLine(facts.championStatus, facts.championLootName);
     if (spur) lines.push({ text: spur });
+    const pressure = pressureHudLabel(facts.pressureStep);
+    if (pressure) lines.push({ text: `Pressure ${pressure}` });
   } else {
     lines.push({ text: `Level ${facts.level}` });
     lines.push({ text: `Kills this life: ${facts.kills}` });
@@ -166,6 +172,11 @@ export function riftEndLines(raw: Partial<RiftEndFacts>): { text: string }[] {
   if (facts.gearLine) lines.push({ text: facts.gearLine });
   if (facts.lootLeftBehind && facts.kind !== 'death') {
     lines.push({ text: 'Ground loot left behind' });
+  }
+  if (facts.kind === 'clear' && (facts.playTimeSec ?? 0) > 0) {
+    lines.push({
+      text: `Run time: ${formatPlayTime(facts.playTimeSec ?? 0)}`,
+    });
   }
   if (facts.kind === 'death' && (facts.playTimeSec ?? 0) > 0) {
     lines.push({

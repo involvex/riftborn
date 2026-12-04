@@ -71,9 +71,11 @@ describe('RiftGoalCopy', () => {
       phase: 'boss',
       modName: 'Dense Packs',
       ruleName: 'Relentless Tide',
+      pressureLabel: 'P4',
     });
     expect(text).toContain('Crypt D4');
     expect(text).toContain('Boss');
+    expect(text).toContain('P4');
     expect(text).toContain('Dense');
     expect(text).toContain('Relent');
   });
