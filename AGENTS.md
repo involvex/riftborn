@@ -192,5 +192,5 @@ Save version is in `SaveStore` / `CharacterSave` (v5). Mid-rift runs persist via
 
 ## Current work
 
-See [`ROADMAP.md`](ROADMAP.md) — **Now** is Wire shard reroll (P1);
+See [`ROADMAP.md`](ROADMAP.md) — **Now** is `P#` pressure HUD (P2);
 feature backlog under **Later**.

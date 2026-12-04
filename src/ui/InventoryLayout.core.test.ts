@@ -52,6 +52,33 @@ function assertNoOverlaps(layout: InventoryLayout): void {
   }
 }
 
+/** Reroll lives inside detail — check containment + no clash with bag chrome. */
+function assertRerollBtn(layout: InventoryLayout): void {
+  const btn = layout.rerollBtn;
+  const d = layout.detail;
+  expect(btn.w).toBeGreaterThan(60);
+  expect(btn.h).toBeGreaterThan(16);
+  expect(btn.x >= d.x - 0.01, 'rerollBtn left of detail').toBe(true);
+  expect(btn.y >= d.y - 0.01, 'rerollBtn above detail').toBe(true);
+  expect(btn.x + btn.w <= d.x + d.w + 0.01, 'rerollBtn past detail right').toBe(
+    true,
+  );
+  expect(
+    btn.y + btn.h <= d.y + d.h + 0.01,
+    'rerollBtn past detail bottom',
+  ).toBe(true);
+  expect(rectsOverlap(btn, layout.bagGrid), 'rerollBtn overlaps bagGrid').toBe(
+    false,
+  );
+  expect(rectsOverlap(btn, layout.sortBtn), 'rerollBtn overlaps sortBtn').toBe(
+    false,
+  );
+  expect(
+    rectsOverlap(btn, layout.equipment),
+    'rerollBtn overlaps equipment',
+  ).toBe(false);
+}
+
 const VIEWPORTS = [
   { w: 1024, h: 473, touch: true },
   { w: 1280, h: 720, touch: true },
@@ -82,6 +109,7 @@ describe('scaleInventoryLayout', () => {
     const layout = scaleInventoryLayout(css, 0.65);
     assertInsidePanel(layout);
     assertNoOverlaps(layout);
+    assertRerollBtn(layout);
     expect(layout.detailBeside).toBe(true);
     expect(layout.visibleRows).toBe(css.visibleRows);
     expect(layout.sortBtn.y + layout.sortBtn.h).toBeLessThanOrEqual(
@@ -113,6 +141,7 @@ describe('computeInventoryLayout', () => {
       expect(layout.panel.h).toBe(panelH);
       assertInsidePanel(layout);
       assertNoOverlaps(layout);
+      assertRerollBtn(layout);
 
       if (vp.touch) {
         // M2b: phone bag cells stay ≥44px and use free bag width.
@@ -196,6 +225,7 @@ describe('computeInventoryLayout', () => {
     });
     assertInsidePanel(layout);
     assertNoOverlaps(layout);
+    assertRerollBtn(layout);
     expect(layout.cellSize).toBeGreaterThanOrEqual(44);
     expect(layout.visibleRows).toBeGreaterThanOrEqual(2);
     expect(layout.detailBeside || layout.scrollable).toBe(true);
@@ -212,6 +242,7 @@ describe('computeInventoryLayout', () => {
       showCloseX: true,
     });
     assertNoOverlaps(layout);
+    assertRerollBtn(layout);
     expect(layout.detailBeside).toBe(true);
     expect(layout.cellSize).toBeGreaterThanOrEqual(44);
     const usedW = layout.cellSize * 8 + layout.bagGap * 7;

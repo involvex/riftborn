@@ -3,6 +3,28 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (shard reroll)
+
+### Audience
+
+Friends who clear rifts and sit on magic+ gear with awkward affixes.
+
+### Announcement
+
+Bag gear can spend a Rift Shard to reroll affixes (I → select a
+magic+ piece → **Reroll · 1 shard**). Keeps the slot and rarity;
+common gear and empty shards are blocked with a toast. Earn shards
+from rift clears, then chase a better roll without leaving town.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (v0.2.2)
 
 ### Audience

@@ -7,6 +7,9 @@ import { rollAffixesOnto } from './ItemGen';
 
 export const REROLL_SHARD_COST = 1;
 
+/** Bag detail button label — keep in sync with UI. */
+export const REROLL_BUTTON_LABEL = `Reroll · ${REROLL_SHARD_COST} shard`;
+
 export function canRerollAffixes(
   inventory: InventorySystem,
   item: GearInstance | null | undefined,
