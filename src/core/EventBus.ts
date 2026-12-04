@@ -70,6 +70,8 @@ export const Events = {
   SKILL_CHANGED: 'skill:changed',
   SKILL_CAST: 'skill:cast',
   RIFT_PROGRESS: 'rift:progress',
+  /** Living rift boss HP for the top strip — `{ active, name?, hp?, maxHp? }`. */
+  BOSS_HP: 'rift:bossHp',
   BOUNTY_CHANGED: 'bounty:changed',
   BOUNTY_COMPLETE: 'bounty:complete',
   /** Player (or boss) changed ash/shadow layer. */

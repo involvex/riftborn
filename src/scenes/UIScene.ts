@@ -41,6 +41,7 @@ import { gameState } from '../systems/GameState';
 import { AbilityBar } from '../ui/AbilityBar';
 import { HudBars } from '../ui/HudBars';
 import { InventoryPanel } from '../ui/InventoryPanel';
+import { BossHpHud } from '../ui/BossHpHud';
 import { RiftProgressHud } from '../ui/RiftProgressHud';
 import { ShiftHud } from '../ui/ShiftHud';
 import { ShopPanel } from '../ui/ShopPanel';
@@ -118,6 +119,7 @@ export class UIScene extends Phaser.Scene {
   private skillPanel!: SkillTreePanel;
   private abilityBar!: AbilityBar;
   private riftHud!: RiftProgressHud;
+  private bossHpHud!: BossHpHud;
   private miniMap!: MiniMap;
   private mapOverlay!: MapOverlay;
   private tutorial!: TutorialOverlay;
@@ -190,6 +192,7 @@ export class UIScene extends Phaser.Scene {
     this.skillPanel = new SkillTreePanel(this);
     this.abilityBar = new AbilityBar(this);
     this.riftHud = new RiftProgressHud(this);
+    this.bossHpHud = new BossHpHud(this);
     new ShiftHud(this);
     this.miniMap = new MiniMap(this);
     this.mapOverlay = new MapOverlay(this);
@@ -376,7 +379,25 @@ export class UIScene extends Phaser.Scene {
       }),
       gameEvents.on(Events.RIFT_CLEARED, () => {
         this.riftHud.hide();
+        this.bossHpHud.hide();
         this.refresh();
+      }),
+      gameEvents.on(Events.BOSS_HP, (p) => {
+        const d = p as {
+          active?: boolean;
+          name?: string;
+          hp?: number;
+          maxHp?: number;
+        };
+        if (!d.active) {
+          this.bossHpHud.hide();
+          return;
+        }
+        this.bossHpHud.show({
+          name: d.name ?? 'Boss',
+          hp: d.hp ?? 0,
+          maxHp: d.maxHp ?? 1,
+        });
       }),
       gameEvents.on(Events.RIFT_END_SUMMARY, (p) => {
         const facts = normalizeRiftEnd(p as Partial<RiftEndFacts>);
@@ -633,6 +654,7 @@ export class UIScene extends Phaser.Scene {
       this.abilityBar.layout();
       this.miniMap.layout();
       this.riftHud.layout();
+      this.bossHpHud.layout();
       this.fpsHud.layout();
       this.layoutCharPanel();
       this.layoutMenuPanel();

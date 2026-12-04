@@ -3,6 +3,28 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (Boss HP strip)
+
+### Audience
+
+Friends who lose track of Rift Lord HP mid-fight.
+
+### Announcement
+
+Boss fights now show a top strip with the boss name and HP% while the
+Rift Lord is alive. It clears when the boss dies or you leave the rift —
+no extra HUD noise in town or during the kill quota. Push a rift, fight
+the lord, and tell me if the bar stays readable on phone and desktop.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (pressure HUD)
 
 ### Audience

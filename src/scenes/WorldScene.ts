@@ -451,6 +451,7 @@ export class WorldScene extends Phaser.Scene {
           alive: e.alive,
           hp: e.hp,
           maxHp: e.maxHp,
+          isBoss: e.isBoss,
         })),
         pois: this.wildernessPois.map((p) => ({
           id: p.id,
@@ -3138,6 +3139,7 @@ export class WorldScene extends Phaser.Scene {
           };
           this.triggerCombatShake(basicAttackShakeKind(juice));
           this.triggerHitstop(basicAttackHitstopKind(juice));
+          this.emitBossHp();
         }
         if (netClient.connected) {
           netClient.sendInput({
@@ -3552,6 +3554,7 @@ export class WorldScene extends Phaser.Scene {
   private emitRiftProgress(): void {
     if (!gameState.inRift) {
       gameEvents.emit(Events.RIFT_PROGRESS, { active: false });
+      this.emitBossHp();
       return;
     }
     const phase = this.riftBossDead
@@ -3570,6 +3573,31 @@ export class WorldScene extends Phaser.Scene {
       biomeName: this.dungeon?.biome.name,
       championAlive: this.championStillAlive(),
       pressureLabel: pressureHudLabel(gameState.pressureStep),
+    });
+    this.emitBossHp();
+  }
+
+  /** Top strip for the living Rift Lord — hide on death / hub. */
+  private emitBossHp(): void {
+    if (!gameState.inRift || this.riftBossDead || !this.riftBossSpawned) {
+      gameEvents.emit(Events.BOSS_HP, { active: false });
+      return;
+    }
+    const boss = this.enemies.find(
+      (e) =>
+        e.alive &&
+        e.hp > 0 &&
+        (this.riftBossId !== null ? e.id === this.riftBossId : e.isBoss),
+    );
+    if (!boss) {
+      gameEvents.emit(Events.BOSS_HP, { active: false });
+      return;
+    }
+    gameEvents.emit(Events.BOSS_HP, {
+      active: true,
+      name: boss.def.name,
+      hp: boss.hp,
+      maxHp: boss.maxHp,
     });
   }
 
@@ -3827,6 +3855,7 @@ export class WorldScene extends Phaser.Scene {
       }
       return;
     }
+    this.emitBossHp();
     audioBus.skill();
     if (result.vfx && result.origin) {
       const classId = gameState.progression.classId as CharacterClassId;
@@ -4371,6 +4400,7 @@ export class WorldScene extends Phaser.Scene {
       playCombatBurst(this, enemy.worldX, enemy.worldY, 'burn');
       if (enemy.applyDamage(dmg, isCombatCrit(dmg))) this.onEnemyKilled(enemy);
     }
+    this.emitBossHp();
     this.safeCameraFlash(80, 110, 160, 200);
   }
 
