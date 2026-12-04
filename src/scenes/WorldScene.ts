@@ -44,7 +44,11 @@ import {
   namedAffixTargets,
 } from '../systems/GearSkillAffix';
 import { gameState } from '../systems/GameState';
-import { applyPressureToRule, nextPressureStep } from '../systems/RiftPressure';
+import {
+  applyPressureToRule,
+  nextPressureStep,
+  pressureHudLabel,
+} from '../systems/RiftPressure';
 import {
   ASSIST_RANGE,
   directionTo,
@@ -3565,6 +3569,7 @@ export class WorldScene extends Phaser.Scene {
       ruleName: this.depthRule.id === 'none' ? undefined : this.depthRule.name,
       biomeName: this.dungeon?.biome.name,
       championAlive: this.championStillAlive(),
+      pressureLabel: pressureHudLabel(gameState.pressureStep),
     });
   }
 

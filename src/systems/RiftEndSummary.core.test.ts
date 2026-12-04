@@ -76,7 +76,8 @@ describe('riftEndLines', () => {
       level: 6,
       gold: 40,
       shards: 2,
-      pressureStep: 0,
+      pressureStep: 3,
+      playTimeSec: 125,
       gearLine: 'Upgrade · magic Ash Blade · DMG +4',
     }).map((l) => l.text);
     expect(riftEndTitle(normalizeRiftEnd({ kind: 'clear' }))).toBe(
@@ -86,7 +87,9 @@ describe('riftEndLines', () => {
     expect(lines[0]).toContain('D3');
     expect(lines).toContain('Dense Packs');
     expect(lines).toContain('Kills 12/15');
-    expect(lines).toContain('+50 XP · +20g · +1 shards');
+    expect(lines).toContain('Pressure P3');
+    expect(lines).toContain('+65 XP · +44g · +1 shards');
+    expect(lines).toContain('Run time: 2:05');
     expect(lines.some((l) => l.startsWith('Upgrade ·'))).toBe(true);
     expect(lines.some((l) => l.startsWith('Elite'))).toBe(false);
   });
