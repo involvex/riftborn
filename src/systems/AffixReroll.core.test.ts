@@ -3,6 +3,7 @@ import { InventorySystem } from './InventorySystem';
 import {
   canRerollAffixes,
   rerollGearAffixes,
+  REROLL_BUTTON_LABEL,
   REROLL_SHARD_COST,
 } from './AffixReroll';
 import type { GearInstance } from '../types/game';
@@ -30,6 +31,10 @@ function rareBlade(): GearInstance {
 }
 
 describe('AffixReroll', () => {
+  test('button label matches cost', () => {
+    expect(REROLL_BUTTON_LABEL).toBe('Reroll · 1 shard');
+  });
+
   test('requires a shard and non-common gear', () => {
     const inv = new InventorySystem();
     const gear = rareBlade();

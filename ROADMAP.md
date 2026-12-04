@@ -78,16 +78,17 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **Co-op host URL (I4)** — Pause → Co-op edits/persists `coopHostUrl`; server drops unused enemy/node broadcasts; hub seed aligned to **42**; LAN URL in `coop-port.json`
 - **CI build + mobile (I5)** — CI already runs `bun run build` + `bun check -p mobile`; confirmed green locally (prod bundle + Expo shell types)
 - **Version + tag (I7)** — `bun run version:sync` (root → mobile/Gradle); `versionCode` 202; `v0.2.2` tag fires `release.yml`
+- **Wire shard reroll (P1)** — bag detail **Reroll · 1 shard** on selected gear; spends `rift_shard`, rolls affixes, save + toast
 
 ## Now
 
 Post-Store feature track. One unchecked slice at a time (`/ship`).
 
-| #   | Slice                      | Why it matters                            | Done when                                                                                     |
-| --- | -------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
-| ☐   | **Wire shard reroll (P1)** | `AffixReroll` is complete but unreachable | "Reroll · 1 shard" button on selected gear in bag; shards spent, affixes rolled, save + toast |
+| #   | Slice                      | Why it matters                               | Done when                                                   |
+| --- | -------------------------- | -------------------------------------------- | ----------------------------------------------------------- |
+| ☐   | **`P#` pressure HUD (P2)** | Pressure changes difficulty but is invisible | `pressureHudLabel` on rift HUD + clear card (with run time) |
 
-Next `/ship` takes P1. Remaining player-facing quick wins stay under **Next**.
+Next `/ship` takes P2. Remaining player-facing quick wins stay under **Next**.
 
 ## Next — verification & infra
 
@@ -107,18 +108,18 @@ Keep the green gate honest; these are one-session slices, no new frameworks.
 
 All extend existing systems; each lands with a pure helper + unit test and, where visual, a touch screenshot.
 
-| #   | Slice                   | Why it matters                               | Done when                                                                                     |
-| --- | ----------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| P1  | **Wire shard reroll**   | `AffixReroll` is complete but unreachable    | "Reroll · 1 shard" button on selected gear in bag; shards spent, affixes rolled, save + toast |
-| P2  | **`P#` pressure HUD**   | Pressure changes difficulty but is invisible | `pressureHudLabel` shown on rift HUD + clear card (with run time)                             |
-| P3  | **Boss HP strip**       | Boss fight has no readable HP bar            | Boss name + HP% bar in HUD, hidden on death/exit; `isBoss` added to debug snapshot            |
-| P4  | **Bag filter chips**    | 48 slots with no quick rarity view           | All / Gear / Mats / Magic+ / Set chips + rarity sort; touch-safe cells                        |
-| P5  | **Auto-sell threshold** | Junk toggle is all-or-nothing                | Off / Common / Magic+ setting, migrating the old boolean                                      |
-| P6  | **Save export/import**  | Local-only saves have no backup              | JSON download/upload with `migrateCharacterSave` validation + overwrite confirm               |
-| P7  | **Show FPS toggle**     | FPS readout is always on                     | Setting defaults Off, persists, reachable in Settings                                         |
-| P8  | **Hotkeys reset bug**   | Reset wipes _all_ settings, not just keys    | Hotkeys page resets only `hotkeys` via partial save + unit test                               |
-| P9  | **Music fallback**      | SFX have WebAudio fallback, music does not   | Music still plays (or degrades cleanly) when the Phaser cache misses                          |
-| P10 | **Gate debug API**      | Cheat hooks ship to every player             | `installRiftbornDebug` only under `import.meta.env.DEV` or `?smoke=1`; smoke still works      |
+| #   | Slice                   | Why it matters                               | Done when                                                                                |
+| --- | ----------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| ✓   | **Wire shard reroll**   | `AffixReroll` is complete but unreachable    | Shipped: bag "Reroll · 1 shard"; spend + roll + save + toast                             |
+| P2  | **`P#` pressure HUD**   | Pressure changes difficulty but is invisible | `pressureHudLabel` shown on rift HUD + clear card (with run time)                        |
+| P3  | **Boss HP strip**       | Boss fight has no readable HP bar            | Boss name + HP% bar in HUD, hidden on death/exit; `isBoss` added to debug snapshot       |
+| P4  | **Bag filter chips**    | 48 slots with no quick rarity view           | All / Gear / Mats / Magic+ / Set chips + rarity sort; touch-safe cells                   |
+| P5  | **Auto-sell threshold** | Junk toggle is all-or-nothing                | Off / Common / Magic+ setting, migrating the old boolean                                 |
+| P6  | **Save export/import**  | Local-only saves have no backup              | JSON download/upload with `migrateCharacterSave` validation + overwrite confirm          |
+| P7  | **Show FPS toggle**     | FPS readout is always on                     | Setting defaults Off, persists, reachable in Settings                                    |
+| P8  | **Hotkeys reset bug**   | Reset wipes _all_ settings, not just keys    | Hotkeys page resets only `hotkeys` via partial save + unit test                          |
+| P9  | **Music fallback**      | SFX have WebAudio fallback, music does not   | Music still plays (or degrades cleanly) when the Phaser cache misses                     |
+| P10 | **Gate debug API**      | Cheat hooks ship to every player             | `installRiftbornDebug` only under `import.meta.env.DEV` or `?smoke=1`; smoke still works |
 
 Skip inventing new frameworks — extend `WorldArt` / `WorldScene` / `Npc` /
 `LootChest` / `public/assets/props/`.
@@ -235,6 +236,7 @@ or an external decision.
 
 ### Content & chase
 
+- **Share shard reroll:** free note in `SHARE.md` (I → select gear → Reroll · 1 shard)
 - **Share v0.2.2:** free announcement draft in `SHARE.md` (GitHub portable EXE + APK)
 - **Share Replay intro:** free note in `SHARE.md` (Esc → Settings → Replay intro)
 - **Share hero 8-dir:** free announcement draft in `SHARE.md` (turn-in-place reads as real facings)

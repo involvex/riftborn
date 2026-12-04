@@ -9,6 +9,12 @@ import {
 import { Events, gameEvents } from '../core/EventBus';
 import { getItemDef } from '../systems/InventorySystem';
 import { gameState } from '../systems/GameState';
+import {
+  canRerollAffixes,
+  rerollGearAffixes,
+  REROLL_BUTTON_LABEL,
+  REROLL_SHARD_COST,
+} from '../systems/AffixReroll';
 import { getRiftElixirDef, isRiftElixirId } from '../systems/RiftElixir';
 import { addSlotIcon } from '../render/ItemIcons';
 import type { EquipmentSlots, InventorySlot } from '../types/save';
@@ -45,6 +51,7 @@ export class InventoryPanel {
   private eqRoot: Phaser.GameObjects.Container;
   private detailRoot: Phaser.GameObjects.Container;
   private hintRoot: Phaser.GameObjects.Container;
+  private rerollRoot: Phaser.GameObjects.Container;
   private detailBg!: Phaser.GameObjects.Rectangle;
   private title!: Phaser.GameObjects.Text;
   private bg!: Phaser.GameObjects.Rectangle;
@@ -92,6 +99,7 @@ export class InventoryPanel {
     this.detailBg.setStrokeStyle(1, 0x3a4a5a, 0.8);
     this.detailRoot = scene.add.container(0, 0);
     this.hintRoot = scene.add.container(0, 0);
+    this.rerollRoot = scene.add.container(0, 0);
     this.eqRoot = scene.add.container(0, 0);
     this.gridRoot = scene.add.container(0, 0);
     this.bagCellsRoot = scene.add.container(0, 0);
@@ -114,6 +122,7 @@ export class InventoryPanel {
       this.gridRoot,
       this.detailBg,
       this.detailRoot,
+      this.rerollRoot,
       this.closeBtn,
     ]);
     this.dismiss = attachOverlayDismiss(scene, this.root, () => this.hide());
@@ -259,12 +268,30 @@ export class InventoryPanel {
     this.setDetailLines([{ text, color }]);
   }
 
+  private selectedBagGear(): GearInstance | null {
+    if (this.selectedIndex === null) return null;
+    const slot = gameState.inventory.slots[this.selectedIndex];
+    if (!slot || slot.kind !== 'gear') return null;
+    return slot.item;
+  }
+
   private setDetailLines(lines: TooltipLine[]): void {
     this.detailRoot.removeAll(true);
     const layout = this.lastLayout;
-    const maxW = layout ? Math.max(40, layout.detail.w - 16) : this.panelW - 56;
-    const maxH = layout ? Math.max(24, layout.detail.h - 12) : 72;
+    const gear = this.selectedBagGear();
+    const reserveReroll =
+      gear && layout ? layout.rerollBtn.h + (layout.detailBeside ? 10 : 4) : 0;
+    let maxW = layout ? Math.max(40, layout.detail.w - 16) : this.panelW - 56;
+    // Stacked detail: button sits on the right — leave that column free.
+    const stackBesideBtn = !!(gear && layout && !layout.detailBeside);
+    if (stackBesideBtn && layout) {
+      maxW = Math.max(40, layout.detail.w - layout.rerollBtn.w - 20);
+    }
+    const maxH = layout
+      ? Math.max(24, layout.detail.h - 12 - reserveReroll)
+      : 72;
     const touch = shouldShowTouchControls();
+    const leftAlign = !!(layout?.detailBeside || stackBesideBtn);
     let y = 0;
     const maxLines = layout?.detailBeside ? (touch ? 8 : 10) : touch ? 4 : 6;
     for (const line of lines.slice(0, maxLines)) {
@@ -274,13 +301,14 @@ export class InventoryPanel {
           fontFamily: UI_FONT,
           fontSize: this.fontPx(touch ? 12 : 13),
           color: line.color,
-          align: layout?.detailBeside ? 'left' : 'center',
+          align: leftAlign ? 'left' : 'center',
           resolution: 2,
           wordWrap: { width: maxW },
         })
-        .setOrigin(layout?.detailBeside ? 0 : 0.5, 0);
-      if (layout?.detailBeside) {
-        t.setX(-maxW / 2);
+        .setOrigin(leftAlign ? 0 : 0.5, 0);
+      if (leftAlign) {
+        // detailRoot is centered on the detail band; shift to its left edge.
+        t.setX(-(layout ? layout.detail.w / 2 - 8 : maxW / 2));
       }
       // Clip lines that would spill past the detail box.
       if (y + t.height > maxH) {
@@ -316,6 +344,7 @@ export class InventoryPanel {
     this.eqRoot.removeAll(true);
     this.gridRoot.removeAll(true);
     this.hintRoot.removeAll(true);
+    this.rerollRoot.removeAll(true);
     this.bagCellsRoot = this.scene.add.container(0, 0);
     this.eqDropZones = [];
 
@@ -685,6 +714,57 @@ export class InventoryPanel {
         this.bagCellsRoot.add(contents);
       }
     }
+
+    this.drawRerollButton(layout, touch);
+  }
+
+  private drawRerollButton(layout: InventoryLayout, touch: boolean): void {
+    const gear = this.selectedBagGear();
+    if (!gear) return;
+    const btn = layout.rerollBtn;
+    const pos = this.local(btn.x + btn.w / 2, btn.y + btn.h / 2);
+    this.rerollRoot.setPosition(0, 0);
+    const gate = canRerollAffixes(gameState.inventory, gear);
+    const fill = gate.ok ? 0xd0b070 : 0x3a4550;
+    const labelColor = gate.ok ? '#0a0c10' : '#8a9aaa';
+    const bg = this.scene.add
+      .rectangle(pos.x, pos.y, btn.w, btn.h, fill)
+      .setInteractive({ useHandCursor: true });
+    if (!gate.ok) bg.setAlpha(0.85);
+    const label = this.scene.add
+      .text(pos.x, pos.y, REROLL_BUTTON_LABEL, {
+        fontFamily: UI_FONT,
+        fontSize: this.fontPx(touch ? 12 : 11),
+        color: labelColor,
+        resolution: 2,
+      })
+      .setOrigin(0.5);
+    bg.on('pointerup', () => this.onRerollClick());
+    this.rerollRoot.add([bg, label]);
+  }
+
+  private onRerollClick(): void {
+    const gear = this.selectedBagGear();
+    if (!gear) return;
+    audioBus.uiClick();
+    const result = rerollGearAffixes(gameState.inventory, gear);
+    if (!result.ok) {
+      this.setDetailPlain(result.reason, '#e07070');
+      gameEvents.emit('ui:toast', { text: result.reason });
+      this.refresh();
+      return;
+    }
+    gameState.persist();
+    audioBus.open();
+    const toast = `Rerolled ${result.gear.name} · ${REROLL_SHARD_COST} shard`;
+    this.showGearTooltip(
+      result.gear,
+      shouldShowTouchControls()
+        ? 'Double-tap to equip'
+        : 'Double-click to equip',
+    );
+    gameEvents.emit('ui:toast', { text: toast });
+    this.refresh();
   }
 
   private beginItemDrag(slot: InventorySlot, x: number, y: number): void {

@@ -24,6 +24,11 @@ export type InventoryLayout = {
   sortBtn: Rect;
   bagGrid: Rect;
   detail: Rect;
+  /**
+   * Affix reroll control — sits inside `detail` (bottom strip when
+   * beside; right side when stacked). Panel draws it only for selected gear.
+   */
+  rerollBtn: Rect;
   close: Rect | null;
   cellSize: number;
   visibleRows: number;
@@ -308,6 +313,33 @@ export function computeInventoryLayout(
   const eqIconGuess = touch ? (short ? 24 : 28) : 36;
   const eqNameMaxPx = Math.max(48, Math.floor(eqCellW - eqIconGuess - 14));
 
+  const rerollInset = touch ? 6 : 8;
+  const rerollH = touch ? 36 : 26;
+  // "Reroll · 1 shard" ~15 chars at ~7px → ~120; pad for touch.
+  const rerollWStacked = touch ? 148 : 132;
+  let rerollBtn: Rect;
+  if (detailBeside) {
+    const h = Math.min(rerollH, Math.max(22, detail.h - rerollInset * 2));
+    rerollBtn = {
+      x: detail.x + rerollInset,
+      y: detail.y + detail.h - rerollInset - h,
+      w: Math.max(80, detail.w - rerollInset * 2),
+      h,
+    };
+  } else {
+    const h = Math.min(rerollH, Math.max(20, detail.h - rerollInset * 2));
+    const w = Math.min(
+      rerollWStacked,
+      Math.max(96, Math.floor(detail.w * 0.42)),
+    );
+    rerollBtn = {
+      x: detail.x + detail.w - rerollInset - w,
+      y: detail.y + Math.max(0, Math.floor((detail.h - h) / 2)),
+      w,
+      h,
+    };
+  }
+
   return {
     panel: { x: 0, y: 0, w: panelW, h: panelH },
     title,
@@ -318,6 +350,7 @@ export function computeInventoryLayout(
     sortBtn,
     bagGrid,
     detail,
+    rerollBtn,
     close,
     cellSize,
     visibleRows,
@@ -367,6 +400,7 @@ export function scaleInventoryLayout(
     sortBtn: scaleRect(layout.sortBtn, s),
     bagGrid: scaleRect(layout.bagGrid, s),
     detail: scaleRect(layout.detail, s),
+    rerollBtn: scaleRect(layout.rerollBtn, s),
     close: layout.close ? scaleRect(layout.close, s) : null,
     cellSize: Math.max(1, n(layout.cellSize)),
     pad: n(layout.pad),
