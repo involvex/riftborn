@@ -1,8 +1,14 @@
 import Phaser from 'phaser';
 import { currentGraphicsProfile } from '../core/GraphicsQuality';
 import { worldToScreen } from '../core/IsoMath';
+import {
+  combatBurstToPvfx,
+  playPvfxSheet,
+  preloadPvfxSheets,
+  type CombatBurstKind,
+} from './PvfxSheets';
 
-export type CombatBurstKind = 'slash' | 'hit' | 'crit' | 'burn';
+export type { CombatBurstKind };
 
 const KEYS: Record<CombatBurstKind, string> = {
   slash: 'fx_fireflash',
@@ -13,7 +19,7 @@ const KEYS: Record<CombatBurstKind, string> = {
 
 let liveBursts = 0;
 
-/** Preload converted hackcraft particle PNGs. */
+/** Preload Kenney static particles + PVFX Foundry animated sheets. */
 export function preloadCombatVfx(scene: Phaser.Scene): void {
   const files: [string, string][] = [
     ['fx_fireflash', 'fireflash.png'],
@@ -28,11 +34,12 @@ export function preloadCombatVfx(scene: Phaser.Scene): void {
   for (const [key, file] of files) {
     scene.load.image(key, `assets/vfx/particles/${file}`);
   }
+  preloadPvfxSheets(scene);
 }
 
 /**
  * One-shot particle burst at world coords (iso → screen).
- * Falls back silently if the texture failed to load.
+ * Prefers animated PVFX sheets; falls back to static Kenney PNGs.
  */
 export function playCombatBurst(
   scene: Phaser.Scene,
@@ -46,6 +53,17 @@ export function playCombatBurst(
   // Low: skip burn overdraw; keep a tiny hit so packs still read.
   if (low && kind === 'burn') return;
   if (liveBursts >= profile.particleCap) return;
+
+  const scale =
+    low && kind === 'hit' ? 0.7 : low ? 0.85 : kind === 'crit' ? 1.25 : 1.05;
+  if (
+    playPvfxSheet(scene, worldX, worldY, combatBurstToPvfx(kind), {
+      facing,
+      scale,
+    })
+  ) {
+    return;
+  }
 
   const texKey = KEYS[kind];
   if (!scene.textures.exists(texKey)) return;

@@ -72,3 +72,11 @@ Share-alike applies to modifications of these sprites.
   (replaced prior hackcraft.de CC-BY particles)
 
 Credit “Kenney.nl” is appreciated, not required.
+
+## Animated skill / combat VFX (PVFX Foundry)
+
+- **Author:** Neri / PVFX Foundry
+- **Source:** https://nerijs.itch.io/pvfx-foundry · CC0-1.0
+- **Used as:** curated `lit/grid` sheets under `vfx/sheets/pvfx_*.png`
+  (hit / slash / crit / burn / cast / nova / barrier / chain / blink / leap)
+- Import: `bun run scripts/import-pvfx-sheets.mjs`
