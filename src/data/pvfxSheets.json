@@ -1,0 +1,82 @@
+{
+  "hit": {
+    "file": "pvfx_hit.png",
+    "effect": "impacts/hit-spark",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 8,
+    "frameRate": 13
+  },
+  "slash": {
+    "file": "pvfx_slash.png",
+    "effect": "melee/dagger-slash",
+    "frameWidth": 48,
+    "frameHeight": 40,
+    "frameCount": 7,
+    "frameRate": 17
+  },
+  "crit": {
+    "file": "pvfx_crit.png",
+    "effect": "impacts/crit-hit",
+    "frameWidth": 96,
+    "frameHeight": 80,
+    "frameCount": 11,
+    "frameRate": 14
+  },
+  "burn": {
+    "file": "pvfx_burn.png",
+    "effect": "fire/fireball-impact",
+    "frameWidth": 96,
+    "frameHeight": 64,
+    "frameCount": 15,
+    "frameRate": 14
+  },
+  "cast": {
+    "file": "pvfx_cast.png",
+    "effect": "arcane/arcane-cast",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 13,
+    "frameRate": 14
+  },
+  "nova": {
+    "file": "pvfx_nova.png",
+    "effect": "explosions/arcane-burst",
+    "frameWidth": 72,
+    "frameHeight": 72,
+    "frameCount": 20,
+    "frameRate": 15
+  },
+  "barrier": {
+    "file": "pvfx_barrier.png",
+    "effect": "arcane/mana-shield",
+    "frameWidth": 80,
+    "frameHeight": 76,
+    "frameCount": 20,
+    "frameRate": 14
+  },
+  "chain": {
+    "file": "pvfx_chain.png",
+    "effect": "lightning/lightning-cast",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 15,
+    "frameRate": 17
+  },
+  "blink": {
+    "file": "pvfx_blink.png",
+    "effect": "arcane/blink-out",
+    "frameWidth": 64,
+    "frameHeight": 80,
+    "frameCount": 19,
+    "frameRate": 17
+  },
+  "leap": {
+    "file": "pvfx_leap.png",
+    "effect": "impacts/ground-slam",
+    "frameWidth": 128,
+    "frameHeight": 64,
+    "frameCount": 19,
+    "frameRate": 14
+  }
+}

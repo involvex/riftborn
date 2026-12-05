@@ -195,7 +195,7 @@ Save version is in `SaveStore` / `CharacterSave` (v5). Mid-rift runs persist via
 ## Current work
 
 See [`ROADMAP.md`](ROADMAP.md) — P1–P10 + free-wave assets + boss/rift
-music shipped; **Now** is PVFX Foundry skill sheets.
+music + PVFX Foundry sheets shipped; **Now** picks from **Later**.
 
 ## Learned User Preferences
 

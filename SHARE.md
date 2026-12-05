@@ -3,6 +3,28 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (PVFX Foundry sheets)
+
+### Audience
+
+Friends who noticed skills still used flat Graphics rings / static particles.
+
+### Announcement
+
+Combat hits and class skills now play short animated CC0 sheets from PVFX
+Foundry (cast / nova / barrier / chain / leap / …). Kenney particles stay as
+fallback when a sheet misses the cache. Tell me if any clip feels too busy on
+Low graphics.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (Free-wave audio)
 
 ### Audience

@@ -73,7 +73,7 @@
       "license": "CC0-1.0",
       "price": "permanently free (optional tip)",
       "claim": "PVFX-Foundry-1.3.0.zip",
-      "import": "Replace eight hackcraft particle keys",
+      "import": "Curated lit/grid sheets → public/assets/vfx/sheets + CombatVfx/SkillVfx",
       "folder": "vfx/pvfx-foundry"
     },
     {

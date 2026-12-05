@@ -90,14 +90,15 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **Gate debug API (P10)** — `__RIFTBORN` only in DEV or `?smoke=1`
 - **Free Top 5 asset wave** — SBS floors/props, Mekai skeletons, Kenney particles, CC0 SFX/hub/combat music + import scripts
 - **Wire boss + rift ambient music** — `rift.wav` / `boss.wav` preload; explore ambient → living boss battle swap
+- **PVFX Foundry skill sheets** — 10 curated lit/grid clips; combat + skill casts prefer animated sheets (Kenney static fallback)
 
 ## Now
 
-- [ ] **PVFX Foundry skill sheets** — drop-in animated cast/hit from staged CC0 pack (replace static Kenney-only particles where sheets fit)
+_(empty — pick from Later)_
 
-| #   | Slice                         | Why it matters                   | Done when                                                             |
-| --- | ----------------------------- | -------------------------------- | --------------------------------------------------------------------- |
-| ☐   | **PVFX Foundry skill sheets** | Particles are static Kenney only | Animated cast/hit keys from staged PVFX; ATTRIBUTION; combat smoke OK |
+| #   | Slice                 | Why it matters | Done when |
+| --- | --------------------- | -------------- | --------- |
+| ☐   | _(choose from Later)_ | —              | —         |
 
 ## Next — verification & infra
 
@@ -246,7 +247,9 @@ or an external decision.
 ### Content & chase
 
 - **Share free-wave audio:** free note in `SHARE.md` (rift ambient + boss battle music)
+- **Share PVFX sheets:** free note in `SHARE.md` (animated cast/hit from PVFX Foundry)
 - **More SBS wall props** — curated wall/pillar extras from staged wall pack (no autotile system)
+- **More PVFX families** — ice/nature/holy clips for biome-tinted casts (optional)
 - **Share pressure HUD:** free note in `SHARE.md` (rifts show `P#` in HUD and clear card run time)
 - **Share shard reroll:** free note in `SHARE.md` (I → select gear → Reroll · 1 shard)
 - **Share v0.2.2:** free announcement draft in `SHARE.md` (GitHub portable EXE + APK)
