@@ -6,6 +6,7 @@ import {
 } from '../core/GraphicsQuality';
 import { settingsStore } from '../core/SettingsStore';
 import { gameState } from '../systems/GameState';
+import { rollGearDrop, rollHubSetPiece } from '../systems/ItemGen';
 import {
   circleRect,
   computeGameTouchLayout,
@@ -87,6 +88,11 @@ export type RiftbornApi = {
   nearestHostileDistToPlaza: () => number;
   /** Open bag overlay (layout screenshots / agents). */
   openInventory: () => void;
+  /**
+   * Seed mixed bag contents for filter-chip validation
+   * (common/magic/set gear + mats). Skips auto-sell.
+   */
+  seedBagFilterDemo: () => boolean;
   /** Open character overlay. */
   openCharacter: () => void;
   /** Open skill tree overlay. */
@@ -342,6 +348,59 @@ export function installRiftbornDebug(
       return nearest;
     },
     openInventory: () => gameEvents.emit('ui:openInventory', {}),
+    seedBagFilterDemo: () => {
+      const inv = gameState.inventory;
+      const cls = gameState.progression.classId;
+      const level = Math.max(1, gameState.progression.level);
+      // Deterministic-ish rolls so Magic+ / Set chips always light up.
+      inv.addGear(
+        rollGearDrop(level, {
+          forClass: cls,
+          lootTier: 1,
+          minRarity: 'common',
+          preferArmor: false,
+          rnd: () => 0.02,
+        }),
+        { allowAutosell: false },
+      );
+      inv.addGear(
+        rollGearDrop(level + 2, {
+          forClass: cls,
+          lootTier: 3,
+          minRarity: 'magic',
+          preferArmor: false,
+          rnd: () => 0.55,
+        }),
+        { allowAutosell: false },
+      );
+      inv.addGear(
+        rollGearDrop(level + 3, {
+          forClass: cls,
+          lootTier: 3,
+          minRarity: 'rare',
+          preferArmor: true,
+          rnd: () => 0.7,
+        }),
+        { allowAutosell: false },
+      );
+      const setId =
+        cls === 'warrior' ? 'bulwark' : cls === 'mage' ? 'riftbound' : 'ashen';
+      inv.addGear(
+        rollHubSetPiece(level + 4, {
+          setId,
+          slot: 'chest',
+          forClass: cls,
+          rnd: () => 0.4,
+        }),
+        { allowAutosell: false },
+      );
+      inv.add('wood', 4);
+      inv.add('ore', 3);
+      inv.add('scrap', 2);
+      inv.add('gold', 25);
+      gameState.persist();
+      return true;
+    },
     openCharacter: () => gameEvents.emit('ui:openCharacter', {}),
     openSkills: () => gameEvents.emit('ui:openSkills', {}),
     toggleMap: () => gameEvents.emit('ui:toggleMap', {}),
@@ -457,6 +516,7 @@ export function clearRiftbornDebug(): void {
       hostilesNearTown: () => 0,
       nearestHostileDistToPlaza: () => Number.POSITIVE_INFINITY,
       openInventory: () => {},
+      seedBagFilterDemo: () => false,
       openCharacter: () => {},
       openSkills: () => {},
       toggleMap: () => {},

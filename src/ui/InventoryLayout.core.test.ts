@@ -187,6 +187,11 @@ describe('computeInventoryLayout', () => {
         for (const chip of layout.filterChips) {
           expect(chip.h).toBeGreaterThanOrEqual(36);
         }
+        // Non-short touch: Sort matches chip-ish height; short keeps slim.
+        if (vp.h >= 500) {
+          expect(layout.sortBtn.h).toBeGreaterThanOrEqual(36);
+          expect(layout.sortBtn.w).toBeGreaterThanOrEqual(64);
+        }
       }
       expect(layout.hint.y + layout.hint.h).toBeLessThanOrEqual(
         layout.bagHeader.y + 0.01,

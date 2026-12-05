@@ -105,10 +105,12 @@ export function computeInventoryLayout(
   const titleH = touch ? (short ? 22 : 28) : 34;
   // Touch puts Auto-sell on the bag header. A centered hint sat on the names.
   const hintH = touch ? 0 : 18;
-  const headerBand = short ? 22 : 24;
+  // Touch (non-short): taller Sort near chip height. Short phone
+  // landscape keeps a slim header so ≥2 bag rows still fit.
+  const headerBand = touch ? (short ? 24 : 38) : short ? 22 : 24;
   // Padding on the Sort text (~8px×2) needs room — avoid spilling into detail.
-  const sortW = touch ? 64 : 68;
-  const sortH = Math.min(headerBand - 2, touch ? 20 : 22);
+  const sortW = touch ? (short ? 64 : 72) : 68;
+  const sortH = Math.min(headerBand - 2, touch ? (short ? 22 : 36) : 22);
   // Five chips; touch stays ≥36px tall for thumb hits.
   const filterChipCount = 5;
   const filterChipH = touch ? 36 : 24;
