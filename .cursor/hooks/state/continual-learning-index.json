@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "updatedAtMs": 1796455898640,
+  "transcriptRoot": "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts",
+  "transcripts": {
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\062577ed-9bc0-4fa9-8296-f5c5d41c3ba9\\062577ed-9bc0-4fa9-8296-f5c5d41c3ba9.jsonl": {
+      "size": 108029,
+      "mtimeMs": 1793594928473
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\07a30153-f294-4f1d-b6ea-0f2f0e4f6c3c\\07a30153-f294-4f1d-b6ea-0f2f0e4f6c3c.jsonl": {
+      "size": 233413,
+      "mtimeMs": 1795638428193
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\07a30153-f294-4f1d-b6ea-0f2f0e4f6c3c\\subagents\\10a49326-1dc5-4f8f-bcd1-45a10f50fe7a.jsonl": {
+      "size": 23255,
+      "mtimeMs": 1795633969681
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\07a30153-f294-4f1d-b6ea-0f2f0e4f6c3c\\subagents\\3690fe14-1800-4bc8-a688-fcbff9c3ae6b.jsonl": {
+      "size": 20929,
+      "mtimeMs": 1795637104104
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\07a30153-f294-4f1d-b6ea-0f2f0e4f6c3c\\subagents\\5179105b-cd34-40bb-8f5b-9451383acb10.jsonl": {
+      "size": 18972,
+      "mtimeMs": 1795633930120
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\07a30153-f294-4f1d-b6ea-0f2f0e4f6c3c\\subagents\\f8a588d0-8b15-4005-922b-d5beb2a6d15f.jsonl": {
+      "size": 11380,
+      "mtimeMs": 1795637030719
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\0a43ea8a-e27f-4a96-a61f-cd6d9f3ee678\\0a43ea8a-e27f-4a96-a61f-cd6d9f3ee678.jsonl": {
+      "size": 53222,
+      "mtimeMs": 1793638923090
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\0c40d84c-2811-4e47-8948-8c29bd1c39f4\\0c40d84c-2811-4e47-8948-8c29bd1c39f4.jsonl": {
+      "size": 20313,
+      "mtimeMs": 1794751671292
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\197d9048-10a1-437c-940b-0f0a71a6b077\\197d9048-10a1-437c-940b-0f0a71a6b077.jsonl": {
+      "size": 71396,
+      "mtimeMs": 1793609792911
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\21a5caf1-872a-4dbc-9584-865911325a7e\\21a5caf1-872a-4dbc-9584-865911325a7e.jsonl": {
+      "size": 74850,
+      "mtimeMs": 1793654740825
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\2935a470-080c-43b8-819a-85f3daebe956\\2935a470-080c-43b8-819a-85f3daebe956.jsonl": {
+      "size": 114432,
+      "mtimeMs": 1793650541017
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\2d9c194b-27db-4af1-985b-7bf2d3aef161\\2d9c194b-27db-4af1-985b-7bf2d3aef161.jsonl": {
+      "size": 461781,
+      "mtimeMs": 1796271384560
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\2d9c194b-27db-4af1-985b-7bf2d3aef161\\subagents\\732f9969-7198-40dd-a0b3-0389b65e26e4.jsonl": {
+      "size": 23890,
+      "mtimeMs": 1795852753097
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\2d9c194b-27db-4af1-985b-7bf2d3aef161\\subagents\\b5f48b50-c889-4454-bbbe-481b91bf2510.jsonl": {
+      "size": 8466,
+      "mtimeMs": 1796269505489
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\2d9c194b-27db-4af1-985b-7bf2d3aef161\\subagents\\f59cab27-7e9c-41dd-86d9-b4a3ad9f85fe.jsonl": {
+      "size": 154,
+      "mtimeMs": 1796269482923
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\2d9c194b-27db-4af1-985b-7bf2d3aef161\\subagents\\f995e05b-1525-448d-acc5-e4e511b6640b.jsonl": {
+      "size": 11958,
+      "mtimeMs": 1795857943849
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\307e60a1-26a7-4ce0-917a-3e0c3ac17610\\307e60a1-26a7-4ce0-917a-3e0c3ac17610.jsonl": {
+      "size": 188769,
+      "mtimeMs": 1793597374306
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\35efbad0-2a55-49a3-a923-d559f99a3eef\\35efbad0-2a55-49a3-a923-d559f99a3eef.jsonl": {
+      "size": 65604,
+      "mtimeMs": 1793663502552
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4051a654-d9c1-4b9a-878b-116998a04a25\\4051a654-d9c1-4b9a-878b-116998a04a25.jsonl": {
+      "size": 300687,
+      "mtimeMs": 1794761680747
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4051a654-d9c1-4b9a-878b-116998a04a25\\subagents\\0819d52d-56d5-4e88-aa5e-b522919e7a56.jsonl": {
+      "size": 24885,
+      "mtimeMs": 1794754599137
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4051a654-d9c1-4b9a-878b-116998a04a25\\subagents\\0c40d84c-2811-4e47-8948-8c29bd1c39f4.jsonl": {
+      "size": 18864,
+      "mtimeMs": 1794751665095
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4051a654-d9c1-4b9a-878b-116998a04a25\\subagents\\318010ed-edad-40dd-b34c-87d0da4e72e2.jsonl": {
+      "size": 22576,
+      "mtimeMs": 1794753503766
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4051a654-d9c1-4b9a-878b-116998a04a25\\subagents\\5c3fc568-4100-49ce-b45c-329ab36cb237.jsonl": {
+      "size": 15797,
+      "mtimeMs": 1794755005094
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4051a654-d9c1-4b9a-878b-116998a04a25\\subagents\\60f0f4d8-1699-4829-9c47-f975d08d5b62.jsonl": {
+      "size": 25703,
+      "mtimeMs": 1794751491513
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4051a654-d9c1-4b9a-878b-116998a04a25\\subagents\\9615f03e-1b95-494d-834b-066085dce91c.jsonl": {
+      "size": 20325,
+      "mtimeMs": 1794754138869
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4051a654-d9c1-4b9a-878b-116998a04a25\\subagents\\f8c5ec27-31a1-4dc5-9775-18d0fcdb48be.jsonl": {
+      "size": 20373,
+      "mtimeMs": 1794753756350
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4784ad1e-f102-4c1a-960a-b1dae4c8f0a5\\4784ad1e-f102-4c1a-960a-b1dae4c8f0a5.jsonl": {
+      "size": 620896,
+      "mtimeMs": 1794832102764
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4784ad1e-f102-4c1a-960a-b1dae4c8f0a5\\subagents\\12112a39-e25e-4670-a1c3-be6886a25397.jsonl": {
+      "size": 9798,
+      "mtimeMs": 1794824429887
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4784ad1e-f102-4c1a-960a-b1dae4c8f0a5\\subagents\\4b11a25d-85dd-46c9-aade-23db98801323.jsonl": {
+      "size": 10489,
+      "mtimeMs": 1794825321626
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4784ad1e-f102-4c1a-960a-b1dae4c8f0a5\\subagents\\d6a662e5-721e-4073-8307-c583cb2ed9c0.jsonl": {
+      "size": 14607,
+      "mtimeMs": 1794823832463
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4784ad1e-f102-4c1a-960a-b1dae4c8f0a5\\subagents\\e7ce61a5-3c52-424a-b9f3-d9a7db72758f.jsonl": {
+      "size": 17861,
+      "mtimeMs": 1794829887949
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4d18c60e-951b-47cb-a03a-99df18ab67b4\\4d18c60e-951b-47cb-a03a-99df18ab67b4.jsonl": {
+      "size": 87266,
+      "mtimeMs": 1793572961637
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\4e4aba22-df49-4aeb-be1b-baf025ea085d\\4e4aba22-df49-4aeb-be1b-baf025ea085d.jsonl": {
+      "size": 66281,
+      "mtimeMs": 1793428981784
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\502ddc15-9523-410a-a132-019fd97e89e6\\502ddc15-9523-410a-a132-019fd97e89e6.jsonl": {
+      "size": 313093,
+      "mtimeMs": 1794787423441
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\502ddc15-9523-410a-a132-019fd97e89e6\\subagents\\6e0f9312-05b0-4a09-b865-7b6174d0d686.jsonl": {
+      "size": 19903,
+      "mtimeMs": 1794762332255
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\502ddc15-9523-410a-a132-019fd97e89e6\\subagents\\8dd1cd42-4d5b-4913-8e7b-96476a8c3d65.jsonl": {
+      "size": 18187,
+      "mtimeMs": 1794762363200
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\5bc64781-2d8b-4710-b04c-4937328b40be\\5bc64781-2d8b-4710-b04c-4937328b40be.jsonl": {
+      "size": 644789,
+      "mtimeMs": 1795413154717
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\5bc64781-2d8b-4710-b04c-4937328b40be\\subagents\\27eb9983-f48b-48ff-9231-84e265383930.jsonl": {
+      "size": 29108,
+      "mtimeMs": 1795357277910
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\5bc64781-2d8b-4710-b04c-4937328b40be\\subagents\\4dd5536e-b61e-4e52-b2bb-fe3fa33d86c5.jsonl": {
+      "size": 12248,
+      "mtimeMs": 1795357013779
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\5bc64781-2d8b-4710-b04c-4937328b40be\\subagents\\98802727-6047-45b7-ba2c-f654bc431e41.jsonl": {
+      "size": 27950,
+      "mtimeMs": 1795357189422
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\5c3fc568-4100-49ce-b45c-329ab36cb237\\5c3fc568-4100-49ce-b45c-329ab36cb237.jsonl": {
+      "size": 17109,
+      "mtimeMs": 1794755010468
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\6ae4b1ea-8339-44c0-a035-b76a5892d87b\\6ae4b1ea-8339-44c0-a035-b76a5892d87b.jsonl": {
+      "size": 48897,
+      "mtimeMs": 1793371170263
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\6e0f9312-05b0-4a09-b865-7b6174d0d686\\6e0f9312-05b0-4a09-b865-7b6174d0d686.jsonl": {
+      "size": 21331,
+      "mtimeMs": 1794762336223
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\6e559f99-3cd0-4cf1-a860-97a9bb2159f1\\6e559f99-3cd0-4cf1-a860-97a9bb2159f1.jsonl": {
+      "size": 33206,
+      "mtimeMs": 1794257052588
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\6e559f99-3cd0-4cf1-a860-97a9bb2159f1\\subagents\\59cfabf9-91cd-4af2-9092-10e2e567ca9a.jsonl": {
+      "size": 155,
+      "mtimeMs": 1794256910484
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\739069a4-a1cd-4a87-b79f-4aab1062c033\\739069a4-a1cd-4a87-b79f-4aab1062c033.jsonl": {
+      "size": 19089,
+      "mtimeMs": 1794246615496
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\739069a4-a1cd-4a87-b79f-4aab1062c033\\subagents\\4b8c0c67-19fd-4184-a1e5-6ff392579dc6.jsonl": {
+      "size": 16031,
+      "mtimeMs": 1794246499083
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\739069a4-a1cd-4a87-b79f-4aab1062c033\\subagents\\4f5d441e-1beb-4472-b339-61ebd27e33db.jsonl": {
+      "size": 23005,
+      "mtimeMs": 1794246495859
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\739069a4-a1cd-4a87-b79f-4aab1062c033\\subagents\\ec172603-86ca-4323-a3f1-ac65ec90552a.jsonl": {
+      "size": 22640,
+      "mtimeMs": 1794246482589
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\7dfc4880-5fde-4e7d-8f64-0ab2b3aa79f4\\7dfc4880-5fde-4e7d-8f64-0ab2b3aa79f4.jsonl": {
+      "size": 68669,
+      "mtimeMs": 1793616651999
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\82f9f11d-ed00-4225-84a2-97956c603ab8\\82f9f11d-ed00-4225-84a2-97956c603ab8.jsonl": {
+      "size": 337029,
+      "mtimeMs": 1795336890022
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\89e58232-2703-42c4-98d8-508eb7a4ea72\\89e58232-2703-42c4-98d8-508eb7a4ea72.jsonl": {
+      "size": 86335,
+      "mtimeMs": 1793574128400
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\8cb0cc1b-7683-49ed-84ad-31f529d87a37\\8cb0cc1b-7683-49ed-84ad-31f529d87a37.jsonl": {
+      "size": 133921,
+      "mtimeMs": 1795318953600
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\8cb0cc1b-7683-49ed-84ad-31f529d87a37\\subagents\\10c6ccb9-4386-4d52-b0ae-2d730927caf4.jsonl": {
+      "size": 38422,
+      "mtimeMs": 1794901923570
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\8cb0cc1b-7683-49ed-84ad-31f529d87a37\\subagents\\73628fee-5cf3-4318-a639-76446a34f120.jsonl": {
+      "size": 28876,
+      "mtimeMs": 1794901185189
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\8cb0cc1b-7683-49ed-84ad-31f529d87a37\\subagents\\79a1ac61-4e1d-4147-b65d-8a1a2d5030a9.jsonl": {
+      "size": 22851,
+      "mtimeMs": 1794901439390
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\8cb0cc1b-7683-49ed-84ad-31f529d87a37\\subagents\\81b20eab-e82d-4a0c-81df-46f1a4a851e0.jsonl": {
+      "size": 26681,
+      "mtimeMs": 1794901180289
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\8cb0cc1b-7683-49ed-84ad-31f529d87a37\\subagents\\c23665e1-7e7d-49d0-9be0-87a40993b87c.jsonl": {
+      "size": 19934,
+      "mtimeMs": 1794901139618
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\8d8412ef-bc54-425f-a712-f016ab11947c\\8d8412ef-bc54-425f-a712-f016ab11947c.jsonl": {
+      "size": 60046,
+      "mtimeMs": 1793651203578
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\8dd1cd42-4d5b-4913-8e7b-96476a8c3d65\\8dd1cd42-4d5b-4913-8e7b-96476a8c3d65.jsonl": {
+      "size": 20682,
+      "mtimeMs": 1794762374046
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\a258ff36-5ebd-4974-a914-7569b4e46e63\\a258ff36-5ebd-4974-a914-7569b4e46e63.jsonl": {
+      "size": 410765,
+      "mtimeMs": 1795815766159
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\a258ff36-5ebd-4974-a914-7569b4e46e63\\subagents\\090fc271-eb39-43ac-8987-45a633572abf.jsonl": {
+      "size": 9067,
+      "mtimeMs": 1795814847575
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\a258ff36-5ebd-4974-a914-7569b4e46e63\\subagents\\29d88472-86cb-44c0-abd0-cb4837e4dd2f.jsonl": {
+      "size": 11641,
+      "mtimeMs": 1795768864132
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\aa9401a8-af8f-45de-8de3-c58f25c0469b\\aa9401a8-af8f-45de-8de3-c58f25c0469b.jsonl": {
+      "size": 487995,
+      "mtimeMs": 1796455650008
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\aa9401a8-af8f-45de-8de3-c58f25c0469b\\subagents\\ebf96ca5-66f6-4584-b898-8da27d7e043f.jsonl": {
+      "size": 16364,
+      "mtimeMs": 1796455881820
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\c6f5d60f-44af-4b1d-8f6a-7d3680475037\\c6f5d60f-44af-4b1d-8f6a-7d3680475037.jsonl": {
+      "size": 91333,
+      "mtimeMs": 1793571818387
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\c8bf6b09-385c-49ea-9ea3-628509cf536f\\c8bf6b09-385c-49ea-9ea3-628509cf536f.jsonl": {
+      "size": 19187,
+      "mtimeMs": 1794299162486
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\d3253c56-6217-4339-b7f7-6a8c4f70fcbf\\d3253c56-6217-4339-b7f7-6a8c4f70fcbf.jsonl": {
+      "size": 21142,
+      "mtimeMs": 1795722384656
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\d4c6fd92-150f-46b9-8707-cd653ed837d9\\d4c6fd92-150f-46b9-8707-cd653ed837d9.jsonl": {
+      "size": 96850,
+      "mtimeMs": 1793671313730
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\e0f15dca-9ace-4493-8db4-7a49a65e85d5\\e0f15dca-9ace-4493-8db4-7a49a65e85d5.jsonl": {
+      "size": 46366,
+      "mtimeMs": 1795711805408
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\e3b7bdb6-130d-4f79-91cc-b46d7a4dba98\\e3b7bdb6-130d-4f79-91cc-b46d7a4dba98.jsonl": {
+      "size": 57878,
+      "mtimeMs": 1793637669359
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\e837daf9-6844-420b-a470-3c58c062ddd9\\e837daf9-6844-420b-a470-3c58c062ddd9.jsonl": {
+      "size": 363223,
+      "mtimeMs": 1793341202846
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\eb5e6ace-fee4-47d1-ae1c-378313e333a4\\eb5e6ace-fee4-47d1-ae1c-378313e333a4.jsonl": {
+      "size": 64504,
+      "mtimeMs": 1795680367439
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\efeac087-e8a0-4120-bb87-88ef7e68acbc\\efeac087-e8a0-4120-bb87-88ef7e68acbc.jsonl": {
+      "size": 559370,
+      "mtimeMs": 1795547120829
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\f32958a4-4b0b-4c6b-8790-61b9dae2f24a\\f32958a4-4b0b-4c6b-8790-61b9dae2f24a.jsonl": {
+      "size": 503464,
+      "mtimeMs": 1795723742609
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\f32958a4-4b0b-4c6b-8790-61b9dae2f24a\\subagents\\90618ec7-7280-4f5d-8032-6f03dd082f57.jsonl": {
+      "size": 17250,
+      "mtimeMs": 1795713767652
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\f32958a4-4b0b-4c6b-8790-61b9dae2f24a\\subagents\\d3253c56-6217-4339-b7f7-6a8c4f70fcbf.jsonl": {
+      "size": 19815,
+      "mtimeMs": 1795722366616
+    },
+    "C:\\Users\\lukas\\.cursor\\projects\\d-repos-rpg-game\\agent-transcripts\\fed69798-3dd0-48dd-a9d2-e73f20e76216\\fed69798-3dd0-48dd-a9d2-e73f20e76216.jsonl": {
+      "size": 1946067,
+      "mtimeMs": 1793111596506
+    }
+  }
+}
