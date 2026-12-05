@@ -3,6 +3,28 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (Bag filter chips)
+
+### Audience
+
+Friends who dig through a full 48-slot bag looking for magic gear or mats.
+
+### Announcement
+
+Inventory now has filter chips under the bag header: **All / Gear / Mats /
+Magic+ / Set**. Sort still ranks gear by rarity. Chips are thumb-sized on
+phone. Open I, flip through a few filters, and tell me if the packed grid
+feels clear when the bag is busy.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (Boss HP strip)
 
 ### Audience

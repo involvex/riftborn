@@ -22,6 +22,10 @@ export type InventoryLayout = {
   bagLabel: Rect;
   /** Sort control — right side of bagHeader, no overlap with hint. */
   sortBtn: Rect;
+  /** Chip row under bagHeader (All / Gear / Mats / Magic+ / Set). */
+  filterRow: Rect;
+  /** Touch-safe chip hit targets inside filterRow (left → right). */
+  filterChips: Rect[];
   bagGrid: Rect;
   detail: Rect;
   /**
@@ -105,6 +109,11 @@ export function computeInventoryLayout(
   // Padding on the Sort text (~8px×2) needs room — avoid spilling into detail.
   const sortW = touch ? 64 : 68;
   const sortH = Math.min(headerBand - 2, touch ? 20 : 22);
+  // Five chips; touch stays ≥36px tall for thumb hits.
+  const filterChipCount = 5;
+  const filterChipH = touch ? 36 : 24;
+  const filterRowGap = touch ? 4 : 4;
+  const filterRowH = filterChipH + filterRowGap;
   const bagGap = touch ? 4 : 6;
   // M2b: phone bag cells ≥44px; touch fills bag width (no low max).
   const minCell = touch ? 44 : 24;
@@ -140,7 +149,8 @@ export function computeInventoryLayout(
     Math.max(eqMinCell, Math.floor((eqAvailGuess - eqGap) / 2)),
   );
   if (detailBeside && touch) {
-    const reserveBag = headerBand + minCell * 2 + bagGap + hintH + pad + 8;
+    const reserveBag =
+      headerBand + filterRowH + minCell * 2 + bagGap + hintH + pad + 8;
     const eqBudget = panelH - pad - titleH - 2 - reserveBag;
     eqCellH = Math.min(
       eqCellH,
@@ -182,9 +192,12 @@ export function computeInventoryLayout(
   let bagHeader: Rect = { x: 0, y: 0, w: 0, h: 0 };
   let bagLabel: Rect = { x: 0, y: 0, w: 0, h: 0 };
   let sortBtn: Rect = { x: 0, y: 0, w: 0, h: 0 };
+  let filterRow: Rect = { x: 0, y: 0, w: 0, h: 0 };
+  let filterChips: Rect[] = [];
 
   const contentTop = y;
   const contentH = Math.max(80, bottomY - contentTop);
+  const bagChromeH = headerBand + filterRowH;
 
   const placeBagHeader = (x: number, bandY: number, bandW: number): void => {
     bagHeader = { x, y: bandY, w: bandW, h: headerBand };
@@ -200,6 +213,27 @@ export function computeInventoryLayout(
       w: Math.max(40, bandW - sortW - gap),
       h: headerBand,
     };
+    filterRow = {
+      x,
+      y: bandY + headerBand,
+      w: bandW,
+      h: filterRowH,
+    };
+    const chipGap = touch ? 4 : 6;
+    const chipW = Math.max(
+      touch ? 48 : 44,
+      Math.floor((bandW - chipGap * (filterChipCount - 1)) / filterChipCount),
+    );
+    filterChips = [];
+    for (let i = 0; i < filterChipCount; i++) {
+      filterChips.push({
+        x: x + i * (chipW + chipGap),
+        y:
+          filterRow.y + Math.max(0, Math.floor((filterRowH - filterChipH) / 2)),
+        w: chipW,
+        h: filterChipH,
+      });
+    }
   };
 
   if (detailBeside) {
@@ -213,8 +247,8 @@ export function computeInventoryLayout(
     const bagW = panelW - pad * 2 - gap - detailW;
     // Header spans the panel so Sort sits above the compare column.
     placeBagHeader(pad, contentTop, panelW - pad * 2);
-    const gridH = contentH - headerBand;
-    const gridTop = contentTop + headerBand;
+    const gridH = contentH - bagChromeH;
+    const gridTop = contentTop + bagChromeH;
     bagGrid = {
       x: pad,
       y: gridTop,
@@ -283,10 +317,10 @@ export function computeInventoryLayout(
     const bagAreaH = Math.max(60, bagBottom - contentTop);
     const bagW = panelW - pad * 2;
     placeBagHeader(pad, contentTop, bagW);
-    const gridH = bagAreaH - headerBand;
+    const gridH = bagAreaH - bagChromeH;
     bagGrid = {
       x: pad,
-      y: contentTop + headerBand,
+      y: contentTop + bagChromeH,
       w: bagW,
       h: gridH,
     };
@@ -348,6 +382,8 @@ export function computeInventoryLayout(
     bagHeader,
     bagLabel,
     sortBtn,
+    filterRow,
+    filterChips,
     bagGrid,
     detail,
     rerollBtn,
@@ -398,6 +434,8 @@ export function scaleInventoryLayout(
     bagHeader: scaleRect(layout.bagHeader, s),
     bagLabel: scaleRect(layout.bagLabel, s),
     sortBtn: scaleRect(layout.sortBtn, s),
+    filterRow: scaleRect(layout.filterRow, s),
+    filterChips: layout.filterChips.map((c) => scaleRect(c, s)),
     bagGrid: scaleRect(layout.bagGrid, s),
     detail: scaleRect(layout.detail, s),
     rerollBtn: scaleRect(layout.rerollBtn, s),
