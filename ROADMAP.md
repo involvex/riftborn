@@ -83,16 +83,17 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **Boss HP strip (P3)** — top-center name + HP% bar; hides on death/exit; `isBoss` on debug enemy snap
 - **Bag filter chips (P4)** — All / Gear / Mats / Magic+ / Set chips; Sort keeps rarity order; touch chips ≥36px
 - **Auto-sell threshold (P5)** — Off / Common / Magic+; legacy `autoSellJunk` migrates to Common
+- **Save export/import (P6)** — Esc → Export/Import JSON; `migrateCharacterSave` + overwrite confirm
 
 ## Now
 
 Post-Store feature track. One unchecked slice at a time (`/ship`).
 
-| #   | Slice                       | Why it matters                  | Done when                                                                       |
-| --- | --------------------------- | ------------------------------- | ------------------------------------------------------------------------------- |
-| ☐   | **Save export/import (P6)** | Local-only saves have no backup | JSON download/upload with `migrateCharacterSave` validation + overwrite confirm |
+| #   | Slice                    | Why it matters           | Done when                                             |
+| --- | ------------------------ | ------------------------ | ----------------------------------------------------- |
+| ☐   | **Show FPS toggle (P7)** | FPS readout is always on | Setting defaults Off, persists, reachable in Settings |
 
-Next `/ship` takes P6. Remaining player-facing quick wins stay under **Next**.
+Next `/ship` takes P7. Remaining player-facing quick wins stay under **Next**.
 
 ## Next — verification & infra
 
@@ -119,7 +120,7 @@ All extend existing systems; each lands with a pure helper + unit test and, wher
 | ✓   | **Boss HP strip**       | Boss fight has no readable HP bar            | Shipped: top strip name + HP%; hide on death/exit; `isBoss` on `__RIFTBORN` enemy snap   |
 | ✓   | **Bag filter chips**    | 48 slots with no quick rarity view           | Shipped: All / Gear / Mats / Magic+ / Set chips; packed grid; touch chips ≥36px          |
 | ✓   | **Auto-sell threshold** | Junk toggle is all-or-nothing                | Shipped: Off / Common / Magic+; legacy `autoSellJunk` → Common                           |
-| P6  | **Save export/import**  | Local-only saves have no backup              | JSON download/upload with `migrateCharacterSave` validation + overwrite confirm          |
+| ✓   | **Save export/import**  | Local-only saves have no backup              | Shipped: Export/Import JSON; migrate + overwrite confirm                                 |
 | P7  | **Show FPS toggle**     | FPS readout is always on                     | Setting defaults Off, persists, reachable in Settings                                    |
 | P8  | **Hotkeys reset bug**   | Reset wipes _all_ settings, not just keys    | Hotkeys page resets only `hotkeys` via partial save + unit test                          |
 | P9  | **Music fallback**      | SFX have WebAudio fallback, music does not   | Music still plays (or degrades cleanly) when the Phaser cache misses                     |

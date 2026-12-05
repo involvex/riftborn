@@ -3,6 +3,28 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (Save export/import)
+
+### Audience
+
+Friends who wipe browsers or switch devices and lose local characters.
+
+### Announcement
+
+Esc → Settings now has **Export save** (JSON download) and **Import
+save…** (file picker). Imports run through `migrateCharacterSave`, then
+ask before overwriting the active slot. Back up a hero, send the file,
+and tell me if import-after-confirm feels safe enough.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (Auto-sell threshold)
 
 ### Audience
