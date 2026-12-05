@@ -14,6 +14,9 @@ import {
   type TouchPoint,
 } from '../ui/TouchLayout';
 import { HUB_SIZE, nearTown, PLAZA } from '../world/MapGen';
+import { isSmokeQuery, shouldInstallRiftbornDebug } from './DebugGate';
+
+export { isSmokeQuery, shouldInstallRiftbornDebug };
 
 export type TouchHit = {
   name: string;
@@ -286,6 +289,15 @@ function ensureTouchChromeListener(): void {
 export function installRiftbornDebug(
   getSource: (() => RiftbornSnapshotSource) | RiftbornDebugHooks,
 ): void {
+  const smoke = isSmokeQuery();
+  if (
+    !shouldInstallRiftbornDebug({
+      isDev: import.meta.env.DEV,
+      smoke,
+    })
+  ) {
+    return;
+  }
   ensureTouchChromeListener();
   if (typeof getSource === 'function') {
     source = getSource;
@@ -351,11 +363,16 @@ export function installRiftbornDebug(
     },
     openInventory: () => gameEvents.emit('ui:openInventory', {}),
     seedBagFilterDemo: () => {
-      // Production players must not grant gear via the console API.
-      const smoke =
-        typeof window !== 'undefined' &&
-        new URLSearchParams(window.location.search).has('smoke');
-      if (!import.meta.env.DEV && !smoke) return false;
+      // Belt-and-suspenders: install is already gated, but keep the
+      // grant path locked if something re-publishes the API.
+      if (
+        !shouldInstallRiftbornDebug({
+          isDev: import.meta.env.DEV,
+          smoke: isSmokeQuery(),
+        })
+      ) {
+        return false;
+      }
 
       const inv = gameState.inventory;
       const cls = gameState.progression.classId;

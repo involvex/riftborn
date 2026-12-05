@@ -3,6 +3,27 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (Gate debug API)
+
+### Audience
+
+Anyone who peeks at `window` in a production build and finds cheat hooks.
+
+### Announcement
+
+`window.__RIFTBORN` (agent/Playwright debug API) no longer ships to
+normal players — only DEV builds or `/?smoke=1`. Smoke tests still work.
+Tell me if anything else still leaks console cheats.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (Music fallback)
 
 ### Audience

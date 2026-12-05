@@ -84,6 +84,7 @@ Phaser draws on a canvas — DOM selectors won’t see enemies or POIs.
 
 1. Boot with `/?smoke=1` (skips menus; creates a fresh warrior in the hub).
 2. Read live state via `window.__RIFTBORN` (`src/debug/RiftbornDebug.ts`):
+   - Installed only under `import.meta.env.DEV` or `/?smoke=1` (prod builds omit it).
    - `ready`, `snapshot()`, `hostilesNearTown(margin?)`, `nearestHostileDistToPlaza()`
    - Snapshot includes plaza bounds, player, enemies, POIs, chests, hub size.
 3. Run `bun run test:smoke` — hub size 64, ≥8 POIs, **no hostiles in town soft buffer (margin 10)**, plus SHIFT ash/shadow layer shots; writes `artifacts/hub.png` / `j1-*.png`.
@@ -193,5 +194,20 @@ Save version is in `SaveStore` / `CharacterSave` (v5). Mid-rift runs persist via
 
 ## Current work
 
-See [`ROADMAP.md`](ROADMAP.md) — **Now** is Gate debug API (P10);
-feature backlog under **Later**.
+See [`ROADMAP.md`](ROADMAP.md) — P1–P10 shipped; **Now** picks from
+**Later**.
+
+## Learned User Preferences
+
+- On `/ship` / ship-roadmap: commit, push, and open the PR without asking; ship only the next unchecked `## Now` item; do not watch CI afterward (OpenCode babysit owns that).
+- Prefer Grok `/cloud-use` for Computer Use validation; do not drive local Computer Use for that workflow.
+- User runs ADB / device installs themselves; prefer browser `/?touch=1` + phone viewport for agent mobile checks.
+- When the user is busy or says skip playtest, keep shipping no-playtest slices; deprioritize itch/share/playtest-gated work unless asked.
+- After merges, cleaning stale local feature branches is welcome when requested alongside ship.
+- When implementing an attached plan, do not edit the plan file; reuse existing todos instead of recreating them.
+
+## Learned Workspace Facts
+
+- Feature shipping is driven by root `ROADMAP.md` (`## Now` / `## Later` / `## Done`) and GitHub `involvex/riftborn`.
+- Mobile Expo skill path: `.agents/skills/expo-android-games` (browser touch viewport; user owns ADB).
+- A separate Estella-engine prototype lives at `D:\repos\riftborn-estella` and is not this Phaser repo.
