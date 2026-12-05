@@ -15,6 +15,12 @@ import {
   REROLL_BUTTON_LABEL,
   REROLL_SHARD_COST,
 } from '../systems/AffixReroll';
+import {
+  BAG_FILTER_CHIPS,
+  bagFilterDisplayCount,
+  filterBagIndices,
+  type BagFilterId,
+} from '../systems/BagFilter';
 import { getRiftElixirDef, isRiftElixirId } from '../systems/RiftElixir';
 import { addSlotIcon } from '../render/ItemIcons';
 import type { EquipmentSlots, InventorySlot } from '../types/save';
@@ -67,6 +73,8 @@ export class InventoryPanel {
   private lastLayout: InventoryLayout | null = null;
   /** Pixel scroll into the bag grid (scrollable layouts only). */
   private bagScrollY = 0;
+  /** Active bag chip filter (display-only; Sort still reorders the full bag). */
+  private bagFilter: BagFilterId = 'all';
   /** Desktop drag-to-equip ghost (touch keeps double-tap only). */
   private itemDrag: {
     kind: 'gear' | 'tool';
@@ -255,10 +263,32 @@ export class InventoryPanel {
     this.refresh();
   }
 
+  private bagKindLookup = (itemId: string): string | undefined =>
+    getItemDef(itemId)?.kind;
+
+  private filteredBagIndices(): number[] {
+    return filterBagIndices(
+      gameState.inventory.slots,
+      this.bagFilter,
+      this.bagKindLookup,
+    );
+  }
+
+  private bagDisplayRows(): number {
+    const cols = gameState.inventory.bagCols;
+    const indices = this.filteredBagIndices();
+    const count = bagFilterDisplayCount(
+      gameState.inventory.capacity,
+      indices.length,
+      this.bagFilter,
+    );
+    return Math.max(1, Math.ceil(count / Math.max(1, cols)));
+  }
+
   private maxBagScroll(): number {
     const layout = this.lastLayout;
     if (!layout) return 0;
-    const rows = gameState.inventory.bagRows;
+    const rows = this.bagDisplayRows();
     const pitch = layout.cellSize + layout.bagGap;
     const contentH = rows * pitch - layout.bagGap;
     return Math.max(0, contentH - layout.bagGrid.h);
@@ -521,15 +551,62 @@ export class InventoryPanel {
     sortBg.on('pointerup', onSort);
     this.gridRoot.add([bagLabel, sortBg, sortLabel]);
 
+    for (let ci = 0; ci < BAG_FILTER_CHIPS.length; ci++) {
+      const chip = BAG_FILTER_CHIPS[ci]!;
+      const rect = layout.filterChips[ci];
+      if (!rect) continue;
+      const active = this.bagFilter === chip.id;
+      const chipBg = this.scene.add
+        .rectangle(
+          rect.x + rect.w / 2,
+          rect.y + rect.h / 2,
+          rect.w,
+          rect.h,
+          active ? 0xd0b070 : 0x1a2430,
+        )
+        .setStrokeStyle(1, active ? 0xf0d090 : 0x4a5568)
+        .setInteractive({ useHandCursor: true });
+      const chipLabel = this.scene.add
+        .text(rect.x + rect.w / 2, rect.y + rect.h / 2, chip.label, {
+          fontFamily: UI_FONT,
+          fontSize: this.fontPx(touch ? 12 : 11),
+          color: active ? '#0a0c10' : '#c8d0da',
+          resolution: 2,
+        })
+        .setOrigin(0.5);
+      chipBg.on('pointerup', () => {
+        audioBus.uiClick();
+        if (this.bagFilter === chip.id) return;
+        this.bagFilter = chip.id;
+        this.bagScrollY = 0;
+        const stillVisible =
+          this.selectedIndex !== null &&
+          this.filteredBagIndices().includes(this.selectedIndex);
+        if (!stillVisible) {
+          this.selectedIndex = null;
+          this.setDetailPlain('Select an item');
+        }
+        this.refresh();
+      });
+      this.gridRoot.add([chipBg, chipLabel]);
+    }
+
     const cell = layout.cellSize;
     const gap = layout.bagGap;
     const cols = gameState.inventory.bagCols;
-    const rows = gameState.inventory.bagRows;
+    const filtered = this.filteredBagIndices();
+    const displayCount = bagFilterDisplayCount(
+      gameState.inventory.capacity,
+      filtered.length,
+      this.bagFilter,
+    );
+    const rows = Math.max(1, Math.ceil(displayCount / Math.max(1, cols)));
     const gridW = cols * cell + (cols - 1) * gap;
     const gridOriginX =
       layout.bagGrid.x + Math.max(0, (layout.bagGrid.w - gridW) / 2);
     const gridOriginY = layout.bagGrid.y;
     const rowPitch = cell + gap;
+    const needsScroll = rows > layout.visibleRows;
 
     // Windowed rows — avoids Phaser 4 WebGL GeometryMask (unsupported).
     this.bagScrollY = Phaser.Math.Clamp(
@@ -537,18 +614,16 @@ export class InventoryPanel {
       0,
       this.maxBagScroll(),
     );
-    const firstRow = layout.scrollable
-      ? Math.floor(this.bagScrollY / rowPitch)
-      : 0;
-    const rowsToShow = layout.scrollable
+    const firstRow = needsScroll ? Math.floor(this.bagScrollY / rowPitch) : 0;
+    const rowsToShow = needsScroll
       ? Math.min(rows, layout.visibleRows + 1)
       : rows;
-    const yOffset = layout.scrollable ? -(this.bagScrollY % rowPitch) : 0;
+    const yOffset = needsScroll ? -(this.bagScrollY % rowPitch) : 0;
 
     this.bagCellsRoot.setPosition(gridOriginX, gridOriginY + yOffset);
 
     // Scroll hit behind bag cells so click/drag-equip still reach items.
-    if (layout.scrollable) {
+    if (needsScroll) {
       const hit = this.scene.add
         .rectangle(
           layout.bagGrid.x + layout.bagGrid.w / 2,
@@ -586,14 +661,16 @@ export class InventoryPanel {
       const row = firstRow + r;
       if (row >= rows) break;
       // Clip last partial row below the bag viewport.
-      if (
-        layout.scrollable &&
-        yOffset + r * rowPitch + cell > layout.bagGrid.h
-      ) {
+      if (needsScroll && yOffset + r * rowPitch + cell > layout.bagGrid.h) {
         break;
       }
       for (let col = 0; col < cols; col++) {
-        const i = row * cols + col;
+        const cellIndex = row * cols + col;
+        if (cellIndex >= displayCount) continue;
+        const realIndex =
+          this.bagFilter === 'all' ? cellIndex : filtered[cellIndex];
+        if (realIndex === undefined) continue;
+        const i = realIndex;
         const x = col * (cell + gap);
         const y = r * rowPitch;
         const slot = gameState.inventory.slots[i] as InventorySlot | undefined;

@@ -16,6 +16,7 @@ function namedRects(layout: InventoryLayout): { name: string; rect: Rect }[] {
     { name: 'hint', rect: layout.hint },
     { name: 'bagLabel', rect: layout.bagLabel },
     { name: 'sortBtn', rect: layout.sortBtn },
+    { name: 'filterRow', rect: layout.filterRow },
     { name: 'bagGrid', rect: layout.bagGrid },
     { name: 'detail', rect: layout.detail },
   ];
@@ -174,6 +175,18 @@ describe('computeInventoryLayout', () => {
         expect(layout.bagGrid.x + layout.bagGrid.w).toBeLessThanOrEqual(
           layout.detail.x - layout.gap + 0.01,
         );
+      }
+      expect(layout.filterChips.length).toBe(5);
+      expect(layout.filterRow.y).toBeGreaterThanOrEqual(
+        layout.bagHeader.y + layout.bagHeader.h - 0.01,
+      );
+      expect(layout.filterRow.y + layout.filterRow.h).toBeLessThanOrEqual(
+        layout.bagGrid.y + 0.01,
+      );
+      if (vp.touch) {
+        for (const chip of layout.filterChips) {
+          expect(chip.h).toBeGreaterThanOrEqual(36);
+        }
       }
       expect(layout.hint.y + layout.hint.h).toBeLessThanOrEqual(
         layout.bagHeader.y + 0.01,

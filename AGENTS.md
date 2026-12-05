@@ -192,5 +192,5 @@ Save version is in `SaveStore` / `CharacterSave` (v5). Mid-rift runs persist via
 
 ## Current work
 
-See [`ROADMAP.md`](ROADMAP.md) — **Now** is Bag filter chips (P4);
+See [`ROADMAP.md`](ROADMAP.md) — **Now** is Auto-sell threshold (P5);
 feature backlog under **Later**.
