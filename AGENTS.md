@@ -192,5 +192,5 @@ Save version is in `SaveStore` / `CharacterSave` (v5). Mid-rift runs persist via
 
 ## Current work
 
-See [`ROADMAP.md`](ROADMAP.md) — **Now** is Auto-sell threshold (P5);
+See [`ROADMAP.md`](ROADMAP.md) — **Now** is Save export/import (P6);
 feature backlog under **Later**.

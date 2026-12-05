@@ -25,7 +25,7 @@ import { getRiftElixirDef, isRiftElixirId } from '../systems/RiftElixir';
 import { addSlotIcon } from '../render/ItemIcons';
 import type { EquipmentSlots, InventorySlot } from '../types/save';
 import { uiFont, uiLayoutSpace, uiPx } from '../core/UiScale';
-import { settingsStore } from '../core/SettingsStore';
+import { autoSellThresholdLabel, settingsStore } from '../core/SettingsStore';
 import type { GearInstance } from '../types/game';
 import {
   attachOverlayDismiss,
@@ -474,7 +474,8 @@ export class InventoryPanel {
       this.eqRoot.add([cell, ...icons, text, nameTxt]);
     });
 
-    const junkOn = settingsStore.get().autoSellJunk;
+    const sellThreshold = settingsStore.get().autoSellThreshold;
+    const junkOn = sellThreshold !== 'off';
     if (layout.hint.h > 0) {
       const hintOrigin = this.local(
         layout.hint.x + layout.hint.w / 2,
@@ -482,7 +483,7 @@ export class InventoryPanel {
       );
       this.hintRoot.setPosition(hintOrigin.x, hintOrigin.y);
       const hintLine = junkOn
-        ? 'Drag to equip · Auto-sell junk ON'
+        ? `Drag to equip · Auto-sell ${autoSellThresholdLabel(sellThreshold)}`
         : 'Drag to equip · Double-click works too';
       const hint = this.scene.add
         .text(0, 0, hintLine, {
@@ -502,7 +503,7 @@ export class InventoryPanel {
 
     const sellBit = touch
       ? junkOn
-        ? '  ·  Auto-sell'
+        ? `  ·  Auto-sell ${autoSellThresholdLabel(sellThreshold)}`
         : '  ·  Tap to equip'
       : '';
     const bagLabel = this.scene.add

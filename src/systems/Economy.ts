@@ -1,5 +1,6 @@
 import type { GearInstance, GearRarity, ItemDef } from '../types/game';
 import itemsData from '../data/items.json';
+import { shouldAutoSellGear } from './AutoSellThreshold';
 
 const items = itemsData as Record<string, ItemDef>;
 
@@ -32,7 +33,7 @@ export function gearSellValue(item: GearInstance): number {
   return Math.max(1, Math.floor(raw));
 }
 
-/** Common gear is “junk” for auto-sell. */
+/** Common gear is “junk” for Mira sell-all (threshold Common). */
 export function isJunkGear(item: GearInstance): boolean {
-  return item.rarity === 'common';
+  return shouldAutoSellGear(item, 'common');
 }
