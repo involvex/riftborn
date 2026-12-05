@@ -87,16 +87,16 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **Show FPS toggle (P7)** — Settings → Show FPS (default Off); FpsHud gated
 - **Hotkeys reset (P8)** — Hotkeys → Reset defaults only restores keybinds
 - **Music fallback (P9)** — WebAudio soft pad when Phaser music cache misses
+- **Gate debug API (P10)** — `__RIFTBORN` only in DEV or `?smoke=1`
 
 ## Now
 
-Post-Store feature track. One unchecked slice at a time (`/ship`).
+Post-Store player-facing quick wins (P1–P10) are shipped. Next `/ship`
+picks one item from **Later**.
 
-| #   | Slice                    | Why it matters                   | Done when                                                                                |
-| --- | ------------------------ | -------------------------------- | ---------------------------------------------------------------------------------------- |
-| ☐   | **Gate debug API (P10)** | Cheat hooks ship to every player | `installRiftbornDebug` only under `import.meta.env.DEV` or `?smoke=1`; smoke still works |
-
-Next `/ship` takes P10. Remaining player-facing quick wins stay under **Next**.
+| #   | Slice                 | Why it matters | Done when |
+| --- | --------------------- | -------------- | --------- |
+| ☐   | _(choose from Later)_ | —              | —         |
 
 ## Next — verification & infra
 
@@ -116,18 +116,18 @@ Keep the green gate honest; these are one-session slices, no new frameworks.
 
 All extend existing systems; each lands with a pure helper + unit test and, where visual, a touch screenshot.
 
-| #   | Slice                   | Why it matters                               | Done when                                                                                |
-| --- | ----------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| ✓   | **Wire shard reroll**   | `AffixReroll` is complete but unreachable    | Shipped: bag "Reroll · 1 shard"; spend + roll + save + toast                             |
-| ✓   | **`P#` pressure HUD**   | Pressure changes difficulty but is invisible | Shipped: rift HUD carries `pressureHudLabel`; clear card shows `Pressure P#` + run time  |
-| ✓   | **Boss HP strip**       | Boss fight has no readable HP bar            | Shipped: top strip name + HP%; hide on death/exit; `isBoss` on `__RIFTBORN` enemy snap   |
-| ✓   | **Bag filter chips**    | 48 slots with no quick rarity view           | Shipped: All / Gear / Mats / Magic+ / Set chips; packed grid; touch chips ≥36px          |
-| ✓   | **Auto-sell threshold** | Junk toggle is all-or-nothing                | Shipped: Off / Common / Magic+; legacy `autoSellJunk` → Common                           |
-| ✓   | **Save export/import**  | Local-only saves have no backup              | Shipped: Export/Import JSON; migrate + overwrite confirm                                 |
-| ✓   | **Show FPS toggle**     | FPS readout is always on                     | Shipped: Settings → Show FPS (default Off); FpsHud gated                                 |
-| ✓   | **Hotkeys reset bug**   | Reset wipes _all_ settings, not just keys    | Shipped: Hotkeys → Reset defaults via `resetHotkeys()` only                              |
-| ✓   | **Music fallback**      | SFX have WebAudio fallback, music does not   | Shipped: WebAudio hub/combat pad when Phaser music cache misses                          |
-| P10 | **Gate debug API**      | Cheat hooks ship to every player             | `installRiftbornDebug` only under `import.meta.env.DEV` or `?smoke=1`; smoke still works |
+| #   | Slice                   | Why it matters                               | Done when                                                                               |
+| --- | ----------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------- |
+| ✓   | **Wire shard reroll**   | `AffixReroll` is complete but unreachable    | Shipped: bag "Reroll · 1 shard"; spend + roll + save + toast                            |
+| ✓   | **`P#` pressure HUD**   | Pressure changes difficulty but is invisible | Shipped: rift HUD carries `pressureHudLabel`; clear card shows `Pressure P#` + run time |
+| ✓   | **Boss HP strip**       | Boss fight has no readable HP bar            | Shipped: top strip name + HP%; hide on death/exit; `isBoss` on `__RIFTBORN` enemy snap  |
+| ✓   | **Bag filter chips**    | 48 slots with no quick rarity view           | Shipped: All / Gear / Mats / Magic+ / Set chips; packed grid; touch chips ≥36px         |
+| ✓   | **Auto-sell threshold** | Junk toggle is all-or-nothing                | Shipped: Off / Common / Magic+; legacy `autoSellJunk` → Common                          |
+| ✓   | **Save export/import**  | Local-only saves have no backup              | Shipped: Export/Import JSON; migrate + overwrite confirm                                |
+| ✓   | **Show FPS toggle**     | FPS readout is always on                     | Shipped: Settings → Show FPS (default Off); FpsHud gated                                |
+| ✓   | **Hotkeys reset bug**   | Reset wipes _all_ settings, not just keys    | Shipped: Hotkeys → Reset defaults via `resetHotkeys()` only                             |
+| ✓   | **Music fallback**      | SFX have WebAudio fallback, music does not   | Shipped: WebAudio hub/combat pad when Phaser music cache misses                         |
+| ✓   | **Gate debug API**      | Cheat hooks ship to every player             | Shipped: `installRiftbornDebug` only under DEV or `?smoke=1`                            |
 
 Skip inventing new frameworks — extend `WorldArt` / `WorldScene` / `Npc` /
 `LootChest` / `public/assets/props/`.
