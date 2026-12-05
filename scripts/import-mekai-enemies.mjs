@@ -3,7 +3,7 @@
  *
  *   bun run scripts/import-mekai-enemies.mjs
  */
-import { mkdir, readFile, readdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 

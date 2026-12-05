@@ -1246,7 +1246,8 @@ export class UIScene extends Phaser.Scene {
       const panelW = this.menuBg.width;
       const sliderW = Math.min(280, Math.round(panelW * (touch ? 0.4 : 0.62)));
       const sliderStep = Math.round((touch ? 36 : 44) * rs);
-      const volTop = -panelH / 2 + Math.round((touch ? 44 : 56) * rs);
+      // Clear the title band so Master % does not sit under "Settings".
+      const volTop = -panelH / 2 + Math.round((touch ? 52 : 72) * rs);
       const saveVol = (
         partial: Partial<{
           masterVolume: number;
@@ -1432,17 +1433,25 @@ export class UIScene extends Phaser.Scene {
         volTop + volSliders.length * sliderStep + Math.round(12 * rs);
       const bottomPad = Math.round((touch ? 28 : 36) * rs);
       const band = Math.max(80, panelH / 2 - bottomPad - row0);
-      const cols = touch ? 2 : 1;
-      const perCol = Math.ceil(rows.length / cols);
-      const rowStep = Math.max(
+      // Prefer one column; fall back to two when toggles would overlap.
+      const comfortStep = Math.round((touch ? 28 : 32) * rs);
+      let cols = touch ? 2 : 1;
+      let perCol = Math.ceil(rows.length / cols);
+      let rowStep = Math.max(
         20,
-        Math.min(
-          Math.round((touch ? 28 : 34) * rs),
-          band / Math.max(1, perCol),
-        ),
+        Math.min(comfortStep + (touch ? 0 : 2), band / Math.max(1, perCol)),
       );
+      if (!touch && rowStep < comfortStep) {
+        cols = 2;
+        perCol = Math.ceil(rows.length / cols);
+        rowStep = Math.max(
+          20,
+          Math.min(comfortStep + 2, band / Math.max(1, perCol)),
+        );
+      }
       const colGap = cols === 2 ? Math.round(panelW * 0.42) : 0;
       const originX = -((cols - 1) * colGap) / 2;
+      const compactBtns = rowStep < comfortStep;
       rows.forEach((row, i) => {
         const col = cols === 1 ? 0 : Math.floor(i / perCol);
         const rowIdx = cols === 1 ? i : i % perCol;
@@ -1452,14 +1461,17 @@ export class UIScene extends Phaser.Scene {
           const t = this.add
             .text(x, y, row.label, {
               fontFamily: 'Georgia, serif',
-              fontSize: `${Math.round(14 * rs)}px`,
+              fontSize: `${Math.round((compactBtns ? 12 : 14) * rs)}px`,
               color: '#8a8494',
             })
             .setOrigin(0.5);
           this.menuBody.add(t);
           return;
         }
-        const btn = this.menuButton(y, row.label, row.onClick);
+        const btn = this.menuButton(y, row.label, row.onClick, {
+          fontSize: compactBtns ? `${Math.round(15 * rs)}px` : undefined,
+          padY: compactBtns ? Math.max(4, Math.round(5 * rs)) : undefined,
+        });
         btn.setX(x);
       });
       return;

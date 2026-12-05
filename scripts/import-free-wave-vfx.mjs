@@ -36,10 +36,12 @@ async function main() {
       /* first run */
     }
     // Tint blood splat reddish; keep others as-is, resize to ~64 for emitters.
-    let img = sharp(src).ensureAlpha().resize(64, 64, {
-      fit: 'contain',
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    });
+    let img = sharp(src)
+      .ensureAlpha()
+      .resize(64, 64, {
+        fit: 'contain',
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      });
     if (destName === 'bloodsplat.png') {
       img = img.modulate({ brightness: 0.85, saturation: 1.4 }).tint('#b01020');
     }

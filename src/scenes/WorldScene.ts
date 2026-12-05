@@ -3850,6 +3850,8 @@ export class WorldScene extends Phaser.Scene {
           this.lastRangeHintAt = now;
           gameEvents.emit('ui:toast', { text: 'Move closer' });
         }
+      } else if (result.reason === 'no_target') {
+        gameEvents.emit('ui:toast', { text: 'No target' });
       } else if (result.reason) {
         gameEvents.emit('ui:toast', { text: result.reason });
       }
