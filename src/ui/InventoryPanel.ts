@@ -567,12 +567,13 @@ export class InventoryPanel {
         )
         .setStrokeStyle(1, active ? 0xf0d090 : 0x4a5568)
         .setInteractive({ useHandCursor: true });
+      // Touch floor ≥15px — Consolas at 12px makes "Gear" read as "Coar".
       const chipLabel = this.scene.add
         .text(rect.x + rect.w / 2, rect.y + rect.h / 2, chip.label, {
           fontFamily: UI_FONT,
-          fontSize: this.fontPx(touch ? 12 : 11),
+          fontSize: this.fontPx(touch ? 15 : 12),
           color: active ? '#0a0c10' : '#c8d0da',
-          resolution: 2,
+          resolution: 3,
         })
         .setOrigin(0.5);
       chipBg.on('pointerup', () => {
