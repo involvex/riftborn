@@ -3,6 +3,28 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (Show FPS)
+
+### Audience
+
+Friends who want a clean HUD by default, or a live FPS readout when tuning
+graphics / Low mode.
+
+### Announcement
+
+Corner FPS is **off by default** now. Esc → Settings → **Show FPS**
+turns the readout on (persists). Same toggle on the title Settings page.
+Tell me if you still see FPS with the setting Off.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (Save export/import)
 
 ### Audience

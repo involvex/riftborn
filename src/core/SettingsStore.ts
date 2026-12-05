@@ -38,6 +38,8 @@ export type GameSettings = {
   musicVolume: number;
   mute: boolean;
   showDamageNumbers: boolean;
+  /** Corner FPS readout (default Off). */
+  showFps: boolean;
   /** 0 / 0.5 / 1 — camera shake intensity (Off / Low / Full). */
   shakeStrength: number;
   /**
@@ -97,6 +99,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   musicVolume: 0.5,
   mute: false,
   showDamageNumbers: true,
+  showFps: false,
   shakeStrength: 1,
   reduceFlashing: false,
   autoSellThreshold: 'off',
@@ -181,6 +184,7 @@ export class SettingsStore {
         mute: parsed.mute ?? DEFAULT_SETTINGS.mute,
         showDamageNumbers:
           parsed.showDamageNumbers ?? DEFAULT_SETTINGS.showDamageNumbers,
+        showFps: parsed.showFps ?? DEFAULT_SETTINGS.showFps,
         shakeStrength: parseShakeStrength(parsed),
         reduceFlashing:
           parsed.reduceFlashing ?? DEFAULT_SETTINGS.reduceFlashing,

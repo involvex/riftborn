@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  DEFAULT_SETTINGS,
   cycleAutoSellThreshold,
   cycleShakeStrength,
   parseAutoSellThreshold,
@@ -52,5 +53,11 @@ describe('autoSellThreshold settings', () => {
     expect(cycleAutoSellThreshold('off')).toBe('common');
     expect(cycleAutoSellThreshold('common')).toBe('magic');
     expect(cycleAutoSellThreshold('magic')).toBe('off');
+  });
+});
+
+describe('showFps setting', () => {
+  test('defaults Off', () => {
+    expect(DEFAULT_SETTINGS.showFps).toBe(false);
   });
 });

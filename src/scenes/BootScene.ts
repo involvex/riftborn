@@ -489,6 +489,14 @@ export class BootScene extends Phaser.Scene {
         },
       },
       {
+        label: `Show FPS: ${store.showFps ? 'ON' : 'OFF'}`,
+        onClick: () => {
+          settingsStore.save({ showFps: !store.showFps });
+          gameEvents.emit(Events.SETTINGS_CHANGED);
+          this.renderTitleSettings();
+        },
+      },
+      {
         label: `Haptics: ${store.haptics ? 'ON' : 'OFF'}`,
         onClick: () => {
           settingsStore.save({ haptics: !store.haptics });
