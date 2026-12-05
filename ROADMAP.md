@@ -88,9 +88,9 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 
 Post-Store feature track. One unchecked slice at a time (`/ship`).
 
-| #   | Slice                     | Why it matters                     | Done when                                                                     |
-| --- | ------------------------- | ---------------------------------- | ----------------------------------------------------------------------------- |
-| ☐   | **Save export/import (P6)** | Local-only saves have no backup  | JSON download/upload with `migrateCharacterSave` validation + overwrite confirm |
+| #   | Slice                       | Why it matters                  | Done when                                                                       |
+| --- | --------------------------- | ------------------------------- | ------------------------------------------------------------------------------- |
+| ☐   | **Save export/import (P6)** | Local-only saves have no backup | JSON download/upload with `migrateCharacterSave` validation + overwrite confirm |
 
 Next `/ship` takes P6. Remaining player-facing quick wins stay under **Next**.
 

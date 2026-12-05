@@ -25,10 +25,7 @@ import { getRiftElixirDef, isRiftElixirId } from '../systems/RiftElixir';
 import { addSlotIcon } from '../render/ItemIcons';
 import type { EquipmentSlots, InventorySlot } from '../types/save';
 import { uiFont, uiLayoutSpace, uiPx } from '../core/UiScale';
-import {
-  autoSellThresholdLabel,
-  settingsStore,
-} from '../core/SettingsStore';
+import { autoSellThresholdLabel, settingsStore } from '../core/SettingsStore';
 import type { GearInstance } from '../types/game';
 import {
   attachOverlayDismiss,
