@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { musicFallbackFreqs, resolveMusicPlayback } from './MusicPlayback';
 import { settingsStore } from './SettingsStore';
 
 /** Keys loaded in BootScene (`public/assets/audio/…`). */
@@ -23,16 +24,22 @@ export const MUSIC_KEYS = {
 
 type MusicTrack = keyof typeof MUSIC_KEYS;
 
+type MusicFallbackHandle = {
+  setGain: (volume: number) => void;
+  stop: () => void;
+};
+
 /**
  * SFX + music bus. Prefers Phaser-loaded audio files when a scene is
- * bound; falls back to WebAudio beeps so settings still work without
- * assets.
+ * bound; falls back to WebAudio beeps / soft pads so settings still
+ * work without assets.
  */
 class AudioBus {
   private ctx: AudioContext | null = null;
   private scene: Phaser.Scene | null = null;
   private music: Phaser.Sound.BaseSound | null = null;
   private musicTrack: MusicTrack | null = null;
+  private musicFallback: MusicFallbackHandle | null = null;
 
   /** Call from BootScene (or any scene with the audio cache). */
   bind(scene: Phaser.Scene): void {
@@ -190,20 +197,80 @@ class AudioBus {
     return s.masterVolume * s.musicVolume;
   }
 
+  private stopMusicFallback(): void {
+    if (!this.musicFallback) return;
+    this.musicFallback.stop();
+    this.musicFallback = null;
+  }
+
+  /**
+   * Soft looping pad when Phaser music WAV is missing / failed to load.
+   * Quiet under SFX; hub = sine drone, combat = triangle tension.
+   */
+  private startMusicFallback(track: MusicTrack): void {
+    this.stopMusicFallback();
+    const ctx = this.ensure();
+    this.musicTrack = track;
+    if (!ctx) return;
+    const vol = this.musicGain();
+    if (vol <= 0.001) return;
+
+    const freqs = musicFallbackFreqs(track);
+    const master = ctx.createGain();
+    master.gain.value = Math.max(0.0001, 0.045 * vol);
+    master.connect(ctx.destination);
+    const oscs: OscillatorNode[] = [];
+    const type: OscillatorType = track === 'hub' ? 'sine' : 'triangle';
+    for (const f of freqs) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = f;
+      g.gain.value = 0.45;
+      osc.connect(g);
+      g.connect(master);
+      osc.start();
+      oscs.push(osc);
+    }
+    this.musicFallback = {
+      setGain: (v) => {
+        master.gain.value = Math.max(0.0001, 0.045 * v);
+      },
+      stop: () => {
+        for (const o of oscs) {
+          try {
+            o.stop();
+          } catch {
+            /* already stopped */
+          }
+        }
+        try {
+          master.disconnect();
+        } catch {
+          /* already disconnected */
+        }
+      },
+    };
+  }
+
   /** Crossfade / swap hub vs combat loops. */
   playMusic(track: MusicTrack): void {
     const scene = this.scene;
-    if (!scene) return;
     const key = MUSIC_KEYS[track];
-    if (!scene.cache.audio.exists(key)) return;
-    if (this.musicTrack === track && this.music?.isPlaying) {
+    const hasCache = !!scene?.cache?.audio?.exists(key);
+    if (this.musicTrack === track && (this.music || this.musicFallback)) {
       this.applyMusicVolume();
       return;
     }
     this.stopMusic();
     const vol = this.musicGain();
-    if (vol <= 0.001) {
+    const mode = resolveMusicPlayback({ hasCache, volume: vol });
+    if (mode === 'deferred') {
       this.musicTrack = track;
+      return;
+    }
+    if (mode === 'fallback' || !scene) {
+      this.startMusicFallback(track);
       return;
     }
     try {
@@ -212,7 +279,7 @@ class AudioBus {
       this.musicTrack = track;
     } catch {
       this.music = null;
-      this.musicTrack = null;
+      this.startMusicFallback(track);
     }
   }
 
@@ -225,14 +292,24 @@ class AudioBus {
     const track = this.musicTrack;
     const scene = this.scene;
 
-    if (!this.music && track && scene && vol > 0.001) {
+    if (this.musicFallback) {
+      this.musicFallback.setGain(vol);
+      return;
+    }
+
+    if (!this.music && track && vol > 0.001) {
       const key = MUSIC_KEYS[track];
-      if (!scene.cache.audio.exists(key)) return;
+      const hasCache = !!scene?.cache?.audio?.exists(key);
+      if (!hasCache || !scene) {
+        this.startMusicFallback(track);
+        return;
+      }
       try {
         this.music = scene.sound.add(key, { loop: true, volume: vol });
         this.music.play();
       } catch {
         this.music = null;
+        this.startMusicFallback(track);
       }
       return;
     }
@@ -246,6 +323,7 @@ class AudioBus {
   }
 
   stopMusic(): void {
+    this.stopMusicFallback();
     if (this.music) {
       this.music.stop();
       this.music.destroy();

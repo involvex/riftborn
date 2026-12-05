@@ -86,16 +86,17 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **Save export/import (P6)** — Esc → Export/Import JSON; `migrateCharacterSave` + overwrite confirm
 - **Show FPS toggle (P7)** — Settings → Show FPS (default Off); FpsHud gated
 - **Hotkeys reset (P8)** — Hotkeys → Reset defaults only restores keybinds
+- **Music fallback (P9)** — WebAudio soft pad when Phaser music cache misses
 
 ## Now
 
 Post-Store feature track. One unchecked slice at a time (`/ship`).
 
-| #   | Slice                   | Why it matters                             | Done when                                                            |
-| --- | ----------------------- | ------------------------------------------ | -------------------------------------------------------------------- |
-| ☐   | **Music fallback (P9)** | SFX have WebAudio fallback, music does not | Music still plays (or degrades cleanly) when the Phaser cache misses |
+| #   | Slice                    | Why it matters                   | Done when                                                                                |
+| --- | ------------------------ | -------------------------------- | ---------------------------------------------------------------------------------------- |
+| ☐   | **Gate debug API (P10)** | Cheat hooks ship to every player | `installRiftbornDebug` only under `import.meta.env.DEV` or `?smoke=1`; smoke still works |
 
-Next `/ship` takes P9. Remaining player-facing quick wins stay under **Next**.
+Next `/ship` takes P10. Remaining player-facing quick wins stay under **Next**.
 
 ## Next — verification & infra
 
@@ -125,7 +126,7 @@ All extend existing systems; each lands with a pure helper + unit test and, wher
 | ✓   | **Save export/import**  | Local-only saves have no backup              | Shipped: Export/Import JSON; migrate + overwrite confirm                                 |
 | ✓   | **Show FPS toggle**     | FPS readout is always on                     | Shipped: Settings → Show FPS (default Off); FpsHud gated                                 |
 | ✓   | **Hotkeys reset bug**   | Reset wipes _all_ settings, not just keys    | Shipped: Hotkeys → Reset defaults via `resetHotkeys()` only                              |
-| P9  | **Music fallback**      | SFX have WebAudio fallback, music does not   | Music still plays (or degrades cleanly) when the Phaser cache misses                     |
+| ✓   | **Music fallback**      | SFX have WebAudio fallback, music does not   | Shipped: WebAudio hub/combat pad when Phaser music cache misses                          |
 | P10 | **Gate debug API**      | Cheat hooks ship to every player             | `installRiftbornDebug` only under `import.meta.env.DEV` or `?smoke=1`; smoke still works |
 
 Skip inventing new frameworks — extend `WorldArt` / `WorldScene` / `Npc` /

@@ -3,6 +3,27 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (Music fallback)
+
+### Audience
+
+Friends on flaky networks / older devices where music WAVs fail to load.
+
+### Announcement
+
+If hub/combat music files miss the Phaser cache, you still get a soft
+WebAudio pad (hub drone / combat tension) instead of silence. Volume
+and mute still apply. Tell me if the pad is too loud under SFX.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (Hotkeys reset)
 
 ### Audience
