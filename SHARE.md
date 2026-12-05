@@ -3,6 +3,27 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (Hotkeys reset)
+
+### Audience
+
+Friends who rebound keys and hit Reset expecting only binds to restore.
+
+### Announcement
+
+Hotkeys → **Reset defaults** now restores keybinds only — volumes, Show
+FPS, auto-sell, and the rest stay as you left them. Tell me if anything
+else still gets wiped.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (Show FPS)
 
 ### Audience

@@ -192,5 +192,5 @@ Save version is in `SaveStore` / `CharacterSave` (v5). Mid-rift runs persist via
 
 ## Current work
 
-See [`ROADMAP.md`](ROADMAP.md) — **Now** is Hotkeys reset bug (P8);
+See [`ROADMAP.md`](ROADMAP.md) — **Now** is Music fallback (P9);
 feature backlog under **Later**.

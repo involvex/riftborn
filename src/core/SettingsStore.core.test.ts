@@ -1,12 +1,42 @@
-import { describe, expect, test } from 'bun:test';
+import { beforeAll, describe, expect, test } from 'bun:test';
 import {
+  DEFAULT_HOTKEYS,
   DEFAULT_SETTINGS,
+  SettingsStore,
   cycleAutoSellThreshold,
   cycleShakeStrength,
   parseAutoSellThreshold,
   parseShakeStrength,
   shakeStrengthLabel,
 } from './SettingsStore';
+
+function installMemoryLocalStorage(): void {
+  const store = new Map<string, string>();
+  const api = {
+    getItem(key: string) {
+      return store.has(key) ? store.get(key)! : null;
+    },
+    setItem(key: string, value: string) {
+      store.set(key, String(value));
+    },
+    removeItem(key: string) {
+      store.delete(key);
+    },
+    clear() {
+      store.clear();
+    },
+    key(i: number) {
+      return [...store.keys()][i] ?? null;
+    },
+    get length() {
+      return store.size;
+    },
+  };
+  Object.defineProperty(globalThis, 'localStorage', {
+    value: api,
+    configurable: true,
+  });
+}
 
 describe('parseShakeStrength', () => {
   test('migrates legacy screenShake false to Off', () => {
@@ -59,5 +89,27 @@ describe('autoSellThreshold settings', () => {
 describe('showFps setting', () => {
   test('defaults Off', () => {
     expect(DEFAULT_SETTINGS.showFps).toBe(false);
+  });
+});
+
+describe('resetHotkeys', () => {
+  beforeAll(() => {
+    installMemoryLocalStorage();
+  });
+
+  test('restores keybinds without wiping other settings', () => {
+    const store = new SettingsStore();
+    store.save({
+      masterVolume: 0.2,
+      mute: true,
+      showFps: true,
+      hotkeys: { ...DEFAULT_HOTKEYS, gather: 'F', inventory: 'B' },
+    });
+    store.resetHotkeys();
+    const s = store.get();
+    expect(s.hotkeys).toEqual(DEFAULT_HOTKEYS);
+    expect(s.masterVolume).toBe(0.2);
+    expect(s.mute).toBe(true);
+    expect(s.showFps).toBe(true);
   });
 });
