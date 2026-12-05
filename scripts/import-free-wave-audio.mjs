@@ -3,7 +3,7 @@
  *
  *   bun run scripts/import-free-wave-audio.mjs
  */
-import { copyFile, mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -109,20 +109,19 @@ async function main() {
   );
   console.log('music combat.wav');
 
-  // Stage boss + dungeon loops without wiring (no playback hook yet).
-  const staged = path.join(STAGE, 'music/staged');
-  await mkdir(staged, { recursive: true });
+  await backup(MUSIC_OUT, 'rift.wav');
   await toWav(
     path.join(STAGE, 'music/dungeon002.ogg'),
-    path.join(staged, 'rift-ambient.wav'),
+    path.join(MUSIC_OUT, 'rift.wav'),
   );
-  const bossSrc = path.join(STAGE, 'music/boss-battle.wav');
-  await copyFile(bossSrc, path.join(staged, 'boss-battle.wav'));
-  await writeFile(
-    path.join(staged, 'README.txt'),
-    'rift-ambient.wav + boss-battle.wav staged from CC0 OGA; not wired in AudioBus yet.\n',
+  console.log('music rift.wav');
+
+  await backup(MUSIC_OUT, 'boss.wav');
+  await toWav(
+    path.join(STAGE, 'music/boss-battle.wav'),
+    path.join(MUSIC_OUT, 'boss.wav'),
   );
-  console.log('staged rift/boss music under', staged);
+  console.log('music boss.wav');
   console.log('done free-wave audio');
 }
 

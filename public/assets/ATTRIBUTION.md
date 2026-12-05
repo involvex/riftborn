@@ -22,8 +22,10 @@ Free-wave CC0 replacements (2026-12-05) for the jam synth placeholders:
   https://opengameart.org/content/town-theme-rpg · CC0 → `hub.wav`
 - **Battle Theme A** — cynicmusic
   https://opengameart.org/content/battle-theme-a · CC0 → `combat.wav`
-- **Dungeon Ambience** — yd · CC0 (staged, not wired)
-- **Boss Battle Music** — SubspaceAudio / Juhani Junkala · CC0 (staged)
+- **Dungeon Ambience** — yd
+  https://opengameart.org/content/dungeon-ambience · CC0 → `rift.wav`
+- **Boss Battle Music** — SubspaceAudio / Juhani Junkala
+  https://opengameart.org/content/boss-battle-music · CC0 → `boss.wav`
 
 Regenerate mappings with `bun run scripts/import-free-wave-audio.mjs`.
 

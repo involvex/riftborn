@@ -21,4 +21,6 @@ export function preloadAudio(scene: Phaser.Scene): void {
   }
   scene.load.audio(MUSIC_KEYS.hub, 'assets/audio/music/hub.wav');
   scene.load.audio(MUSIC_KEYS.combat, 'assets/audio/music/combat.wav');
+  scene.load.audio(MUSIC_KEYS.rift, 'assets/audio/music/rift.wav');
+  scene.load.audio(MUSIC_KEYS.boss, 'assets/audio/music/boss.wav');
 }

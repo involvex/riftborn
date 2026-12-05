@@ -20,6 +20,8 @@ export const SFX_KEYS = {
 export const MUSIC_KEYS = {
   hub: 'music-hub',
   combat: 'music-combat',
+  rift: 'music-rift',
+  boss: 'music-boss',
 } as const;
 
 type MusicTrack = keyof typeof MUSIC_KEYS;

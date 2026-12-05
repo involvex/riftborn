@@ -133,7 +133,7 @@
       "license": "CC0-1.0",
       "price": "permanently free",
       "claim": "dungeon002.ogg",
-      "import": "Stage only unless rift ambient hook exists",
+      "import": "rift.wav (rift explore ambient)",
       "folder": "audio/music"
     },
     {
@@ -153,7 +153,7 @@
       "license": "CC0-1.0",
       "price": "permanently free",
       "claim": "Juhani Junkala - Epic Boss Battle [Seamlessly Looping].wav",
-      "import": "Stage only unless boss music hook exists",
+      "import": "boss.wav (living Rift Lord)",
       "folder": "audio/music"
     }
   ],
