@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  cycleAutoSellThreshold,
   cycleShakeStrength,
+  parseAutoSellThreshold,
   parseShakeStrength,
   shakeStrengthLabel,
 } from './SettingsStore';
@@ -38,5 +40,17 @@ describe('shakeStrengthLabel', () => {
     expect(shakeStrengthLabel(0)).toBe('Off');
     expect(shakeStrengthLabel(0.5)).toBe('Low');
     expect(shakeStrengthLabel(1)).toBe('Full');
+  });
+});
+
+describe('autoSellThreshold settings', () => {
+  test('parse migrates autoSellJunk and cycles Off/Common/Magic+', () => {
+    expect(parseAutoSellThreshold({ autoSellJunk: true })).toBe('common');
+    expect(parseAutoSellThreshold({ autoSellThreshold: 'magic' })).toBe(
+      'magic',
+    );
+    expect(cycleAutoSellThreshold('off')).toBe('common');
+    expect(cycleAutoSellThreshold('common')).toBe('magic');
+    expect(cycleAutoSellThreshold('magic')).toBe('off');
   });
 });

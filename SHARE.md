@@ -3,6 +3,29 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (Auto-sell threshold)
+
+### Audience
+
+Friends who want commons gone but still keep magic drops for rerolls.
+
+### Announcement
+
+Auto-sell is no longer just ON/OFF. Esc → Settings cycles **Off /
+Common / Magic+**. Common matches the old junk toggle; Magic+ also
+sells magic gear on pickup (rare+ stays). Old saves with Auto-sell
+junk ON migrate to Common. Tell me which threshold you actually leave
+on after a few rifts.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (Bag filter chips)
 
 ### Audience

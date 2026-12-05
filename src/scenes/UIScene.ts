@@ -13,6 +13,8 @@ import {
   refreshGraphicsProfile,
 } from '../core/GraphicsQuality';
 import {
+  autoSellThresholdLabel,
+  cycleAutoSellThreshold,
   cycleShakeStrength,
   cycleShiftFxIntensity,
   settingsStore,
@@ -1315,9 +1317,11 @@ export class UIScene extends Phaser.Scene {
           },
         },
         {
-          label: `Auto-sell junk: ${s.autoSellJunk ? 'ON' : 'OFF'}`,
+          label: `Auto-sell: ${autoSellThresholdLabel(s.autoSellThreshold)}`,
           onClick: () => {
-            settingsStore.save({ autoSellJunk: !s.autoSellJunk });
+            settingsStore.save({
+              autoSellThreshold: cycleAutoSellThreshold(s.autoSellThreshold),
+            });
             gameEvents.emit(Events.SETTINGS_CHANGED);
             this.renderMenuPage();
           },

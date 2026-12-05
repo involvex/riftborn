@@ -1,3 +1,6 @@
+import type { AutoSellThreshold } from '../systems/AutoSellThreshold';
+import { parseAutoSellThreshold } from '../systems/AutoSellThreshold';
+
 export type HotkeyAction =
   | 'gather'
   | 'craft'
@@ -22,6 +25,13 @@ export type HotkeyMap = Record<HotkeyAction, string>;
 /** Auto = Medium on touch / coarse devices, High on desktop. */
 export type GraphicsQualitySetting = 'auto' | 'high' | 'medium' | 'low';
 
+export type { AutoSellThreshold } from '../systems/AutoSellThreshold';
+export {
+  autoSellThresholdLabel,
+  cycleAutoSellThreshold,
+  parseAutoSellThreshold,
+} from '../systems/AutoSellThreshold';
+
 export type GameSettings = {
   masterVolume: number;
   sfxVolume: number;
@@ -35,8 +45,11 @@ export type GameSettings = {
    * (photosensitivity). Beams / tint / shake still run.
    */
   reduceFlashing: boolean;
-  /** Auto-convert common gear drops to gold. */
-  autoSellJunk: boolean;
+  /**
+   * Auto-sell gear at or below this rarity when looting.
+   * Legacy `autoSellJunk: true` migrates to `common`.
+   */
+  autoSellThreshold: AutoSellThreshold;
   /** Touch pad vibration via navigator.vibrate when available. */
   haptics: boolean;
   /** 0 / 0.5 / 1 — ash/shadow transition intensity. */
@@ -86,7 +99,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   showDamageNumbers: true,
   shakeStrength: 1,
   reduceFlashing: false,
-  autoSellJunk: false,
+  autoSellThreshold: 'off',
   haptics: true,
   shiftFxIntensity: 1,
   graphicsQuality: 'auto',
@@ -155,6 +168,7 @@ export class SettingsStore {
       if (!raw) return this.data;
       const parsed = JSON.parse(raw) as Partial<GameSettings> & {
         screenShake?: boolean;
+        autoSellJunk?: boolean;
       };
       this.data = {
         masterVolume: clamp01(
@@ -170,7 +184,7 @@ export class SettingsStore {
         shakeStrength: parseShakeStrength(parsed),
         reduceFlashing:
           parsed.reduceFlashing ?? DEFAULT_SETTINGS.reduceFlashing,
-        autoSellJunk: parsed.autoSellJunk ?? DEFAULT_SETTINGS.autoSellJunk,
+        autoSellThreshold: parseAutoSellThreshold(parsed),
         haptics: parsed.haptics ?? DEFAULT_SETTINGS.haptics,
         shiftFxIntensity: clamp01(
           parsed.shiftFxIntensity ?? DEFAULT_SETTINGS.shiftFxIntensity,

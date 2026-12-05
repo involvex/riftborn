@@ -9,7 +9,8 @@ import type {
 } from '../types/game';
 import type { EquipmentSlots, InventorySlot } from '../types/save';
 import itemsData from '../data/items.json';
-import { gearSellValue, isJunkGear } from './Economy';
+import { gearSellValue } from './Economy';
+import { shouldAutoSellGear } from './AutoSellThreshold';
 import {
   emptyGearStats,
   migrateGearInstance,
@@ -126,11 +127,12 @@ export class InventorySystem {
 
   /**
    * Add gear to the bag. When `allowAutosell` (default true) and settings
-   * auto-sell junk, common pieces convert to gold instead.
+   * auto-sell threshold matches, pieces convert to gold instead.
    */
   addGear(item: GearInstance, opts: { allowAutosell?: boolean } = {}): boolean {
     const allowAutosell = opts.allowAutosell !== false;
-    if (allowAutosell && settingsStore.get().autoSellJunk && isJunkGear(item)) {
+    const threshold = settingsStore.get().autoSellThreshold;
+    if (allowAutosell && shouldAutoSellGear(item, threshold)) {
       const gold = gearSellValue(item);
       this.add('gold', gold);
       gameEvents.emit(Events.JUNK_SOLD, { item, gold, auto: true });
