@@ -15,6 +15,9 @@ describe('SpriteAtlas enemySpriteKey', () => {
 
   test('new enemy mappings', () => {
     expect(enemySpriteKey('enemy_rift_goblin')).toBe('spr_enemy_rift_goblin');
+    expect(enemySpriteKey('skeleton_warrior')).toBe('spr_skeleton_warrior');
+    expect(enemySpriteKey('skeleton_hound')).toBe('spr_skeleton_hound');
+    expect(enemySpriteKey('skeleton_king')).toBe('spr_skeleton_king');
     expect(enemySpriteKey('enemy_shadow_wolf')).toBe('spr_enemy_shadow_wolf');
     expect(enemySpriteKey('enemy_bone_archer')).toBe('spr_enemy_bone_archer');
     expect(enemySpriteKey('enemy_rift_wraith')).toBe('spr_enemy_rift_wraith');

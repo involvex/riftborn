@@ -1,0 +1,168 @@
+{
+  "wave": "top5-free-only",
+  "verifiedAt": "2026-12-05",
+  "claimedAt": "2026-12-05",
+  "rule": "Permanently free packs only. Skip paid upgrades, timed sales, and free demos of paid sets. Claim free files in browser; agents import curated slices only.",
+  "stagingDir": "I:/Downloads/riftborn-gratis",
+  "note": "SBS tiles claimed via OGA CC0 mirrors (same packs as itch). Mekai/PVFX claimed as FREE itch files only (€0). Kenney.nl direct zip returned HTML; OGA Kenney mirrors used for particles + RPG audio.",
+  "packs": [
+    {
+      "id": "sbs-floor",
+      "title": "Isometric Tiles - Floor Pack",
+      "url": "https://screamingbrainstudios.itch.io/isotilepack",
+      "license": "CC0-1.0",
+      "price": "permanently free",
+      "claim": "SBS - Isometric Floor Tiles - Large 256x128.rar",
+      "import": "Curated 256x128 floors into public/assets/tiles + BiomeLook",
+      "folder": "tiles/sbs-floor"
+    },
+    {
+      "id": "sbs-wall",
+      "title": "Isometric Tiles - Wall Pack",
+      "url": "https://screamingbrainstudios.itch.io/isowallpack",
+      "license": "CC0-1.0",
+      "price": "permanently free (PWYW tip optional)",
+      "claim": "SBS - Isometric Wall Pack - Large.rar",
+      "import": "Optional few wall/prop PNGs only; no autotile system",
+      "folder": "tiles/sbs-wall"
+    },
+    {
+      "id": "sbs-object",
+      "title": "Isometric Tiles - Object Pack",
+      "url": "https://screamingbrainstudios.itch.io/isometric-object-pack",
+      "license": "CC0-1.0",
+      "price": "permanently free",
+      "claim": "SBS - Isometric Object Pack.rar",
+      "import": "Few crates/columns under public/assets/props",
+      "folder": "tiles/sbs-object"
+    },
+    {
+      "id": "mekai-warrior",
+      "title": "Mekai Pack 1 Bone Crew — FREE Skeleton Warrior only",
+      "url": "https://mekai-games.itch.io/skeleton-series-pack-1-bone-crew",
+      "license": "Custom (commercial OK, credit appreciated; no resale/NFT/AI training)",
+      "price": "FREE file only — ignore €2.99 zips",
+      "claim": "SkeletonSeries_SkeletonWarrior_FREE_v1.0.zip",
+      "import": "Scale 96px 8-dir into 128px sheet; new enemy id",
+      "folder": "enemies/mekai-warrior"
+    },
+    {
+      "id": "mekai-hound",
+      "title": "Mekai Pack 2 Dark Hunt — FREE Skeleton Hound only",
+      "url": "https://mekai-games.itch.io/skeleton-series-pack-2-dark-hunt",
+      "license": "Custom (commercial OK, credit appreciated; no resale/NFT/AI training)",
+      "price": "FREE file only — ignore paid zips",
+      "claim": "SkeletonSeries_SkeletonHound_FREE_v1.0.zip",
+      "import": "Scale into 128px sheet; new enemy id",
+      "folder": "enemies/mekai-hound"
+    },
+    {
+      "id": "mekai-king",
+      "title": "Mekai Pack 3 Undead Lords — FREE Skeleton King only",
+      "url": "https://mekai-games.itch.io/fantasy-medieval-series-pack-3-undead-lords",
+      "license": "Custom (commercial OK, credit appreciated; no resale/NFT/AI training)",
+      "price": "FREE file only — ignore paid zips",
+      "claim": "Skeleton King FREE classic zip from download page",
+      "import": "Scale into 128px sheet; boss/elite enemy id",
+      "folder": "enemies/mekai-king"
+    },
+    {
+      "id": "pvfx-foundry",
+      "title": "PVFX Foundry",
+      "url": "https://nerijs.itch.io/pvfx-foundry",
+      "license": "CC0-1.0",
+      "price": "permanently free (optional tip)",
+      "claim": "PVFX-Foundry-1.3.0.zip",
+      "import": "Replace eight hackcraft particle keys",
+      "folder": "vfx/pvfx-foundry"
+    },
+    {
+      "id": "kenney-particles",
+      "title": "Kenney Particle Pack",
+      "url": "https://kenney.nl/assets/particle-pack",
+      "license": "CC0-1.0",
+      "price": "permanently free",
+      "claim": "kenney_particlePack.zip (also on OGA)",
+      "import": "Soft particle textures if PVFX gaps remain",
+      "folder": "vfx/kenney-particles"
+    },
+    {
+      "id": "sfx-80-cc0",
+      "title": "80 CC0 RPG SFX",
+      "url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "price": "permanently free",
+      "claim": "80-CC0-RPG-SFX.zip",
+      "import": "Map blades/creatures/spells/loot onto AudioAssets keys",
+      "folder": "audio/sfx-80-cc0"
+    },
+    {
+      "id": "kenney-rpg-audio",
+      "title": "Kenney RPG Audio",
+      "url": "https://kenney.nl/assets/rpg-audio",
+      "license": "CC0-1.0",
+      "price": "permanently free",
+      "claim": "Kenney RPG Audio zip",
+      "import": "Footsteps/weapons fillers for SFX keys",
+      "folder": "audio/kenney-rpg"
+    },
+    {
+      "id": "kenney-impact",
+      "title": "Kenney Impact Sounds",
+      "url": "https://kenney.nl/assets/impact-sounds",
+      "license": "CC0-1.0",
+      "price": "permanently free",
+      "claim": "Kenney Impact Sounds zip",
+      "import": "Hit/impact for hit.wav",
+      "folder": "audio/kenney-impact"
+    },
+    {
+      "id": "music-town",
+      "title": "Town Theme RPG",
+      "url": "https://opengameart.org/content/town-theme-rpg",
+      "license": "CC0-1.0",
+      "price": "permanently free",
+      "claim": "TownTheme.mp3",
+      "import": "hub.wav",
+      "folder": "audio/music"
+    },
+    {
+      "id": "music-dungeon",
+      "title": "Dungeon Ambience",
+      "url": "https://opengameart.org/content/dungeon-ambience",
+      "license": "CC0-1.0",
+      "price": "permanently free",
+      "claim": "dungeon002.ogg",
+      "import": "Stage only unless rift ambient hook exists",
+      "folder": "audio/music"
+    },
+    {
+      "id": "music-battle",
+      "title": "Battle Theme A",
+      "url": "https://opengameart.org/content/battle-theme-a",
+      "license": "CC0-1.0",
+      "price": "permanently free",
+      "claim": "battleThemeA.mp3",
+      "import": "combat.wav",
+      "folder": "audio/music"
+    },
+    {
+      "id": "music-boss",
+      "title": "Boss Battle Music",
+      "url": "https://opengameart.org/content/boss-battle-music",
+      "license": "CC0-1.0",
+      "price": "permanently free",
+      "claim": "Juhani Junkala - Epic Boss Battle [Seamlessly Looping].wav",
+      "import": "Stage only unless boss music hook exists",
+      "folder": "audio/music"
+    }
+  ],
+  "excluded": [
+    "Lords of Pain (free demo of paid)",
+    "pimen Battle VFX paid remainder",
+    "monogon Isometric Dungeon Crawler paid/ND",
+    "SmallScaleInt paid pack",
+    "Leohpaz RPG Essentials (not Top 5; custom terms)",
+    "UI / fonts / Shikashi / game-icons (out of wave)"
+  ]
+}

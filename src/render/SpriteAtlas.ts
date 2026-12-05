@@ -42,6 +42,9 @@ const SHEET_KEYS = [
   'spr_ash_scout',
   'spr_ash_bramble',
   'spr_rift_mender',
+  'spr_skeleton_warrior',
+  'spr_skeleton_hound',
+  'spr_skeleton_king',
 ] as const;
 
 const NODE_KEYS = ['spr_tree', 'spr_vein'] as const;
@@ -113,6 +116,12 @@ export function ensureGameSprites(scene: Phaser.Scene): void {
       generateEnemy(scene, key, '#5A9A48', '#6ABF5A', 'crawler');
     } else if (key === 'spr_rift_mender') {
       generateEnemy(scene, key, '#5AC08A', '#A0E8B8', 'wisp');
+    } else if (key === 'spr_skeleton_warrior') {
+      generateEnemy(scene, key, '#C8C0B0', '#E8E0D0', 'shade');
+    } else if (key === 'spr_skeleton_hound') {
+      generateEnemy(scene, key, '#B0A898', '#D0C8B8', 'wisp');
+    } else if (key === 'spr_skeleton_king') {
+      generateEnemy(scene, key, '#D4B060', '#F0E0A0', 'lord');
     } else {
       generateEnemy(scene, key, '#5A3A6A', '#8A5A9A', 'shade');
     }
@@ -160,6 +169,9 @@ export function enemySpriteKey(defId: string): string {
   if (defId === 'enemy_bone_archer') return 'spr_enemy_bone_archer';
   if (defId === 'enemy_rift_wraith') return 'spr_enemy_rift_wraith';
   if (defId === 'rift_mender') return 'spr_rift_mender';
+  if (defId === 'skeleton_warrior') return 'spr_skeleton_warrior';
+  if (defId === 'skeleton_hound') return 'spr_skeleton_hound';
+  if (defId === 'skeleton_king') return 'spr_skeleton_king';
   return 'spr_shade';
 }
 
