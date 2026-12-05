@@ -24,6 +24,8 @@ import {
   DEFAULT_HOTKEYS,
 } from '../core/SettingsStore';
 import { isFullscreen, setFullscreen } from '../core/Fullscreen';
+import { downloadTextFile, pickTextFile } from '../core/SaveFileIo';
+import { saveStore } from '../core/SaveStore';
 import { createVolumeSlider } from '../ui/VolumeSlider';
 import { DamageNumberPool } from '../ui/DamageNumberPool';
 import {
@@ -61,6 +63,14 @@ import { shouldShowTouchControls, TouchControls } from '../ui/TouchControls';
 import { TutorialOverlay } from '../ui/TutorialOverlay';
 import { FirstSessionHint } from '../ui/FirstSessionHint';
 import { resetIntroProgress } from '../systems/IntroReplay';
+import {
+  buildSaveExport,
+  parseSaveImport,
+  saveExportFilename,
+  saveImportConfirmLines,
+  stringifySaveExport,
+} from '../systems/SaveExport';
+import type { CharacterSave } from '../types/save';
 import {
   hasCompletedFirstSession,
   markFirstSessionCompleted,
@@ -1374,6 +1384,16 @@ export class UIScene extends Phaser.Scene {
           },
         },
         {
+          label: 'Export save',
+          onClick: () => this.exportActiveSave(),
+        },
+        {
+          label: 'Import save…',
+          onClick: () => {
+            void this.beginImportSave();
+          },
+        },
+        {
           label: 'Replay intro',
           onClick: () => {
             resetIntroProgress();
@@ -1754,6 +1774,61 @@ export class UIScene extends Phaser.Scene {
     } else {
       this.toastText.setPosition(this.scale.width / 2, 72);
     }
+  }
+
+  private exportActiveSave(): void {
+    const character = gameState.toSave();
+    const slot = saveStore.getActiveSlot();
+    const json = stringifySaveExport(buildSaveExport(character, slot));
+    downloadTextFile(saveExportFilename(character, slot), json);
+    this.toast('Save exported');
+  }
+
+  private async beginImportSave(): Promise<void> {
+    const text = await pickTextFile();
+    if (text === null) return;
+    const parsed = parseSaveImport(text);
+    if (!parsed.ok) {
+      this.toast(parsed.error);
+      return;
+    }
+    this.promptImportOverwrite(parsed.character);
+  }
+
+  private promptImportOverwrite(character: CharacterSave): void {
+    this.closeAllPanels();
+    this.summaryOverlay.show({
+      title: 'Import save',
+      lines: saveImportConfirmLines(character).map((text) => ({ text })),
+      actionLabel: 'Overwrite',
+      onAction: () => {
+        this.summaryOverlay.hide();
+        this.setModalChrome(false);
+        this.applyImportedSave(character);
+      },
+      onCancel: () => {
+        this.summaryOverlay.hide();
+        this.setModalChrome(false);
+        this.scene.resume('WorldScene');
+        this.toast('Import cancelled');
+        this.refresh();
+      },
+    });
+    this.setModalChrome(true);
+    this.pauseWorldSafe();
+  }
+
+  private applyImportedSave(character: CharacterSave): void {
+    gameState.applySave(character);
+    saveStore.save(character);
+    this.hideMenu();
+    const world = this.scene.get('WorldScene');
+    if (world && world.scene.isActive()) {
+      world.scene.restart();
+    }
+    this.scene.resume('WorldScene');
+    this.toast(`Imported ${character.name}`);
+    this.refresh();
   }
 
   private toast(text: string, color = '#e8e4d8'): void {
