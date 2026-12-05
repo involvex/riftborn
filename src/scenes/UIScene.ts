@@ -154,6 +154,8 @@ export class UIScene extends Phaser.Scene {
   private charOpen = false;
   private craftOpen = false;
   private menuOpen = false;
+  /** Last setModalChrome arg — SETTINGS_CHANGED reuses it for FPS. */
+  private modalChromeOn = false;
   private menuPage: MenuPage = 'root';
   private awaitingRebind: HotkeyAction | null = null;
   private rebindHint!: Phaser.GameObjects.Text;
@@ -602,6 +604,7 @@ export class UIScene extends Phaser.Scene {
         this.bindHotkeys();
         this.hotkeyDock.refresh();
         refreshGraphicsProfile();
+        this.syncFpsHudChrome();
       }),
       gameEvents.on('ui:mapSnapshot', (p) => {
         const snap = p as MapSnapshot;
@@ -1327,6 +1330,14 @@ export class UIScene extends Phaser.Scene {
           },
         },
         {
+          label: `Show FPS: ${s.showFps ? 'ON' : 'OFF'}`,
+          onClick: () => {
+            settingsStore.save({ showFps: !s.showFps });
+            gameEvents.emit(Events.SETTINGS_CHANGED);
+            this.renderMenuPage();
+          },
+        },
+        {
           label: `Auto-sell: ${autoSellThresholdLabel(s.autoSellThreshold)}`,
           onClick: () => {
             settingsStore.save({
@@ -1604,14 +1615,20 @@ export class UIScene extends Phaser.Scene {
 
   /** Hide stick/fps under modals so they don't fight the panel (and burn FPS). */
   private setModalChrome(modal: boolean): void {
+    this.modalChromeOn = modal;
     const touch = shouldShowTouchControls();
     if (touch) {
       this.touchControls.setEnabled(!modal);
       this.abilityBar.root.setVisible(!modal);
     }
-    this.fpsHud.root.setVisible(!modal);
+    this.syncFpsHudChrome();
     this.miniMap.root.setVisible(!modal);
     this.hudBars.root.setVisible(!modal);
+  }
+
+  /** FPS stays off unless Settings → Show FPS is on (and no modal). */
+  private syncFpsHudChrome(): void {
+    this.fpsHud.setVisible(!this.modalChromeOn);
   }
 
   private refreshCharBody(): void {

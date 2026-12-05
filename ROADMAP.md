@@ -84,16 +84,17 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **Bag filter chips (P4)** — All / Gear / Mats / Magic+ / Set chips; Sort keeps rarity order; touch chips ≥36px
 - **Auto-sell threshold (P5)** — Off / Common / Magic+; legacy `autoSellJunk` migrates to Common
 - **Save export/import (P6)** — Esc → Export/Import JSON; `migrateCharacterSave` + overwrite confirm
+- **Show FPS toggle (P7)** — Settings → Show FPS (default Off); FpsHud gated
 
 ## Now
 
 Post-Store feature track. One unchecked slice at a time (`/ship`).
 
-| #   | Slice                    | Why it matters           | Done when                                             |
-| --- | ------------------------ | ------------------------ | ----------------------------------------------------- |
-| ☐   | **Show FPS toggle (P7)** | FPS readout is always on | Setting defaults Off, persists, reachable in Settings |
+| #   | Slice                      | Why it matters                            | Done when                                                       |
+| --- | -------------------------- | ----------------------------------------- | --------------------------------------------------------------- |
+| ☐   | **Hotkeys reset bug (P8)** | Reset wipes _all_ settings, not just keys | Hotkeys page resets only `hotkeys` via partial save + unit test |
 
-Next `/ship` takes P7. Remaining player-facing quick wins stay under **Next**.
+Next `/ship` takes P8. Remaining player-facing quick wins stay under **Next**.
 
 ## Next — verification & infra
 
@@ -121,7 +122,7 @@ All extend existing systems; each lands with a pure helper + unit test and, wher
 | ✓   | **Bag filter chips**    | 48 slots with no quick rarity view           | Shipped: All / Gear / Mats / Magic+ / Set chips; packed grid; touch chips ≥36px          |
 | ✓   | **Auto-sell threshold** | Junk toggle is all-or-nothing                | Shipped: Off / Common / Magic+; legacy `autoSellJunk` → Common                           |
 | ✓   | **Save export/import**  | Local-only saves have no backup              | Shipped: Export/Import JSON; migrate + overwrite confirm                                 |
-| P7  | **Show FPS toggle**     | FPS readout is always on                     | Setting defaults Off, persists, reachable in Settings                                    |
+| ✓   | **Show FPS toggle**     | FPS readout is always on                     | Shipped: Settings → Show FPS (default Off); FpsHud gated                                 |
 | P8  | **Hotkeys reset bug**   | Reset wipes _all_ settings, not just keys    | Hotkeys page resets only `hotkeys` via partial save + unit test                          |
 | P9  | **Music fallback**      | SFX have WebAudio fallback, music does not   | Music still plays (or degrades cleanly) when the Phaser cache misses                     |
 | P10 | **Gate debug API**      | Cheat hooks ship to every player             | `installRiftbornDebug` only under `import.meta.env.DEV` or `?smoke=1`; smoke still works |

@@ -69,7 +69,7 @@ Agent skill: `.agents/skills/expo-android-games` (browser `?touch=1` + phone vie
 
 Touch HUD: `TouchControls` (stick / ATK / E / DASH) + raised ability bar. Desktop: `HotkeyDock` + flush `MiniMap`.
 
-**Graphics quality:** Auto → **Medium** (`renderScale` 0.85) on touch / coarse; **High** on desktop. **Low** (0.65) stays the FPS escape hatch. Cycle Auto → Low → Medium → High. World labels use `WorldLabelStyle` (16px touch); HUD floors at `TOUCH_FONT_MIN_PX` 15.
+**Graphics quality:** Auto → **Medium** (`renderScale` 0.85) on touch / coarse; **High** on desktop. **Low** (0.65) stays the FPS escape hatch. Cycle Auto → Low → Medium → High. **Show FPS** (Settings, default Off) gates the corner `FpsHud`. World labels use `WorldLabelStyle` (16px touch); HUD floors at `TOUCH_FONT_MIN_PX` 15.
 
 **Floor tiles:** `public/assets/tiles/*.png` are **256×128** iso diamonds (`TILE_ART_SCALE` 0.25). Biome floors via `BiomeLook.floorTiles` + `biome.tileWeights` / `pickWeightedTileKey`; hub plaza uses `tile_hub_plaza_warm` / `tile_hub_cobble_wet`. Import: `bun run scripts/import-tiles-2x.mjs`.
 
@@ -192,5 +192,5 @@ Save version is in `SaveStore` / `CharacterSave` (v5). Mid-rift runs persist via
 
 ## Current work
 
-See [`ROADMAP.md`](ROADMAP.md) — **Now** is Show FPS toggle (P7);
+See [`ROADMAP.md`](ROADMAP.md) — **Now** is Hotkeys reset bug (P8);
 feature backlog under **Later**.

@@ -1,11 +1,12 @@
 import Phaser from 'phaser';
+import { settingsStore } from '../core/SettingsStore';
 import { uiFontGameSize, uiFontSize } from '../core/UiFont';
 import { shouldShowTouchControls } from './TouchControls';
 import { computeGameTouchLayout } from './TouchLayout';
 
 /**
- * Corner FPS readout. Top-left under HP strip on phones so it isn't
- * buried under the stick.
+ * Corner FPS readout. Hidden unless Settings → Show FPS is on.
+ * On phones it sits above the stick so it isn't buried.
  */
 export class FpsHud {
   readonly root: Phaser.GameObjects.Container;
@@ -14,6 +15,7 @@ export class FpsHud {
   private acc = 0;
   private frames = 0;
   private shown = 0;
+  private enabled = false;
 
   constructor(scene: Phaser.Scene) {
     this.scene = scene;
@@ -31,7 +33,18 @@ export class FpsHud {
       })
       .setOrigin(0, 0);
     this.root.add(this.label);
+    this.syncEnabled();
     this.layout();
+  }
+
+  /** Apply settings + modal chrome. */
+  setVisible(want: boolean): void {
+    this.enabled = want && settingsStore.get().showFps;
+    this.root.setVisible(this.enabled);
+  }
+
+  syncEnabled(): void {
+    this.setVisible(true);
   }
 
   layout(): void {
@@ -56,6 +69,7 @@ export class FpsHud {
   }
 
   tick(deltaMs: number): void {
+    if (!this.enabled) return;
     this.acc += deltaMs;
     this.frames += 1;
     if (this.acc < 400) return;
