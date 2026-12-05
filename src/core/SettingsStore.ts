@@ -231,6 +231,11 @@ export class SettingsStore {
     this.save({ hotkeys: { ...this.data.hotkeys, [action]: key } });
   }
 
+  /** Restore only keybinds; volumes / graphics / toggles stay put. */
+  resetHotkeys(): GameSettings {
+    return this.save({ hotkeys: { ...DEFAULT_HOTKEYS } });
+  }
+
   reset(): GameSettings {
     this.data = structuredClone(DEFAULT_SETTINGS);
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.data));

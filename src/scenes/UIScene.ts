@@ -1547,7 +1547,7 @@ export class UIScene extends Phaser.Scene {
         btn.setX(x);
       });
       this.menuButton(150, 'Reset defaults', () => {
-        settingsStore.reset();
+        settingsStore.resetHotkeys();
         gameEvents.emit(Events.SETTINGS_CHANGED);
         this.renderMenuPage();
       });
@@ -1566,7 +1566,7 @@ export class UIScene extends Phaser.Scene {
       });
     });
     this.menuButton(140, 'Reset defaults', () => {
-      settingsStore.reset();
+      settingsStore.resetHotkeys();
       gameEvents.emit(Events.SETTINGS_CHANGED);
       this.renderMenuPage();
     });
