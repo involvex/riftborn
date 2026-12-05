@@ -90,7 +90,9 @@ export type RiftbornApi = {
   openInventory: () => void;
   /**
    * Seed mixed bag contents for filter-chip validation
-   * (common/magic/set gear + mats). Skips auto-sell.
+   * (common/magic/set gear + mats). Smoke/`import.meta.env.DEV`
+   * only; replaces bag slots (keeps equipment); session-only
+   * (does not persist).
    */
   seedBagFilterDemo: () => boolean;
   /** Open character overlay. */
@@ -349,57 +351,68 @@ export function installRiftbornDebug(
     },
     openInventory: () => gameEvents.emit('ui:openInventory', {}),
     seedBagFilterDemo: () => {
+      // Production players must not grant gear via the console API.
+      const smoke =
+        typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).has('smoke');
+      if (!import.meta.env.DEV && !smoke) return false;
+
       const inv = gameState.inventory;
       const cls = gameState.progression.classId;
       const level = Math.max(1, gameState.progression.level);
-      // Deterministic-ish rolls so Magic+ / Set chips always light up.
-      inv.addGear(
-        rollGearDrop(level, {
-          forClass: cls,
-          lootTier: 1,
-          minRarity: 'common',
-          preferArmor: false,
-          rnd: () => 0.02,
-        }),
-        { allowAutosell: false },
-      );
-      inv.addGear(
-        rollGearDrop(level + 2, {
-          forClass: cls,
-          lootTier: 3,
-          minRarity: 'magic',
-          preferArmor: false,
-          rnd: () => 0.55,
-        }),
-        { allowAutosell: false },
-      );
-      inv.addGear(
-        rollGearDrop(level + 3, {
-          forClass: cls,
-          lootTier: 3,
-          minRarity: 'rare',
-          preferArmor: true,
-          rnd: () => 0.7,
-        }),
-        { allowAutosell: false },
-      );
+      // Idempotent: replace bag contents; leave equipment alone.
+      inv.slots = [];
+
       const setId =
         cls === 'warrior' ? 'bulwark' : cls === 'mage' ? 'riftbound' : 'ashen';
-      inv.addGear(
-        rollHubSetPiece(level + 4, {
-          setId,
-          slot: 'chest',
-          forClass: cls,
-          rnd: () => 0.4,
-        }),
-        { allowAutosell: false },
-      );
-      inv.add('wood', 4);
-      inv.add('ore', 3);
-      inv.add('scrap', 2);
-      inv.add('gold', 25);
-      gameState.persist();
-      return true;
+      // Deterministic-ish rolls so Magic+ / Set chips always light up.
+      const gearOk =
+        inv.addGear(
+          rollGearDrop(level, {
+            forClass: cls,
+            lootTier: 1,
+            minRarity: 'common',
+            preferArmor: false,
+            rnd: () => 0.02,
+          }),
+          { allowAutosell: false },
+        ) &&
+        inv.addGear(
+          rollGearDrop(level + 2, {
+            forClass: cls,
+            lootTier: 3,
+            minRarity: 'magic',
+            preferArmor: false,
+            rnd: () => 0.55,
+          }),
+          { allowAutosell: false },
+        ) &&
+        inv.addGear(
+          rollGearDrop(level + 3, {
+            forClass: cls,
+            lootTier: 3,
+            minRarity: 'rare',
+            preferArmor: true,
+            rnd: () => 0.7,
+          }),
+          { allowAutosell: false },
+        ) &&
+        inv.addGear(
+          rollHubSetPiece(level + 4, {
+            setId,
+            slot: 'chest',
+            forClass: cls,
+            rnd: () => 0.4,
+          }),
+          { allowAutosell: false },
+        );
+      const matsOk =
+        inv.add('wood', 4) &&
+        inv.add('ore', 3) &&
+        inv.add('scrap', 2) &&
+        inv.add('gold', 25);
+      // Session-only — never write seeded loot to the character save.
+      return gearOk && matsOk;
     },
     openCharacter: () => gameEvents.emit('ui:openCharacter', {}),
     openSkills: () => gameEvents.emit('ui:openSkills', {}),
