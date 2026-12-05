@@ -80,16 +80,17 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **Version + tag (I7)** — `bun run version:sync` (root → mobile/Gradle); `versionCode` 202; `v0.2.2` tag fires `release.yml`
 - **Wire shard reroll (P1)** — bag detail **Reroll · 1 shard** on selected gear; spends `rift_shard`, rolls affixes, save + toast
 - **`P#` pressure HUD (P2)** — rift HUD carries `pressureHudLabel`; clear card shows `Pressure P#` + run time
+- **Boss HP strip (P3)** — top-center name + HP% bar; hides on death/exit; `isBoss` on debug enemy snap
 
 ## Now
 
 Post-Store feature track. One unchecked slice at a time (`/ship`).
 
-| #   | Slice                  | Why it matters                    | Done when                                                                    |
-| --- | ---------------------- | --------------------------------- | ---------------------------------------------------------------------------- |
-| ☐   | **Boss HP strip (P3)** | Boss fight has no readable HP bar | Boss name + HP% bar in HUD, hidden on death/exit; `isBoss` in debug snapshot |
+| #   | Slice                     | Why it matters                     | Done when                                                              |
+| --- | ------------------------- | ---------------------------------- | ---------------------------------------------------------------------- |
+| ☐   | **Bag filter chips (P4)** | 48 slots with no quick rarity view | All / Gear / Mats / Magic+ / Set chips + rarity sort; touch-safe cells |
 
-Next `/ship` takes P3. Remaining player-facing quick wins stay under **Next**.
+Next `/ship` takes P4. Remaining player-facing quick wins stay under **Next**.
 
 ## Next — verification & infra
 
@@ -113,7 +114,7 @@ All extend existing systems; each lands with a pure helper + unit test and, wher
 | --- | ----------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | ✓   | **Wire shard reroll**   | `AffixReroll` is complete but unreachable    | Shipped: bag "Reroll · 1 shard"; spend + roll + save + toast                             |
 | ✓   | **`P#` pressure HUD**   | Pressure changes difficulty but is invisible | Shipped: rift HUD carries `pressureHudLabel`; clear card shows `Pressure P#` + run time  |
-| P3  | **Boss HP strip**       | Boss fight has no readable HP bar            | Boss name + HP% bar in HUD, hidden on death/exit; `isBoss` added to debug snapshot       |
+| ✓   | **Boss HP strip**       | Boss fight has no readable HP bar            | Shipped: top strip name + HP%; hide on death/exit; `isBoss` on `__RIFTBORN` enemy snap   |
 | P4  | **Bag filter chips**    | 48 slots with no quick rarity view           | All / Gear / Mats / Magic+ / Set chips + rarity sort; touch-safe cells                   |
 | P5  | **Auto-sell threshold** | Junk toggle is all-or-nothing                | Off / Common / Magic+ setting, migrating the old boolean                                 |
 | P6  | **Save export/import**  | Local-only saves have no backup              | JSON download/upload with `migrateCharacterSave` validation + overwrite confirm          |

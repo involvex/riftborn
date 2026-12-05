@@ -33,6 +33,8 @@ export type RiftbornEnemySnap = {
   /** Current / max HP — lets agents verify heals and damage ticks. */
   hp: number;
   maxHp: number;
+  /** Rift Lord / biome boss (not champions or trash elites). */
+  isBoss: boolean;
 };
 
 export type RiftbornPoiSnap = {
