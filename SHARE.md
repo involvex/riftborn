@@ -3,6 +3,27 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (Free-wave audio)
+
+### Audience
+
+Friends who already know the hub/combat loops and want more rift feel.
+
+### Announcement
+
+Rifts now use a CC0 dungeon ambient while you explore, then swap to a
+boss battle loop once the Rift Lord is up. Hub/combat tracks from the
+free asset wave stay. Tell me if the boss swap feels late or too loud.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (Gate debug API)
 
 ### Audience

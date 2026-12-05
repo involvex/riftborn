@@ -32,4 +32,17 @@ describe('musicFallbackFreqs', () => {
     expect(hub[0]).toBeGreaterThan(0);
     expect(combat[0]).toBeGreaterThan(0);
   });
+
+  test('rift and boss pads are distinct from hub/combat', () => {
+    const hub = musicFallbackFreqs('hub');
+    const combat = musicFallbackFreqs('combat');
+    const rift = musicFallbackFreqs('rift');
+    const boss = musicFallbackFreqs('boss');
+    expect(rift).not.toEqual(hub);
+    expect(rift).not.toEqual(combat);
+    expect(boss).not.toEqual(rift);
+    expect(boss).not.toEqual(combat);
+    expect(rift[0]).toBeGreaterThan(0);
+    expect(boss[0]).toBeGreaterThan(0);
+  });
 });

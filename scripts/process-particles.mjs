@@ -1,5 +1,6 @@
 /**
- * Convert hackcraft.de particle TGAs (CC-BY) → PNG for Phaser.
+ * Legacy: convert hackcraft.de particle TGAs → PNG.
+ * Live combat particles are now Kenney CC0 via import-free-wave-vfx.mjs.
  */
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';

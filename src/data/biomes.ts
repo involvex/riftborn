@@ -26,7 +26,10 @@ export type EnemyId =
   | 'enemy_rift_goblin'
   | 'enemy_shadow_wolf'
   | 'enemy_bone_archer'
-  | 'enemy_rift_wraith';
+  | 'enemy_rift_wraith'
+  | 'skeleton_warrior'
+  | 'skeleton_hound'
+  | 'skeleton_king';
 
 export type BiomeId =
   'ashen_crypt' | 'crystal_cavern' | 'shattered_woods' | 'salt_wastes';
@@ -83,6 +86,7 @@ export const ASHEN_CRYPT_BIOME: BiomeDef = {
     { enemyId: 'wisp', weight: 0.12, minCount: 1, maxCount: 2 },
     { enemyId: 'enemy_rift_goblin', weight: 0.1, minCount: 1, maxCount: 2 },
     { enemyId: 'enemy_bone_archer', weight: 0.08, minCount: 1, maxCount: 2 },
+    { enemyId: 'skeleton_warrior', weight: 0.12, minCount: 1, maxCount: 2 },
   ],
   roomTypeRules: [
     'rectangular_halls',
@@ -168,6 +172,7 @@ export const SHATTERED_WOODS_BIOME: BiomeDef = {
     { enemyId: 'shade', weight: 0.12, minCount: 1, maxCount: 2 },
     // Grove elite sheet reuse — rare bramble in woods packs.
     { enemyId: 'ash_bramble', weight: 0.08, minCount: 1, maxCount: 1 },
+    { enemyId: 'skeleton_hound', weight: 0.14, minCount: 1, maxCount: 2 },
     // Support foe: kill the Mender before the pack regroups.
     { enemyId: 'rift_mender', weight: 0.1, minCount: 1, maxCount: 1 },
   ],
@@ -206,6 +211,7 @@ export const SALT_WASTES_BIOME: BiomeDef = {
     { enemyId: 'shade', weight: 0.18, minCount: 1, maxCount: 3 },
     { enemyId: 'enemy_rift_wraith', weight: 0.12, minCount: 1, maxCount: 2 },
     { enemyId: 'wisp', weight: 0.08, minCount: 1, maxCount: 2 },
+    { enemyId: 'skeleton_king', weight: 0.06, minCount: 1, maxCount: 1 },
     { enemyId: 'rift_mender', weight: 0.1, minCount: 1, maxCount: 1 },
   ],
   roomTypeRules: ['wide_flats', 'eroded_halls', 'salt_ridges', 'boss_basin'],

@@ -10,14 +10,24 @@
 
 ## Audio
 
-All SFX and music loops in `public/assets/audio/` are A1b jam audio —
-procedurally synthesized ChipTone/sfxr-style by
-`scripts/gen-placeholder-sfx.mjs` (original work, CC0 / public domain).
-No third-party samples are bundled. Regenerate with:
+Free-wave CC0 replacements (2026-12-05) for the jam synth placeholders:
 
-```bash
-bun run scripts/gen-placeholder-sfx.mjs
-```
+- **80 CC0 RPG SFX** — rubberduck
+  https://opengameart.org/content/80-cc0-rpg-sfx · CC0
+  → swing / hit / skill / loot / death / UI click keys
+- **RPG Audio** — Kenney
+  https://kenney.nl/assets/rpg-audio · CC0 (OGA mirror used)
+  → `open.wav`
+- **Town Theme RPG** — cynicmusic
+  https://opengameart.org/content/town-theme-rpg · CC0 → `hub.wav`
+- **Battle Theme A** — cynicmusic
+  https://opengameart.org/content/battle-theme-a · CC0 → `combat.wav`
+- **Dungeon Ambience** — yd
+  https://opengameart.org/content/dungeon-ambience · CC0 → `rift.wav`
+- **Boss Battle Music** — SubspaceAudio / Juhani Junkala
+  https://opengameart.org/content/boss-battle-music · CC0 → `boss.wav`
+
+Regenerate mappings with `bun run scripts/import-free-wave-audio.mjs`.
 
 ## Liberated Pixel Cup monsters
 
@@ -31,10 +41,34 @@ bun run scripts/gen-placeholder-sfx.mjs
 
 Share-alike applies to modifications of these sprites.
 
-## Particle FX (hackcraft.de)
+## Mekai Fantasy Medieval (FREE files only)
 
-- **Author:** hackcraft.de donation pack (`particles_20101102`)
-- **License:** Creative Commons Attribution (CC-BY)
-- **Used as:** `vfx/particles/*.tga` → `*.png` for combat bursts
+- **Author:** Mekai Games
+- **Source:** itch.io FREE zips only (Warrior / Hound / King classic)
+  - https://mekai-games.itch.io/skeleton-series-pack-1-bone-crew
+  - https://mekai-games.itch.io/skeleton-series-pack-2-dark-hunt
+  - https://mekai-games.itch.io/fantasy-medieval-series-pack-3-undead-lords
+- **License:** commercial use OK; credit appreciated; no resale / NFT / AI training
+- **Used as:** `spr_skeleton_warrior.png`, `spr_skeleton_hound.png`,
+  `spr_skeleton_king.png` (scaled to 128px 8×20 sheets)
+- Credit: Fantasy Medieval Series by MEKAI GAMES
 
-Credit hackcraft.de when redistributing these particles.
+## Floor tiles & props (Screaming Brain Studios)
+
+- **Source:** OpenGameArt mirrors of the itch CC0 packs
+  - https://opengameart.org/content/1000-isometric-floor-tiles
+  - https://opengameart.org/content/1800-isometric-wall-tiles
+  - https://opengameart.org/content/300-isometric-object-tiles
+- **License:** CC0-1.0
+- **Used as:** curated `public/assets/tiles/*.png` floors +
+  `prop_crate.png` / `prop_pillar.png`
+
+## Particle FX (Kenney)
+
+- **Author:** Kenney
+- **Source:** https://kenney.nl/assets/particle-pack · CC0
+  (OGA mirror `kenney_particlePack.zip`)
+- **Used as:** `vfx/particles/*.png` combat burst textures
+  (replaced prior hackcraft.de CC-BY particles)
+
+Credit “Kenney.nl” is appreciated, not required.

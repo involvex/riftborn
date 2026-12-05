@@ -60,6 +60,10 @@ export const ENEMY_SHIFT_LAYER: Record<string, EnemyShiftLayer> = {
   enemy_rift_wraith: 'shadow',
   // Rift Mender heals on any layer — priority target, not a layer puzzle.
   rift_mender: 'both',
+  // Mekai FREE skeletons — bone crew ash-side, hound shadow, king both.
+  skeleton_warrior: 'ash',
+  skeleton_hound: 'shadow',
+  skeleton_king: 'both',
 };
 
 export function enemyShiftLayer(defId: string): EnemyShiftLayer {

@@ -240,5 +240,50 @@
     "lootTable": "scout_loot",
     "isElite": true,
     "lootTier": 3
+  },
+  "skeleton_warrior": {
+    "id": "skeleton_warrior",
+    "name": "Skeleton Warrior",
+    "hp": 48,
+    "damage": 8,
+    "speed": 1.8,
+    "attackRange": 1.0,
+    "attackCooldown": 1.0,
+    "xp": 22,
+    "color": "#E8E0D0",
+    "radius": 11,
+    "lootTable": "shade_loot",
+    "isElite": false,
+    "lootTier": 2
+  },
+  "skeleton_hound": {
+    "id": "skeleton_hound",
+    "name": "Skeleton Hound",
+    "hp": 36,
+    "damage": 7,
+    "speed": 2.9,
+    "attackRange": 1.0,
+    "attackCooldown": 0.75,
+    "xp": 20,
+    "color": "#D0C8B8",
+    "radius": 10,
+    "lootTable": "shade_loot",
+    "isElite": false,
+    "lootTier": 2
+  },
+  "skeleton_king": {
+    "id": "skeleton_king",
+    "name": "Skeleton King",
+    "hp": 140,
+    "damage": 14,
+    "speed": 1.6,
+    "attackRange": 1.4,
+    "attackCooldown": 1.2,
+    "xp": 90,
+    "color": "#F0E0A0",
+    "radius": 16,
+    "lootTable": "scout_loot",
+    "isElite": true,
+    "lootTier": 4
   }
 }

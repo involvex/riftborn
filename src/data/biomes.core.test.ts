@@ -28,6 +28,9 @@ const ALLOWED_ENEMY_IDS = new Set([
   'enemy_bone_archer',
   'enemy_rift_wraith',
   'rift_mender',
+  'skeleton_warrior',
+  'skeleton_hound',
+  'skeleton_king',
 ]);
 
 function assertBiomeShape(b: BiomeDef): void {
@@ -113,6 +116,9 @@ describe('biomes', () => {
     expect(allIds.has('enemy_shadow_wolf')).toBe(true);
     expect(allIds.has('enemy_bone_archer')).toBe(true);
     expect(allIds.has('enemy_rift_wraith')).toBe(true);
+    expect(allIds.has('skeleton_warrior')).toBe(true);
+    expect(allIds.has('skeleton_hound')).toBe(true);
+    expect(allIds.has('skeleton_king')).toBe(true);
   });
 
   test('each rift biome feeds one unique, real material', () => {

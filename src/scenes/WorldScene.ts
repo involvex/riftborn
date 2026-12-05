@@ -895,7 +895,7 @@ export class WorldScene extends Phaser.Scene {
     // Ambushes re-arm on every zone change (hub visits).
     this.ambushFired.clear();
     this.bossShift.reset();
-    audioBus.playMusic(rift ? 'combat' : 'hub');
+    audioBus.playMusic(rift ? 'rift' : 'hub');
     if (rift) {
       const resume =
         gameState.riftRun && gameState.pendingRiftResumeToast
@@ -3581,6 +3581,7 @@ export class WorldScene extends Phaser.Scene {
   private emitBossHp(): void {
     if (!gameState.inRift || this.riftBossDead || !this.riftBossSpawned) {
       gameEvents.emit(Events.BOSS_HP, { active: false });
+      this.syncRiftMusic(false);
       return;
     }
     const boss = this.enemies.find(
@@ -3591,6 +3592,7 @@ export class WorldScene extends Phaser.Scene {
     );
     if (!boss) {
       gameEvents.emit(Events.BOSS_HP, { active: false });
+      this.syncRiftMusic(false);
       return;
     }
     gameEvents.emit(Events.BOSS_HP, {
@@ -3599,6 +3601,13 @@ export class WorldScene extends Phaser.Scene {
       hp: boss.hp,
       maxHp: boss.maxHp,
     });
+    this.syncRiftMusic(true);
+  }
+
+  /** Rift explore = ambient; living boss = boss battle loop. */
+  private syncRiftMusic(bossAlive: boolean): void {
+    if (!gameState.inRift) return;
+    audioBus.playMusic(bossAlive ? 'boss' : 'rift');
   }
 
   /** Snapshot living rift state into GameState before disk write. */
