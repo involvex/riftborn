@@ -1,0 +1,35 @@
+import { describe, expect, test } from 'bun:test';
+import { musicFallbackFreqs, resolveMusicPlayback } from './MusicPlayback';
+
+describe('resolveMusicPlayback', () => {
+  test('uses Phaser when cache hit and volume on', () => {
+    expect(resolveMusicPlayback({ hasCache: true, volume: 0.5 })).toBe(
+      'phaser',
+    );
+  });
+
+  test('falls back when cache misses and volume on', () => {
+    expect(resolveMusicPlayback({ hasCache: false, volume: 0.5 })).toBe(
+      'fallback',
+    );
+  });
+
+  test('defers when muted / zero volume', () => {
+    expect(resolveMusicPlayback({ hasCache: true, volume: 0 })).toBe(
+      'deferred',
+    );
+    expect(resolveMusicPlayback({ hasCache: false, volume: 0.0005 })).toBe(
+      'deferred',
+    );
+  });
+});
+
+describe('musicFallbackFreqs', () => {
+  test('hub and combat pads differ', () => {
+    const hub = musicFallbackFreqs('hub');
+    const combat = musicFallbackFreqs('combat');
+    expect(hub).not.toEqual(combat);
+    expect(hub[0]).toBeGreaterThan(0);
+    expect(combat[0]).toBeGreaterThan(0);
+  });
+});
