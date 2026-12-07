@@ -78,5 +78,53 @@
     "frameHeight": 64,
     "frameCount": 19,
     "frameRate": 14
+  },
+  "acid": {
+    "file": "pvfx_acid.png",
+    "effect": "projectiles/acid-glob-impact",
+    "frameWidth": 80,
+    "frameHeight": 60,
+    "frameCount": 21,
+    "frameRate": 14
+  },
+  "meteor": {
+    "file": "pvfx_meteor.png",
+    "effect": "fire/meteor-strike",
+    "frameWidth": 96,
+    "frameHeight": 96,
+    "frameCount": 26,
+    "frameRate": 17
+  },
+  "frost": {
+    "file": "pvfx_frost.png",
+    "effect": "ice/frost-nova",
+    "frameWidth": 120,
+    "frameHeight": 76,
+    "frameCount": 18,
+    "frameRate": 13
+  },
+  "whirl": {
+    "file": "pvfx_whirl.png",
+    "effect": "melee/spin-slash",
+    "frameWidth": 120,
+    "frameHeight": 72,
+    "frameCount": 14,
+    "frameRate": 17
+  },
+  "spark": {
+    "file": "pvfx_spark.png",
+    "effect": "lightning/static-burst",
+    "frameWidth": 112,
+    "frameHeight": 112,
+    "frameCount": 13,
+    "frameRate": 17
+  },
+  "shot": {
+    "file": "pvfx_shot.png",
+    "effect": "projectiles/bone-spear-impact",
+    "frameWidth": 72,
+    "frameHeight": 68,
+    "frameCount": 15,
+    "frameRate": 14
   }
 }

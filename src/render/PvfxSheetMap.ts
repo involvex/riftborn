@@ -14,7 +14,13 @@ export type PvfxClipId =
   | 'barrier'
   | 'chain'
   | 'blink'
-  | 'leap';
+  | 'leap'
+  | 'acid'
+  | 'meteor'
+  | 'frost'
+  | 'whirl'
+  | 'spark'
+  | 'shot';
 
 export type PvfxRegistryEntry = {
   file: string;
@@ -75,5 +81,27 @@ export function skillKindToPvfx(kind: AbilityKind): PvfxClipId | null {
       const _exhaustive: never = kind;
       return _exhaustive;
     }
+  }
+}
+
+/**
+ * Fork skills that share a starter AbilityKind get distinct sheets.
+ * Unknown / starter ids fall through to skillKindToPvfx.
+ */
+export function skillIdToPvfx(
+  abilityId: string | undefined,
+  kind: AbilityKind,
+): PvfxClipId | null {
+  switch (abilityId) {
+    case 'mag_meteor':
+      return 'meteor';
+    case 'mag_nova':
+      return 'frost';
+    case 'war_whirl':
+      return 'whirl';
+    case 'mag_spark':
+      return 'spark';
+    default:
+      return skillKindToPvfx(kind);
   }
 }

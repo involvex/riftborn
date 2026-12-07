@@ -79,6 +79,8 @@ export type SkillCastResult = {
   ok: boolean;
   reason?: string;
   abilityName?: string;
+  /** Ability def id — SkillVfx uses this for fork-specific sheets. */
+  abilityId?: string;
   vfx?: AbilityDef['kind'];
   origin?: { x: number; y: number };
   target?: { x: number; y: number };
@@ -666,6 +668,7 @@ export class SkillSystem {
     return {
       ok: true,
       abilityName: def.name,
+      abilityId,
       vfx: def.kind,
       origin: originPos,
       target: targetPos,

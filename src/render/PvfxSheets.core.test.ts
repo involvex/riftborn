@@ -2,8 +2,10 @@ import { describe, expect, test } from 'bun:test';
 import {
   combatBurstToPvfx,
   skillKindToPvfx,
+  skillIdToPvfx,
   PVFX_REGISTRY,
   type CombatBurstKind,
+  type PvfxClipId,
 } from './PvfxSheetMap';
 import type { AbilityKind } from '../types/game';
 
@@ -39,5 +41,40 @@ describe('skillKindToPvfx', () => {
       expect(id).not.toBeNull();
       expect(PVFX_REGISTRY[id!]).toBeDefined();
     }
+  });
+});
+
+describe('second-wave registry', () => {
+  test('new clips are registered with multi-frame sheets', () => {
+    const ids: PvfxClipId[] = [
+      'acid',
+      'meteor',
+      'frost',
+      'whirl',
+      'spark',
+      'shot',
+    ];
+    for (const id of ids) {
+      expect(PVFX_REGISTRY[id]).toBeDefined();
+      expect(PVFX_REGISTRY[id].frameCount).toBeGreaterThan(1);
+      expect(PVFX_REGISTRY[id].file).toBe(`pvfx_${id}.png`);
+    }
+  });
+});
+
+describe('skillIdToPvfx', () => {
+  test('fork abilities use distinct sheets', () => {
+    expect(skillIdToPvfx('mag_meteor', 'leap')).toBe('meteor');
+    expect(skillIdToPvfx('mag_nova', 'slow_nova')).toBe('frost');
+    expect(skillIdToPvfx('war_whirl', 'cleave')).toBe('whirl');
+    expect(skillIdToPvfx('mag_spark', 'bolt')).toBe('spark');
+  });
+
+  test('starters keep kind sheets', () => {
+    expect(skillIdToPvfx('war_leap', 'leap')).toBe('leap');
+    expect(skillIdToPvfx('mys_seal', 'slow_nova')).toBe('nova');
+    expect(skillIdToPvfx('war_cleave', 'cleave')).toBe('slash');
+    expect(skillIdToPvfx('mag_bolt', 'bolt')).toBe('cast');
+    expect(skillIdToPvfx(undefined, 'leap')).toBe('leap');
   });
 });

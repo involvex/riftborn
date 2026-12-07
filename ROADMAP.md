@@ -91,6 +91,7 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **Free Top 5 asset wave** — SBS floors/props, Mekai skeletons, Kenney particles, CC0 SFX/hub/combat music + import scripts
 - **Wire boss + rift ambient music** — `rift.wav` / `boss.wav` preload; explore ambient → living boss battle swap
 - **PVFX Foundry skill sheets** — 10 curated lit/grid clips; combat + skill casts prefer animated sheets (Kenney static fallback)
+- **PVFX second wave** — acid/meteor/frost/whirl/spark/shot sheets; fork skills + bramble/grove hits + ranged shot impact
 
 ## Now
 

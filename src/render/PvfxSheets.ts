@@ -6,6 +6,7 @@ import { PVFX_REGISTRY, type PvfxClipId } from './PvfxSheetMap';
 export {
   combatBurstToPvfx,
   skillKindToPvfx,
+  skillIdToPvfx,
   type CombatBurstKind,
   type PvfxClipId,
 } from './PvfxSheetMap';

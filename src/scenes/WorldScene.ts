@@ -117,6 +117,7 @@ import {
 } from '../systems/BiomeMatFeedback';
 import { playSkillVfx } from '../render/SkillVfx';
 import { playCombatBurst } from '../render/CombatVfx';
+import { playPvfxSheet } from '../render/PvfxSheets';
 import { playPortalReveal, playZoneWash } from '../render/PortalFx';
 import { pickExitPortalPoint } from '../render/PortalPlacement';
 import { screenDirToWorldDelta } from '../systems/SkillAim';
@@ -2693,6 +2694,16 @@ export class WorldScene extends Phaser.Scene {
       );
       if (result.hitPlayer) {
         this.damagePlayer(result.damage);
+        const id = enemy.def.id;
+        if (id === 'ash_bramble' || id === 'grove_alpha') {
+          playPvfxSheet(
+            this,
+            this.player.worldX,
+            this.player.worldY,
+            'acid',
+            { depth: 9_560, scale: 1.15 },
+          );
+        }
       }
       if (result.shot) {
         const shot = result.shot;
@@ -2714,6 +2725,10 @@ export class WorldScene extends Phaser.Scene {
       const r = advanceEnemyShot(s.shot, dt, target);
       if (r.hit) {
         s.graphic.destroy();
+        playPvfxSheet(this, this.player.worldX, this.player.worldY, 'shot', {
+          depth: 9_560,
+          scale: 1.1,
+        });
         this.damagePlayer(s.shot.damage);
         if (this.deathPending) {
           for (const rest of keep) rest.graphic.destroy();
@@ -3876,6 +3891,7 @@ export class WorldScene extends Phaser.Scene {
       const color = Phaser.Display.Color.HexStringToColor(hex).color;
       playSkillVfx(this, {
         kind: result.vfx,
+        abilityId: result.abilityId,
         worldX: result.origin.x,
         worldY: result.origin.y,
         targetX: result.target?.x,
