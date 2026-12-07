@@ -92,14 +92,13 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **Wire boss + rift ambient music** — `rift.wav` / `boss.wav` preload; explore ambient → living boss battle swap
 - **PVFX Foundry skill sheets** — 10 curated lit/grid clips; combat + skill casts prefer animated sheets (Kenney static fallback)
 - **PVFX second wave** — acid/meteor/frost/whirl/spark/shot sheets; fork skills + bramble/grove hits + ranged shot impact
+- **v0.2.3 release cut** — version sync + tag packages P1–P10 + free-wave assets/audio + PVFX; SHARE draft live
 
 ## Now
 
-_(empty — pick from Later)_
-
-| #   | Slice                 | Why it matters | Done when |
-| --- | --------------------- | -------------- | --------- |
-| ☐   | _(choose from Later)_ | —              | —         |
+| #   | Slice                   | Why it matters                                   | Done when                                                              |
+| --- | ----------------------- | ------------------------------------------------ | ---------------------------------------------------------------------- |
+| ☐   | **More SBS wall props** | Hub/rift walls still thin after free-wave floors | Curated wall/pillar extras from staged wall pack wired in; no autotile |
 
 ## Next — verification & infra
 
@@ -247,15 +246,7 @@ or an external decision.
 
 ### Content & chase
 
-- **Share free-wave audio:** free note in `SHARE.md` (rift ambient + boss battle music)
-- **Share PVFX sheets:** free note in `SHARE.md` (animated cast/hit from PVFX Foundry)
-- **More SBS wall props** — curated wall/pillar extras from staged wall pack (no autotile system)
 - **More PVFX families** — ice/nature/holy clips for biome-tinted casts (optional)
-- **Share pressure HUD:** free note in `SHARE.md` (rifts show `P#` in HUD and clear card run time)
-- **Share shard reroll:** free note in `SHARE.md` (I → select gear → Reroll · 1 shard)
-- **Share v0.2.2:** free announcement draft in `SHARE.md` (GitHub portable EXE + APK)
-- **Share Replay intro:** free note in `SHARE.md` (Esc → Settings → Replay intro)
-- **Share hero 8-dir:** free announcement draft in `SHARE.md` (turn-in-place reads as real facings)
 - **Hero facing walk paint** — non-SE rows still bob from idle; optional painted walk cycles per facing
 - **Named uniques** — 1–2 boss/elite uniques per biome (not full Diablo DB)
 - **Fifth rift biome** — new floor pack + boss signature + craft sink
