@@ -2696,13 +2696,10 @@ export class WorldScene extends Phaser.Scene {
         this.damagePlayer(result.damage);
         const id = enemy.def.id;
         if (id === 'ash_bramble' || id === 'grove_alpha') {
-          playPvfxSheet(
-            this,
-            this.player.worldX,
-            this.player.worldY,
-            'acid',
-            { depth: 9_560, scale: 1.15 },
-          );
+          playPvfxSheet(this, this.player.worldX, this.player.worldY, 'acid', {
+            depth: 9_560,
+            scale: 1.15,
+          });
         }
       }
       if (result.shot) {
