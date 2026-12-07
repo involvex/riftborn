@@ -3,6 +3,33 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (v0.2.3)
+
+### Audience
+
+Friends who played v0.2.2 and want the polish + juice that landed on
+`main` afterward (P1–P10, free asset wave, boss/rift music, PVFX).
+
+### Announcement
+
+Riftborn **v0.2.3** is on GitHub Releases — Windows portable EXE and
+Android APK. Same hub → rift loop, plus bag filter / shard reroll /
+pressure HUD / boss HP strip, rift ambient → boss battle music, and
+animated PVFX cast/hit sheets. Grab one build, clear a rift, send one
+top complaint.
+
+Release: https://github.com/involvex/riftborn/releases/tag/v0.2.3
+
+### Free channels (pick one)
+
+- Discord / DM with the release link
+- GitHub release notes / README Releases badge
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+- Cold-message strangers at scale
+
 ## Share draft (PVFX Foundry sheets)
 
 ### Audience
