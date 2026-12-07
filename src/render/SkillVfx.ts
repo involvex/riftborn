@@ -2,10 +2,12 @@ import Phaser from 'phaser';
 import { worldToScreen } from '../core/IsoMath';
 import { settingsStore } from '../core/SettingsStore';
 import type { AbilityKind } from '../types/game';
-import { playPvfxSheet, skillKindToPvfx } from './PvfxSheets';
+import { playPvfxSheet, skillIdToPvfx } from './PvfxSheets';
 
 export type SkillVfxRequest = {
   kind: AbilityKind;
+  /** Ability def id for fork-specific PVFX sheets. */
+  abilityId?: string;
   worldX: number;
   worldY: number;
   targetX?: number;
@@ -30,12 +32,19 @@ export function playSkillVfx(scene: Phaser.Scene, req: SkillVfxRequest): void {
   const color = req.color ?? 0xc4a574;
   const g = scene.add.graphics().setDepth(9_500);
   const r = req.range ?? 2.5;
-  const sheet = skillKindToPvfx(req.kind);
+  const sheet = skillIdToPvfx(req.abilityId, req.kind);
   if (sheet) {
     playPvfxSheet(scene, req.worldX, req.worldY, sheet, {
       facing: req.facing ?? 1,
       depth: 9_560,
-      scale: sheet === 'nova' || sheet === 'leap' ? 1.35 : 1.1,
+      scale:
+        sheet === 'nova' ||
+        sheet === 'leap' ||
+        sheet === 'meteor' ||
+        sheet === 'frost' ||
+        sheet === 'whirl'
+          ? 1.35
+          : 1.1,
     });
   }
 

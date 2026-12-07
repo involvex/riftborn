@@ -5,10 +5,15 @@
  *
  * Sources live outside git (staging). Only the shipping PNGs + registry
  * JSON land in the repo.
+ *
+ * Each clip resolves from the first existing source:
+ *   - catalog: <STAGE>/<effect>/lit/grid/{sprite-sheet.png,manifest.json}
+ *   - flat:    <ROOT>/<flatDir>/{sprite-sheet.png,manifest.json}
+ *              (e.g. extracted single-effect zip under artifacts/)
  */
-import { copyFile, mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
-import { readFileSync } from 'node:fs';
+import { readFileSync, constants as fsConstants } from 'node:fs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const STAGE = 'I:/Downloads/riftborn-gratis/vfx/pvfx-foundry/effects';
@@ -66,10 +71,50 @@ const CLIPS = [
     effect: 'impacts/ground-slam',
     file: 'pvfx_leap.png',
   },
+  // Second wave — fork skills + nature/ranged hits
+  {
+    id: 'acid',
+    effect: 'projectiles/acid-glob-impact',
+    file: 'pvfx_acid.png',
+    flatDir: 'artifacts/pvfx-acid-glob-impact',
+  },
+  {
+    id: 'meteor',
+    effect: 'fire/meteor-strike',
+    file: 'pvfx_meteor.png',
+  },
+  {
+    id: 'frost',
+    effect: 'ice/frost-nova',
+    file: 'pvfx_frost.png',
+  },
+  {
+    id: 'whirl',
+    effect: 'melee/spin-slash',
+    file: 'pvfx_whirl.png',
+  },
+  {
+    id: 'spark',
+    effect: 'lightning/static-burst',
+    file: 'pvfx_spark.png',
+  },
+  {
+    id: 'shot',
+    effect: 'projectiles/bone-spear-impact',
+    file: 'pvfx_shot.png',
+  },
 ];
 
-function frameMeta(effectPath) {
-  const manPath = path.join(STAGE, effectPath, 'lit/grid/manifest.json');
+async function exists(p) {
+  try {
+    await access(p, fsConstants.F_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function frameMetaFromManifest(manPath) {
   const man = JSON.parse(readFileSync(manPath, 'utf8'));
   const [frameWidth, frameHeight] = man.source_size;
   const frameCount = man.frames.length;
@@ -85,14 +130,43 @@ function frameMeta(effectPath) {
   return { frameWidth, frameHeight, frameCount, frameRate };
 }
 
+/** Resolve sheet + manifest for catalog layout or flat extracted zip. */
+async function resolveClipPaths(clip) {
+  const catalogSheet = path.join(
+    STAGE,
+    clip.effect,
+    'lit/grid/sprite-sheet.png',
+  );
+  const catalogMan = path.join(STAGE, clip.effect, 'lit/grid/manifest.json');
+  if (await exists(catalogSheet)) {
+    return { sheet: catalogSheet, man: catalogMan, via: 'catalog' };
+  }
+  if (clip.flatDir) {
+    const flatRoot = path.join(ROOT, clip.flatDir);
+    const flatSheet = path.join(flatRoot, 'sprite-sheet.png');
+    const flatMan = path.join(flatRoot, 'manifest.json');
+    if (await exists(flatSheet)) {
+      return { sheet: flatSheet, man: flatMan, via: 'flat' };
+    }
+  }
+  return null;
+}
+
 async function main() {
   await mkdir(OUT, { recursive: true });
   const registry = {};
   for (const clip of CLIPS) {
-    const src = path.join(STAGE, clip.effect, 'lit/grid/sprite-sheet.png');
+    const resolved = await resolveClipPaths(clip);
+    if (!resolved) {
+      throw new Error(
+        `missing PVFX source for ${clip.id} (${clip.effect}` +
+          (clip.flatDir ? ` or ${clip.flatDir}` : '') +
+          ')',
+      );
+    }
     const dest = path.join(OUT, clip.file);
-    await copyFile(src, dest);
-    const meta = frameMeta(clip.effect);
+    await copyFile(resolved.sheet, dest);
+    const meta = frameMetaFromManifest(resolved.man);
     registry[clip.id] = {
       file: clip.file,
       effect: clip.effect,
@@ -102,6 +176,7 @@ async function main() {
       clip.id,
       '←',
       clip.effect,
+      `(${resolved.via})`,
       `${meta.frameWidth}x${meta.frameHeight}×${meta.frameCount}`,
     );
   }
