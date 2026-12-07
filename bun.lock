@@ -31,7 +31,7 @@
     },
     "mobile": {
       "name": "@riftborn/mobile",
-      "version": "0.2.0",
+      "version": "0.2.3",
       "dependencies": {
         "expo": "~58.1.1",
         "expo-constants": "~58.0.16",
