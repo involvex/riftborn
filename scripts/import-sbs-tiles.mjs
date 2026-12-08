@@ -245,6 +245,52 @@ async function main() {
     await sharp(png).toFile(path.join(PROP_OUT, 'prop_pillar.png'));
     console.log('prop_pillar from temple kit', w, h);
   }
+
+  // Curated freestanding wall/corner props (SE only — no autotile).
+  const wallRoot = path.join(STAGE, 'sbs-wall/raw');
+  /** @type {{ rel: string, out: string }[]} */
+  const WALL_PROPS = [
+    {
+      rel: 'Large Tiles/Thick 144x200/Thick_Stone_01-SE-144x200.png',
+      out: 'prop_wall_stone.png',
+    },
+    {
+      rel: 'Large Tiles/Thick 144x200/Thick_Brick_01-SE-144x200.png',
+      out: 'prop_wall_brick.png',
+    },
+    {
+      rel: 'Large Tiles/Thick 144x200/Corner_Stone_01-SE-160x200.png',
+      out: 'prop_wall_corner.png',
+    },
+    {
+      rel: 'Large Tiles/Flat 128x192/Flat_Stone_01_WindowA-SE-128x192.png',
+      out: 'prop_wall_window.png',
+    },
+  ];
+  await mkdir(PROP_OUT, { recursive: true });
+  for (const w of WALL_PROPS) {
+    const src = path.join(wallRoot, w.rel);
+    const { data, info } = await sharp(src)
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const px = Buffer.from(data);
+    keyBg(px);
+    const png = await sharp(px, {
+      raw: { width: info.width, height: info.height, channels: 4 },
+    })
+      .resize(128, 180, {
+        fit: 'contain',
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+        kernel: sharp.kernel.nearest,
+      })
+      .png()
+      .toBuffer();
+    await backupIfExists(PROP_OUT, w.out);
+    await sharp(png).toFile(path.join(PROP_OUT, w.out));
+    console.log('wall prop', w.out, '←', path.basename(w.rel));
+  }
+
   console.log('done sbs tiles');
 }
 

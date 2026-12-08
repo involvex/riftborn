@@ -3,6 +3,28 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (SBS wall props)
+
+### Audience
+
+Friends who said hub ruins and rift halls still felt like empty floors
+with a lonely pillar.
+
+### Announcement
+
+Ruin / cairn / watch POIs and rift rooms now sprinkle a few SBS wall
+chunks (stone, brick, corner, window) — freestanding props only, no
+autotile maze. Tell me if any wall reads too big next to the hero.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (v0.2.3)
 
 ### Audience

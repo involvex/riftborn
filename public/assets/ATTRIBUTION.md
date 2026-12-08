@@ -61,7 +61,9 @@ Share-alike applies to modifications of these sprites.
   - https://opengameart.org/content/300-isometric-object-tiles
 - **License:** CC0-1.0
 - **Used as:** curated `public/assets/tiles/*.png` floors +
-  `prop_crate.png` / `prop_pillar.png`
+  `prop_crate.png` / `prop_pillar.png` + wall extras
+  (`prop_wall_stone` / `prop_wall_brick` / `prop_wall_corner` /
+  `prop_wall_window` from the Large wall pack, SE only — no autotile)
 
 ## Particle FX (Kenney)
 

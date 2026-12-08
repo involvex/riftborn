@@ -36,6 +36,10 @@ export type HubDecorKind =
   | 'tent'
   | 'campfire'
   | 'pillar'
+  | 'wall'
+  | 'wall_brick'
+  | 'wall_corner'
+  | 'wall_window'
   | 'rubble'
   | 'altar'
   | 'totem'
@@ -353,6 +357,10 @@ export function generateHub(seed = 1): ZoneLayout {
   decor.push({ kind: 'pillar', x: 55.5, y: 9.5 });
   decor.push({ kind: 'pillar', x: 53.5, y: 11.5 });
   decor.push({ kind: 'pillar', x: 55.5, y: 11.5 });
+  decor.push({ kind: 'wall', x: 52.5, y: 9.5 });
+  decor.push({ kind: 'wall_corner', x: 56.5, y: 9.5 });
+  decor.push({ kind: 'wall_brick', x: 52.5, y: 12.5 });
+  decor.push({ kind: 'wall_window', x: 56.5, y: 12.5 });
   decor.push({ kind: 'rubble', x: 54.5, y: 10.5 });
   decor.push({ kind: 'rubble', x: 53.5, y: 10.5 });
   decor.push({ kind: 'rubble', x: 55.5, y: 10.5 });
@@ -400,6 +408,8 @@ export function generateHub(seed = 1): ZoneLayout {
   decor.push({ kind: 'crate', x: 55.5, y: 33.5 });
   decor.push({ kind: 'lantern', x: 57.5, y: 33.5 });
   decor.push({ kind: 'rock', x: 58.5, y: 32.5 });
+  decor.push({ kind: 'wall', x: 58.5, y: 31.5 });
+  decor.push({ kind: 'wall_corner', x: 55.5, y: 31.5 });
 
   // —— Hollow Cairn (S) ——
   decor.push({ kind: 'pillar', x: 40.5, y: 56.5 });
@@ -408,6 +418,8 @@ export function generateHub(seed = 1): ZoneLayout {
   decor.push({ kind: 'rock', x: 39.5, y: 57.5 });
   decor.push({ kind: 'rock', x: 41.5, y: 55.5 });
   decor.push({ kind: 'pillar', x: 41.5, y: 54.5 });
+  decor.push({ kind: 'wall_corner', x: 39.5, y: 54.5 });
+  decor.push({ kind: 'wall', x: 42.5, y: 56.5 });
 
   // —— Sunken Rift (SW edge) ——
   decor.push({ kind: 'crystal_vein', x: 20.5, y: 56.5 });

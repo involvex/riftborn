@@ -21,6 +21,10 @@ export const WORLD_PROP_KEYS = [
   'prop_tent',
   'prop_campfire',
   'prop_pillar',
+  'prop_wall_stone',
+  'prop_wall_brick',
+  'prop_wall_corner',
+  'prop_wall_window',
   'prop_altar',
   'prop_totem',
   'prop_rubble',
@@ -50,6 +54,10 @@ export const DECOR_PROP_KEY: Record<string, WorldPropKey> = {
   tent: 'prop_tent',
   campfire: 'prop_campfire',
   pillar: 'prop_pillar',
+  wall: 'prop_wall_stone',
+  wall_brick: 'prop_wall_brick',
+  wall_corner: 'prop_wall_corner',
+  wall_window: 'prop_wall_window',
   altar: 'prop_altar',
   totem: 'prop_totem',
   rubble: 'prop_rubble',
@@ -94,7 +102,7 @@ export function pickDungeonTileKey(x: number, y: number): WorldTileKey {
   return 'tile_dungeon_2';
 }
 
-/** Draw-scale for prop sprites (source ≤128 tall). */
+/** Draw-scale for prop sprites (source ≤128 tall; walls ≤180). */
 export function propArtScale(kind: string): number {
   switch (kind) {
     case 'lantern':
@@ -106,6 +114,11 @@ export function propArtScale(kind: string): number {
     case 'campfire':
     case 'crystal_vein':
       return 0.45;
+    case 'wall':
+    case 'wall_brick':
+    case 'wall_corner':
+    case 'wall_window':
+      return 0.48;
     case 'tree':
       return 0.62;
     default:
