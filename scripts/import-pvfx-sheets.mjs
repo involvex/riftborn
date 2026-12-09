@@ -103,6 +103,22 @@ const CLIPS = [
     effect: 'projectiles/bone-spear-impact',
     file: 'pvfx_shot.png',
   },
+  // Third wave — nature / holy / ice cast families
+  {
+    id: 'nature',
+    effect: 'nature/nature-cast',
+    file: 'pvfx_nature.png',
+  },
+  {
+    id: 'holy',
+    effect: 'holy/holy-cast',
+    file: 'pvfx_holy.png',
+  },
+  {
+    id: 'ice_cast',
+    effect: 'ice/ice-cast',
+    file: 'pvfx_ice_cast.png',
+  },
 ];
 
 async function exists(p) {

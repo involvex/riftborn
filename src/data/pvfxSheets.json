@@ -126,5 +126,29 @@
     "frameHeight": 68,
     "frameCount": 15,
     "frameRate": 14
+  },
+  "nature": {
+    "file": "pvfx_nature.png",
+    "effect": "nature/nature-cast",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 13,
+    "frameRate": 14
+  },
+  "holy": {
+    "file": "pvfx_holy.png",
+    "effect": "holy/holy-cast",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 16,
+    "frameRate": 17
+  },
+  "ice_cast": {
+    "file": "pvfx_ice_cast.png",
+    "effect": "ice/ice-cast",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 16,
+    "frameRate": 17
   }
 }

@@ -81,5 +81,6 @@ Credit “Kenney.nl” is appreciated, not required.
 - **Source:** https://nerijs.itch.io/pvfx-foundry · CC0-1.0
 - **Used as:** curated `lit/grid` sheets under `vfx/sheets/pvfx_*.png`
   (hit / slash / crit / burn / cast / nova / barrier / chain / blink / leap;
-  second wave: acid / meteor / frost / whirl / spark / shot)
+  second wave: acid / meteor / frost / whirl / spark / shot;
+  third wave: nature / holy / ice_cast)
 - Import: `bun run scripts/import-pvfx-sheets.mjs`

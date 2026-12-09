@@ -3,6 +3,28 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (PVFX nature / holy / ice)
+
+### Audience
+
+Friends who noticed Pulse / Battle Cry / Bolt still used generic arcane
+rings instead of family-colored sheets.
+
+### Announcement
+
+Mystic Pulse plays a nature cast sheet, Warrior Battle Cry (and Ember
+Shrine bless) play holy, Mage Bolt plays ice cast — frost nova stays on
+the Meteor fork's sibling. Tell me if any clip feels too busy on Low.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (SBS wall props)
 
 ### Audience

@@ -42,7 +42,9 @@ export function playSkillVfx(scene: Phaser.Scene, req: SkillVfxRequest): void {
         sheet === 'leap' ||
         sheet === 'meteor' ||
         sheet === 'frost' ||
-        sheet === 'whirl'
+        sheet === 'whirl' ||
+        sheet === 'nature' ||
+        sheet === 'holy'
           ? 1.35
           : 1.1,
     });
