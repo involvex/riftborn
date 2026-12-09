@@ -94,6 +94,7 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **PVFX second wave** — acid/meteor/frost/whirl/spark/shot sheets; fork skills + bramble/grove hits + ranged shot impact
 - **v0.2.3 release cut** — version sync + tag packages P1–P10 + free-wave assets/audio + PVFX; SHARE draft live
 - **More SBS wall props** — `prop_wall_stone` / `brick` / `corner` / `window` from staged wall pack; hub ruin/cairn/watch + biome weights; no autotile
+- **More PVFX families** — nature / holy / ice_cast sheets; Pulse / Battle Cry / Bolt + Ember shrine bless
 
 ## Now
 
@@ -249,8 +250,7 @@ or an external decision.
 
 ### Content & chase
 
-- **Share SBS wall props:** free note in `SHARE.md` (ruin/cairn/watch + rift wall chunks)
-- **More PVFX families** — ice/nature/holy clips for biome-tinted casts (optional)
+- **Share PVFX families:** free note in `SHARE.md` (nature/holy/ice cast sheets)
 - **Hero facing walk paint** — non-SE rows still bob from idle; optional painted walk cycles per facing
 - **Named uniques** — 1–2 boss/elite uniques per biome (not full Diablo DB)
 - **Fifth rift biome** — new floor pack + boss signature + craft sink

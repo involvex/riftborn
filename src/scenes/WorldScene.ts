@@ -4215,6 +4215,11 @@ export class WorldScene extends Phaser.Scene {
     const heal = Math.floor(gameState.maxHp * 0.15);
     gameState.hp = Math.min(gameState.maxHp, gameState.hp + heal);
     this.safeCameraFlash(180, 220, 100, 60);
+    playPvfxSheet(this, shrine.x, shrine.y, 'holy', {
+      facing: 1,
+      depth: 9_560,
+      scale: 1.35,
+    });
     gameState.bounties.noteShrineUse();
     audioBus.skill();
     audioBus.open();

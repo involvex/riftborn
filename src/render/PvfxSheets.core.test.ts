@@ -62,6 +62,17 @@ describe('second-wave registry', () => {
   });
 });
 
+describe('nature/holy/ice family registry', () => {
+  test('third-wave clips are registered with multi-frame sheets', () => {
+    const ids: PvfxClipId[] = ['nature', 'holy', 'ice_cast'];
+    for (const id of ids) {
+      expect(PVFX_REGISTRY[id]).toBeDefined();
+      expect(PVFX_REGISTRY[id].frameCount).toBeGreaterThan(1);
+      expect(PVFX_REGISTRY[id].file).toBe(`pvfx_${id}.png`);
+    }
+  });
+});
+
 describe('skillIdToPvfx', () => {
   test('fork abilities use distinct sheets', () => {
     expect(skillIdToPvfx('mag_meteor', 'leap')).toBe('meteor');
@@ -70,11 +81,17 @@ describe('skillIdToPvfx', () => {
     expect(skillIdToPvfx('mag_spark', 'bolt')).toBe('spark');
   });
 
+  test('nature/holy/ice family skills use family sheets', () => {
+    expect(skillIdToPvfx('mys_pulse', 'pulse')).toBe('nature');
+    expect(skillIdToPvfx('war_battlecry', 'buff')).toBe('holy');
+    expect(skillIdToPvfx('mag_bolt', 'bolt')).toBe('ice_cast');
+  });
+
   test('starters keep kind sheets', () => {
     expect(skillIdToPvfx('war_leap', 'leap')).toBe('leap');
     expect(skillIdToPvfx('mys_seal', 'slow_nova')).toBe('nova');
     expect(skillIdToPvfx('war_cleave', 'cleave')).toBe('slash');
-    expect(skillIdToPvfx('mag_bolt', 'bolt')).toBe('cast');
+    expect(skillIdToPvfx(undefined, 'bolt')).toBe('cast');
     expect(skillIdToPvfx(undefined, 'leap')).toBe('leap');
   });
 });

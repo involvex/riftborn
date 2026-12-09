@@ -20,7 +20,10 @@ export type PvfxClipId =
   | 'frost'
   | 'whirl'
   | 'spark'
-  | 'shot';
+  | 'shot'
+  | 'nature'
+  | 'holy'
+  | 'ice_cast';
 
 export type PvfxRegistryEntry = {
   file: string;
@@ -101,6 +104,12 @@ export function skillIdToPvfx(
       return 'whirl';
     case 'mag_spark':
       return 'spark';
+    case 'mys_pulse':
+      return 'nature';
+    case 'war_battlecry':
+      return 'holy';
+    case 'mag_bolt':
+      return 'ice_cast';
     default:
       return skillKindToPvfx(kind);
   }

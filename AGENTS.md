@@ -194,8 +194,8 @@ Save version is in `SaveStore` / `CharacterSave` (v5). Mid-rift runs persist via
 
 ## Current work
 
-See [`ROADMAP.md`](ROADMAP.md) — P1–P10 + free-wave + PVFX + SBS wall
-props shipped; **Now** picks from **Later**.
+See [`ROADMAP.md`](ROADMAP.md) — P1–P10 + free-wave + PVFX waves + SBS
+wall props shipped; **Now** picks from **Later**.
 
 ## Learned User Preferences
 
