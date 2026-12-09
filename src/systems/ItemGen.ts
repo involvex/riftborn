@@ -39,7 +39,7 @@ const CLASS_PRIMARY: Record<CharacterClassId, keyof GearStats> = {
 };
 
 function uid(): string {
-  return `g_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  return `g_${crypto.randomUUID()}`;
 }
 
 const RARITY_RANK: Record<GearRarity, number> = {
