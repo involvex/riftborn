@@ -33,8 +33,8 @@ type GearBase = {
 const UNIQUES = uniquesData as Record<string, UniqueDef>;
 const bases = gearBases as Record<string, GearBase>;
 
-function uid(): string {
-  return `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+function gearInstanceUid(): string {
+  return `g_${crypto.randomUUID()}`;
 }
 
 /** Lookup by boss enemy def id (`rift_lord`, …). */
@@ -68,7 +68,7 @@ export function createUniqueDrop(
     }
   }
   return {
-    uid: uid(),
+    uid: gearInstanceUid(),
     baseId: base.id,
     name: def.name,
     slot: base.slot,
