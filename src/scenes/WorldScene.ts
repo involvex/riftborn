@@ -1534,6 +1534,34 @@ export class WorldScene extends Phaser.Scene {
         g.lineStyle(1, 0x2a3038, 0.8);
         g.strokeRect(-5, -36, 10, 38);
         break;
+      case 'wall':
+      case 'wall_brick':
+      case 'wall_window':
+        g.fillStyle(0x000000, 0.28);
+        g.fillEllipse(0, 4, 28, 10);
+        g.fillStyle(d.kind === 'wall_brick' ? 0x7a5040 : 0x5a6570, 1);
+        g.fillRect(-12, -48, 24, 50);
+        g.fillStyle(d.kind === 'wall_brick' ? 0x9a6850 : 0x7a8590, 1);
+        g.fillRect(-14, -52, 28, 6);
+        if (d.kind === 'wall_window') {
+          g.fillStyle(0x1a2838, 0.95);
+          g.fillRect(-6, -36, 12, 14);
+        }
+        g.lineStyle(1, 0x2a3038, 0.75);
+        g.strokeRect(-12, -48, 24, 50);
+        break;
+      case 'wall_corner':
+        g.fillStyle(0x000000, 0.28);
+        g.fillEllipse(0, 4, 30, 10);
+        g.fillStyle(0x5a6570, 1);
+        g.fillRect(-14, -50, 16, 52);
+        g.fillRect(0, -42, 14, 44);
+        g.fillStyle(0x7a8590, 1);
+        g.fillRect(-16, -54, 20, 6);
+        g.fillRect(-2, -46, 18, 6);
+        g.lineStyle(1, 0x2a3038, 0.75);
+        g.strokeRect(-14, -50, 16, 52);
+        break;
       case 'altar':
         g.fillStyle(0x000000, 0.35);
         g.fillEllipse(0, 6, 32, 12);
