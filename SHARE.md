@@ -3,6 +3,27 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (named uniques)
+
+### Audience
+
+Friends who clear Rift Lords and still get anonymous rare/legendary fluff.
+
+### Announcement
+
+Each biome lord now drops a fixed legendary — Ash Lord's Cleaver, Spire
+of Fractured Light, Mantle of the Alpha, or Warden's Salt Visor — with a
+**Lord's prize** toast. Tell me which unique feels weak or too strong.
+
+### Free channels (pick one)
+
+- Discord / DM with the portable EXE or Store beta link
+- GitHub release notes when this lands on `main`
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+
 ## Share draft (PVFX nature / holy / ice)
 
 ### Audience
