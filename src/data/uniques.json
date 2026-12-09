@@ -1,0 +1,84 @@
+{
+  "rift_lord": {
+    "id": "u_ashen_cleaver",
+    "name": "Ash Lord's Cleaver",
+    "baseId": "bone_cleaver",
+    "biomeId": "ashen_crypt",
+    "bossId": "rift_lord",
+    "stats": {
+      "damage": 22,
+      "strength": 10,
+      "stamina": 6,
+      "skillPower": 8
+    },
+    "affix": {
+      "id": "aff_u_ashen_cleave",
+      "name": "Lord's Force",
+      "skillId": "war_cleave",
+      "kind": "power",
+      "value": 0.28
+    },
+    "attackRange": 1.25
+  },
+  "crystal_lord": {
+    "id": "u_crystal_spire",
+    "name": "Spire of Fractured Light",
+    "baseId": "ash_staff",
+    "biomeId": "crystal_cavern",
+    "bossId": "crystal_lord",
+    "stats": {
+      "damage": 18,
+      "intellect": 12,
+      "skillPower": 14,
+      "stamina": 4
+    },
+    "affix": {
+      "id": "aff_u_crystal_chain",
+      "name": "Crystal Arc",
+      "skillId": "mag_chain",
+      "kind": "targets",
+      "value": 1
+    },
+    "attackRange": 1.75
+  },
+  "grove_alpha": {
+    "id": "u_grove_mantle",
+    "name": "Mantle of the Alpha",
+    "baseId": "grove_chest",
+    "biomeId": "shattered_woods",
+    "bossId": "grove_alpha",
+    "stats": {
+      "armor": 28,
+      "dexterity": 10,
+      "stamina": 10,
+      "skillPower": 6
+    },
+    "affix": {
+      "id": "aff_u_grove_pulse",
+      "name": "Grove Pulse",
+      "skillId": "mys_pulse",
+      "kind": "power",
+      "value": 0.25
+    }
+  },
+  "salt_warden": {
+    "id": "u_salt_visor",
+    "name": "Warden's Salt Visor",
+    "baseId": "bone_hat",
+    "biomeId": "salt_wastes",
+    "bossId": "salt_warden",
+    "stats": {
+      "armor": 16,
+      "stamina": 12,
+      "strength": 6,
+      "skillPower": 8
+    },
+    "affix": {
+      "id": "aff_u_salt_bash",
+      "name": "Salt Crack",
+      "skillId": "war_bash",
+      "kind": "cooldown",
+      "value": 0.8
+    }
+  }
+}

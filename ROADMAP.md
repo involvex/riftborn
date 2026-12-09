@@ -95,6 +95,7 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **v0.2.3 release cut** — version sync + tag packages P1–P10 + free-wave assets/audio + PVFX; SHARE draft live
 - **More SBS wall props** — `prop_wall_stone` / `brick` / `corner` / `window` from staged wall pack; hub ruin/cairn/watch + biome weights; no autotile
 - **More PVFX families** — nature / holy / ice_cast sheets; Pulse / Battle Cry / Bolt + Ember shrine bless
+- **Named uniques** — one legendary per biome lord (`uniques.json`); Lord's prize toast on boss kill
 
 ## Now
 
@@ -250,9 +251,8 @@ or an external decision.
 
 ### Content & chase
 
-- **Share PVFX families:** free note in `SHARE.md` (nature/holy/ice cast sheets)
-- **Hero facing walk paint** — non-SE rows still bob from idle; optional painted walk cycles per facing
-- **Named uniques** — 1–2 boss/elite uniques per biome (not full Diablo DB)
+- **Share named uniques:** free note in `SHARE.md` (Lord's prize per biome boss)
+- **Hero facing walk paint** — non-SE rows still bob from idle; needs painted walk sources under `facing/`
 - **Fifth rift biome** — new floor pack + boss signature + craft sink
 - **Bounty board season 2** — weekly-ish rotating objectives (local clock)
 - **Stash / shared bank** — cross-character mats + gear parking (3 slots)

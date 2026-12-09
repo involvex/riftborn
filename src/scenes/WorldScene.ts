@@ -174,6 +174,11 @@ import {
   stampChampionLootName,
 } from '../world/ChampionRoom';
 import {
+  createUniqueDrop,
+  uniqueDefForBoss,
+  uniqueLootToast,
+} from '../systems/BiomeUniques';
+import {
   SPLIT_ENTER_TOAST,
   findSplitPackTile,
   isSplitPack,
@@ -3227,6 +3232,7 @@ export class WorldScene extends Phaser.Scene {
     const batKill = enemy.def.id === 'ash_bat';
     const brambleKill = enemy.def.id === 'ash_bramble';
     const namedElite = scoutKill || batKill || brambleKill || enemy.isChampion;
+    let bossUniqueGranted = false;
     gameState.combat.grantKillRewards(enemy.def.xp, enemy.def.lootTable, {
       elite: enemy.awardsEliteLoot,
       lootTier: tier,
@@ -3237,38 +3243,53 @@ export class WorldScene extends Phaser.Scene {
           : undefined,
       autoBag: false,
       onGear: (g) => {
-        if (enemy.isChampion) {
-          g.name = stampChampionLootName(g.name);
-          this.riftChampionLootName = g.name;
+        let gear = g;
+        let lordUnique = false;
+        if (enemy.isBoss && !bossUniqueGranted) {
+          const udef = uniqueDefForBoss(enemy.def.id);
+          if (udef) {
+            gear = createUniqueDrop(udef, gameState.progression.level);
+            bossUniqueGranted = true;
+            lordUnique = true;
+          }
         }
-        this.spawnGearDrop(enemy.worldX, enemy.worldY, g);
         if (enemy.isChampion) {
+          gear.name = stampChampionLootName(gear.name);
+          this.riftChampionLootName = gear.name;
+        }
+        this.spawnGearDrop(enemy.worldX, enemy.worldY, gear);
+        if (lordUnique) {
           gameEvents.emit('ui:toast', {
-            text: championLootToast(g.name),
+            text: uniqueLootToast(gear.name),
+            color: rarityCss(gear.rarity),
+          });
+        } else if (enemy.isChampion) {
+          gameEvents.emit('ui:toast', {
+            text: championLootToast(gear.name),
           });
         } else if (scoutKill) {
           gameEvents.emit('ui:toast', {
-            text: `Scout fall — ${g.rarity} ${g.name}`,
+            text: `Scout fall — ${gear.rarity} ${gear.name}`,
           });
         } else if (batKill) {
           gameEvents.emit('ui:toast', {
-            text: `Nightwing down — ${g.rarity} ${g.name}`,
+            text: `Nightwing down — ${gear.rarity} ${gear.name}`,
           });
         } else if (brambleKill) {
           gameEvents.emit('ui:toast', {
-            text: `Bramble crushed — ${g.rarity} ${g.name}`,
+            text: `Bramble crushed — ${gear.rarity} ${gear.name}`,
           });
         } else {
           const setLine = setDropToastLine(
-            g,
+            gear,
             gameState.inventory.equipment,
             gameState.inventory.slots,
           );
           gameEvents.emit('ui:toast', {
             text: setLine
               ? `${setLine} · E / click`
-              : `Loot · ${describeGear(g)} · E / click`,
-            color: setLine ? rarityCss(g.rarity) : undefined,
+              : `Loot · ${describeGear(gear)} · E / click`,
+            color: setLine ? rarityCss(gear.rarity) : undefined,
           });
         }
       },
