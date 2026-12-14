@@ -45,10 +45,90 @@
         width: 100% !important;
         height: 100% !important;
       }
+      #boot-loader {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #0a0c10;
+        color: #e8e4d8;
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        padding: 24px;
+        box-sizing: border-box;
+        pointer-events: none;
+      }
+      #boot-loader h1 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: clamp(28px, 6vw, 44px);
+        letter-spacing: 0.14em;
+        margin: 0;
+        font-weight: 400;
+      }
+      .boot-loader-sub {
+        color: #8a9aaa;
+        font-size: 14px;
+        margin: 0;
+      }
+      .boot-loader-track {
+        width: min(320px, 80vw);
+        height: 6px;
+        background: #1c2836;
+        border: 1px solid #31404f;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      #boot-loader-bar {
+        height: 100%;
+        width: 0%;
+        background: #c4a574;
+        transition: width 0.15s ease-out;
+      }
+      #boot-loader-pct {
+        color: #c4a574;
+        font-size: 13px;
+        min-height: 16px;
+        margin: 0;
+      }
+      #boot-loader-tip {
+        color: #5a6a7a;
+        font-size: 13px;
+        margin: 0;
+        max-width: 420px;
+      }
     </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div id="boot-loader">
+        <h1>RIFTBORN</h1>
+        <p class="boot-loader-sub">Loading…</p>
+        <div
+          id="boot-loader-track"
+          class="boot-loader-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-label="Loading game assets"
+        >
+          <div id="boot-loader-bar"></div>
+        </div>
+        <p id="boot-loader-pct"></p>
+        <p id="boot-loader-tip">
+          WASD move · LMB attack · Q SHIFT between Ash and Shadow
+        </p>
+        <noscript>
+          <p class="boot-loader-sub">
+            JavaScript is required to play Riftborn.
+          </p>
+        </noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

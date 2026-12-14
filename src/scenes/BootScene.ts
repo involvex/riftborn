@@ -31,6 +31,7 @@ import {
   preloadMenuBackdrop,
 } from '../ui/MenuBackdrop';
 import { createVolumeSlider } from '../ui/VolumeSlider';
+import { bootLoaderPercent, bootLoaderTip } from '../core/BootLoader';
 
 type BootView = 'title' | 'slots' | 'settings';
 
@@ -44,6 +45,19 @@ export class BootScene extends Phaser.Scene {
   }
 
   preload(): void {
+    // Static #boot-loader in index.html covers the pre-JS download;
+    // keep it honest while Phaser fetches the asset queue.
+    const bar = document.getElementById('boot-loader-bar');
+    const track = document.getElementById('boot-loader-track');
+    const pct = document.getElementById('boot-loader-pct');
+    const tip = document.getElementById('boot-loader-tip');
+    this.load.on('progress', (value: number) => {
+      const percent = bootLoaderPercent(value);
+      if (bar) bar.style.width = `${percent}%`;
+      if (track) track.setAttribute('aria-valuenow', String(percent));
+      if (pct) pct.textContent = `${percent}%`;
+      if (tip) tip.textContent = bootLoaderTip(value);
+    });
     this.load.on('loaderror', (file: Phaser.Loader.File) => {
       console.warn('[assets] missing, will use fallback:', file.key);
     });
@@ -56,6 +70,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   create(): void {
+    document.getElementById('boot-loader')?.remove();
     ensureGameSprites(this);
     applyWorldArtFilters(this);
     audioBus.bind(this);
