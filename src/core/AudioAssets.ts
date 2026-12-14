@@ -1,7 +1,12 @@
 import type Phaser from 'phaser';
-import { MUSIC_KEYS, SFX_KEYS } from './AudioBus';
+import { SFX_KEYS } from './AudioBus';
 
-/** Register SFX + music with the Phaser loader (BootScene preload). */
+/**
+ * Register SFX with the Phaser loader (BootScene preload).
+ * Music WAVs are NOT preloaded — AudioBus queues them lazily per
+ * track (pad fallback plays meanwhile) so boot stays off the
+ * 44 MB critical path.
+ */
 export function preloadAudio(scene: Phaser.Scene): void {
   const sfx: [string, string][] = [
     [SFX_KEYS.uiClick, 'assets/audio/sfx/ui-click.wav'],
@@ -19,8 +24,4 @@ export function preloadAudio(scene: Phaser.Scene): void {
   for (const [key, path] of sfx) {
     scene.load.audio(key, path);
   }
-  scene.load.audio(MUSIC_KEYS.hub, 'assets/audio/music/hub.wav');
-  scene.load.audio(MUSIC_KEYS.combat, 'assets/audio/music/combat.wav');
-  scene.load.audio(MUSIC_KEYS.rift, 'assets/audio/music/rift.wav');
-  scene.load.audio(MUSIC_KEYS.boss, 'assets/audio/music/boss.wav');
 }

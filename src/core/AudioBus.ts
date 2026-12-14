@@ -1,5 +1,9 @@
 import type Phaser from 'phaser';
-import { musicFallbackFreqs, resolveMusicPlayback } from './MusicPlayback';
+import {
+  musicFallbackFreqs,
+  planMusicLoad,
+  resolveMusicPlayback,
+} from './MusicPlayback';
 import { settingsStore } from './SettingsStore';
 
 /** Keys loaded in BootScene (`public/assets/audio/…`). */
@@ -26,6 +30,14 @@ export const MUSIC_KEYS = {
 
 type MusicTrack = keyof typeof MUSIC_KEYS;
 
+/** Lazily loaded per track on first playMusic (not Boot preload). */
+export const MUSIC_PATHS: Record<MusicTrack, string> = {
+  hub: 'assets/audio/music/hub.wav',
+  combat: 'assets/audio/music/combat.wav',
+  rift: 'assets/audio/music/rift.wav',
+  boss: 'assets/audio/music/boss.wav',
+};
+
 type MusicFallbackHandle = {
   setGain: (volume: number) => void;
   stop: () => void;
@@ -42,6 +54,8 @@ class AudioBus {
   private music: Phaser.Sound.BaseSound | null = null;
   private musicTrack: MusicTrack | null = null;
   private musicFallback: MusicFallbackHandle | null = null;
+  /** Music key → scene whose loader it was queued on. */
+  private musicLoads = new Map<string, Phaser.Scene>();
 
   /** Call from BootScene (or any scene with the audio cache). */
   bind(scene: Phaser.Scene): void {
@@ -255,8 +269,53 @@ class AudioBus {
     };
   }
 
+  /**
+   * Queue the track's WAV on the bound scene's loader (once per
+   * scene). The fallback pad covers playback until it lands; a
+   * load failure simply keeps the pad (cache check in promote).
+   */
+  private ensureMusicLoaded(track: MusicTrack): void {
+    const scene = this.scene;
+    if (!scene) return;
+    const key = MUSIC_KEYS[track];
+    const hasCache = !!scene.cache?.audio?.exists(key);
+    if (hasCache) this.musicLoads.delete(key);
+    const plan = planMusicLoad({
+      hasCache,
+      queuedOnBoundScene: this.musicLoads.get(key) === scene,
+    });
+    if (plan === 'none') return;
+    this.musicLoads.set(key, scene);
+    scene.load.audio(key, MUSIC_PATHS[track]);
+    scene.load.once('complete', () => {
+      this.musicLoads.delete(key);
+      this.promoteLoadedMusic();
+    });
+    scene.load.start();
+  }
+
+  /** Swap the fallback pad for the real loop once its WAV lands. */
+  private promoteLoadedMusic(): void {
+    const track = this.musicTrack;
+    const scene = this.scene;
+    if (!track || !scene) return;
+    if (this.music && this.musicTrack === track) return;
+    const key = MUSIC_KEYS[track];
+    if (!scene.cache?.audio?.exists(key)) return;
+    this.stopMusicFallback();
+    const vol = this.musicGain();
+    if (vol <= 0.001) return; // applyMusicVolume recreates on unmute
+    try {
+      this.music = scene.sound.add(key, { loop: true, volume: vol });
+      this.music.play();
+    } catch {
+      this.music = null;
+      this.startMusicFallback(track);
+    }
+  }
   /** Crossfade / swap hub vs combat loops. */
   playMusic(track: MusicTrack): void {
+    this.ensureMusicLoaded(track);
     const scene = this.scene;
     const key = MUSIC_KEYS[track];
     const hasCache = !!scene?.cache?.audio?.exists(key);
@@ -303,6 +362,7 @@ class AudioBus {
       const key = MUSIC_KEYS[track];
       const hasCache = !!scene?.cache?.audio?.exists(key);
       if (!hasCache || !scene) {
+        this.ensureMusicLoaded(track);
         this.startMusicFallback(track);
         return;
       }

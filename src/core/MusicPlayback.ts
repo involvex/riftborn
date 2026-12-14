@@ -12,6 +12,21 @@ export function resolveMusicPlayback(input: {
   return input.hasCache ? 'phaser' : 'fallback';
 }
 
+export type MusicLoadPlan = 'queue' | 'none';
+
+/**
+ * Music WAVs load lazily on first playMusic (not in Boot preload).
+ * Queue only when uncached and not already queued on the bound
+ * scene's loader — a rebind to a new scene must re-queue there.
+ */
+export function planMusicLoad(input: {
+  hasCache: boolean;
+  queuedOnBoundScene: boolean;
+}): MusicLoadPlan {
+  if (input.hasCache || input.queuedOnBoundScene) return 'none';
+  return 'queue';
+}
+
 export type MusicFallbackTrack = 'hub' | 'combat' | 'rift' | 'boss';
 
 /** Soft pad frequencies for the WebAudio music fallback loop. */
