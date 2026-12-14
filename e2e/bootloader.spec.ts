@@ -7,7 +7,7 @@ test.describe('boot loader', () => {
     test.slow();
 
     // Music WAVs are no longer in BootScene preload (Slice 2): hold
-    // hub.wav behind a gate the test controls. Boot must reach ready
+    // hub music (ogg primary) behind a gate the test controls. Boot must reach ready
     // while the gate is still closed, and the lazy request must have
     // been kicked off by playMusic at boot.
     let releaseGate!: () => void;
@@ -16,8 +16,10 @@ test.describe('boot loader', () => {
     });
     let requestSeen = false;
     let released = false;
-    await page.route('**/assets/audio/music/hub.wav', async (route) => {
+    let requestedUrl = '';
+    await page.route('**/assets/audio/music/hub.*', async (route) => {
       requestSeen = true;
+      requestedUrl = route.request().url();
       await gate;
       released = true;
       await route.continue();
@@ -25,11 +27,14 @@ test.describe('boot loader', () => {
 
     await page.goto('/?smoke=1');
 
-    // Ready while hub.wav is still held = music off the critical path.
+    // Ready while hub music is still held = music off the critical path.
     await page.waitForFunction(() => window.__RIFTBORN?.ready === true, null, {
       timeout: 30_000,
     });
     await expect.poll(() => requestSeen).toBe(true);
+    // OGG primary: Chromium decodes Vorbis, so the .ogg URL wins
+    // over the .wav fallback.
+    expect(requestedUrl).toMatch(/hub\.ogg(\?.*)?$/);
     expect(released).toBe(false);
     await expect(page.locator('#boot-loader')).toHaveCount(0);
 

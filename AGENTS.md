@@ -124,12 +124,14 @@ Touch (`/?touch=1` or coarse/small): virtual stick · ATK · E · DASH · SHIFT 
 
 - A1b jam SFX/music live in `public/assets/audio/sfx/` and `…/music/` (WAV, CC0 synth).
 - Regenerate: `bun run scripts/gen-placeholder-sfx.mjs`
-- Load via `preloadAudio` in BootScene; playback through `AudioBus`
+- SFX load via `preloadAudio` in BootScene; playback through `AudioBus`
   (Phaser files first; WebAudio SFX beeps + soft music pads as fallback
   when the cache misses — see `MusicPlayback.ts`).
-- Hub vs combat music swaps in `WorldScene.loadZone`.
-- Optional: swap in ChipTone / sfxr / BeepBox `.ogg` exports later —
-  keep the same Phaser keys in `AudioBus.ts`.
+- Music loads lazily per track on first `playMusic` (never in Boot
+  preload; pad plays meanwhile). OGG primary + WAV fallback per
+  `MUSIC_PATHS` in `AudioBus.ts`; regenerate OGGs with
+  `bun run audio:ogg` after touching WAVs.
+- Hub vs rift/boss music swaps in `WorldScene.loadZone` / boss sync.
 
 ## Jam asset strategy (Game Off / free tools)
 

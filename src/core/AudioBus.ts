@@ -30,12 +30,16 @@ export const MUSIC_KEYS = {
 
 type MusicTrack = keyof typeof MUSIC_KEYS;
 
-/** Lazily loaded per track on first playMusic (not Boot preload). */
-export const MUSIC_PATHS: Record<MusicTrack, string> = {
-  hub: 'assets/audio/music/hub.wav',
-  combat: 'assets/audio/music/combat.wav',
-  rift: 'assets/audio/music/rift.wav',
-  boss: 'assets/audio/music/boss.wav',
+/**
+ * Lazily loaded per track on first playMusic (not Boot preload).
+ * OGG primary (bun run audio:ogg), WAV fallback for engines
+ * without Vorbis decode — Phaser picks the first playable URL.
+ */
+export const MUSIC_PATHS: Record<MusicTrack, string[]> = {
+  hub: ['assets/audio/music/hub.ogg', 'assets/audio/music/hub.wav'],
+  combat: ['assets/audio/music/combat.ogg', 'assets/audio/music/combat.wav'],
+  rift: ['assets/audio/music/rift.ogg', 'assets/audio/music/rift.wav'],
+  boss: ['assets/audio/music/boss.ogg', 'assets/audio/music/boss.wav'],
 };
 
 type MusicFallbackHandle = {
