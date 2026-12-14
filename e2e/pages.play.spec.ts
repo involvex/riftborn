@@ -113,8 +113,10 @@ test.describe('github pages bundle', () => {
           timeout: 60_000,
         },
       );
-      // Let in-flight responses land before accounting.
-      await page.waitForTimeout(600);
+      // Let in-flight response bodies land before accounting
+      // (generous settle: CI disks/networks vary, flake here
+      // would read as a budget failure).
+      await page.waitForTimeout(1500);
     } finally {
       releaseGate();
     }
