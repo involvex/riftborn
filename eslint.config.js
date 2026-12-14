@@ -7,6 +7,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist/**',
+      'dist-play/**',
       'node_modules/**',
       'electron/**',
       'mobile/**',
