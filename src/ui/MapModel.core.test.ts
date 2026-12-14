@@ -11,6 +11,29 @@ const base = {
   portal: null as { x: number; y: number } | null,
 };
 
+describe('portal marker labels', () => {
+  test('hub portal is labelled Obelisk (first-trip landmark)', () => {
+    const markers = buildMapMarkers({
+      ...base,
+      inRift: false,
+      enemies: [],
+      portal: { x: 32.5, y: 18.5 },
+    });
+    const portal = markers.find((m) => m.kind === 'portal');
+    expect(portal?.label).toBe('Obelisk');
+  });
+
+  test('rift portal is labelled Exit, not Obelisk', () => {
+    const markers = buildMapMarkers({
+      ...base,
+      enemies: [],
+      portal: { x: 10.5, y: 12.5 },
+    });
+    const portal = markers.find((m) => m.kind === 'portal');
+    expect(portal?.label).toBe('Exit');
+  });
+});
+
 describe('MapModel champion markers', () => {
   test('living champion gets a champion marker, not a plain elite', () => {
     const markers = buildMapMarkers({

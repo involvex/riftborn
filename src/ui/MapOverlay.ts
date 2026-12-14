@@ -34,6 +34,8 @@ export class MapOverlay {
   private readonly title: Phaser.GameObjects.Text;
   private readonly terrain: Phaser.GameObjects.Graphics;
   private readonly marks: Phaser.GameObjects.Graphics;
+  /** Reused text objects for marker labels (npc/poi/portal/champion). */
+  private readonly labelPool: Phaser.GameObjects.Text[] = [];
   private readonly legend: Phaser.GameObjects.Text;
   private readonly hint: Phaser.GameObjects.Text;
   private mapW = 420;
@@ -57,6 +59,20 @@ export class MapOverlay {
       .setOrigin(0.5);
     this.terrain = scene.add.graphics();
     this.marks = scene.add.graphics();
+    for (let i = 0; i < 24; i++) {
+      const label = scene.add
+        .text(0, 0, '', {
+          fontFamily: 'Segoe UI, sans-serif',
+          fontSize: '12px',
+          color: '#e8e4d8',
+          backgroundColor: 'rgba(5,6,8,0.75)',
+          padding: { x: 3, y: 1 },
+        })
+        .setOrigin(0, 0.5)
+        .setVisible(false);
+      this.labelPool.push(label);
+      this.root.add(label);
+    }
     this.legend = scene.add
       .text(0, 0, '', {
         fontFamily: 'Segoe UI, sans-serif',
@@ -82,6 +98,8 @@ export class MapOverlay {
       this.legend,
       this.hint,
     ]);
+    // Pool was created before bg/legend — lift labels above them.
+    for (const label of this.labelPool) this.root.bringToTop(label);
     this.dismiss = attachOverlayDismiss(scene, this.root, () => this.hide());
     this.root.setVisible(false);
     this.layout();
@@ -104,6 +122,9 @@ export class MapOverlay {
     const chrome = touch ? 110 : 140;
     this.mapW = Math.min(w - (touch ? 28 : 48), h - chrome);
     this.mapH = this.mapW;
+    for (const label of this.labelPool) {
+      label.setFontSize(touch ? 13 : 12);
+    }
     this.legend.setPosition(0, h / 2 - (touch ? 56 : 72));
     this.legend.setFontSize(touch ? 11 : 12);
     this.hint.setPosition(0, h / 2 - (touch ? 22 : 28));
@@ -169,6 +190,7 @@ export class MapOverlay {
     this.terrain.lineStyle(1, 0x4a5568, 0.6);
     this.terrain.strokeRect(ox, oy, this.mapW, this.mapH);
 
+    let labelIdx = 0;
     for (const m of snap.markers) {
       if (m.kind === 'player') continue;
       if (explored && !mapMarkerPiercesFog(m.kind)) {
@@ -186,6 +208,12 @@ export class MapOverlay {
       }
       const px = ox + m.x * tw;
       const py = oy + m.y * th;
+      if (m.label && labelIdx < this.labelPool.length) {
+        const label = this.labelPool[labelIdx++]!;
+        label.setText(m.label);
+        label.setPosition(px + 7, py);
+        label.setVisible(true);
+      }
       if (m.kind === 'champion') {
         const rr = Math.max(5, tw * 0.5);
         this.marks.lineStyle(2, MAP_MARKER_COLOR.champion, 0.85);
@@ -203,6 +231,10 @@ export class MapOverlay {
             : Math.max(2.5, tw * 0.28);
       this.marks.fillStyle(MAP_MARKER_COLOR[m.kind], alpha);
       this.marks.fillCircle(px, py, r);
+    }
+
+    for (let i = labelIdx; i < this.labelPool.length; i++) {
+      this.labelPool[i]!.setVisible(false);
     }
 
     const player = snap.markers.find((m) => m.kind === 'player');
@@ -223,8 +255,9 @@ export class MapOverlay {
 
     this.title.setText(snap.inRift ? 'Rift Map' : 'Hub Map');
     this.legend.setText(
-      LEGEND.map((l) => l.label).join('  ·  ') +
-        (snap.inRift ? '  ·  mobs' : ''),
+      LEGEND.map((l) =>
+        l.kind === 'portal' && !snap.inRift ? 'Obelisk' : l.label,
+      ).join('  ·  ') + (snap.inRift ? '  ·  mobs' : ''),
     );
   }
 }

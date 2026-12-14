@@ -124,6 +124,8 @@ export function buildMapMarkers(input: MapBuildInput): MapMarker[] {
       kind: 'portal',
       x: input.portal.x,
       y: input.portal.y,
+      // Hub portal is the Rift Obelisk (press R); rift portal is the exit.
+      label: input.inRift ? 'Exit' : 'Obelisk',
     });
   }
   markers.push({
