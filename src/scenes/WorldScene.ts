@@ -4556,7 +4556,10 @@ export class WorldScene extends Phaser.Scene {
           { x: this.player.worldX, y: this.player.worldY },
           { x: wx, y: wy },
         );
-        label.setVisible(dist < 5.5);
+        // Hub obelisk label is always on (first-trip landmark,
+        // mirrors the fog-piercing map marker); rift exit keeps
+        // the close-range rule so boss rooms stay uncluttered.
+        label.setVisible(!gameState.inRift || dist < 5.5);
       }
     }
     if (!this.benchMarker) {
