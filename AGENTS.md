@@ -196,8 +196,9 @@ Save version is in `SaveStore` / `CharacterSave` (v5). Mid-rift runs persist via
 
 ## Current work
 
-See [`ROADMAP.md`](ROADMAP.md) — P1–P10 + free-wave + PVFX + SBS walls +
-named biome uniques shipped; **Now** picks from **Later**.
+See [`ROADMAP.md`](ROADMAP.md) — post-v0.2.3 walls/PVFX/uniques + boot
+progress, OGG music, and map labels shipped in **v0.2.4**; **Now** is
+Hero facing walk paint.
 
 ## Learned User Preferences
 

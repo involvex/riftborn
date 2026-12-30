@@ -3,6 +3,34 @@
 Send **one** build + this page. Ask for **one** top complaint — that
 becomes the next evening’s only task.
 
+## Share draft (v0.2.4)
+
+### Audience
+
+Friends who played v0.2.3 and want the lord uniques, extra VFX/walls,
+and the faster boot that landed on `main` afterward.
+
+### Announcement
+
+Riftborn **v0.2.4** is on GitHub Releases — Windows portable EXE and
+Android APK. Same hub → rift loop, plus a named legendary from each
+biome lord, nature / holy / ice cast sheets, SBS wall chunks on ruins
+and rift rooms, a loading bar on slow boots, OGG music (smaller first
+load), and the Rift Obelisk labeled in town and on the map. Grab one
+build, clear a rift, send one top complaint.
+
+Release: https://github.com/involvex/riftborn/releases/tag/v0.2.4
+
+### Free channels (pick one)
+
+- Discord / DM with the release link
+- GitHub release notes / README Releases badge
+
+### Do not
+
+- Paid ads, boosts, or new SaaS accounts
+- Cold-message strangers at scale
+
 ## Share draft (named uniques)
 
 ### Audience
