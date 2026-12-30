@@ -96,14 +96,20 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 - **More SBS wall props** — `prop_wall_stone` / `brick` / `corner` / `window` from staged wall pack; hub ruin/cairn/watch + biome weights; no autotile
 - **More PVFX families** — nature / holy / ice_cast sheets; Pulse / Battle Cry / Bolt + Ember shrine bless
 - **Named uniques** — one legendary per biome lord (`uniques.json`); Lord's prize toast on boss kill
+- **Mobile Expo 58** — Expo WebView shell bumped to SDK 58
+- **Boot loading progress** — splash/load bar instead of a blank screen on slow loads
+- **Lazy music preload** — music tracks load on first `playMusic`, never in Boot preload
+- **OGG music + WAV fallback** — `MUSIC_PATHS` serves OGG first; boot payload 44 MB → 4.4 MB
+- **World map labels** — Rift Obelisk, NPCs, and POIs labeled on mini + full map
+- **Hub obelisk label** — Rift Obelisk world label always visible in town
+- **Pages boot guards** — e2e asserts Pages bundle boot payload + lazy music; settle 1500ms
+- **v0.2.4 release cut** — version sync + tag packages post-v0.2.3 walls/PVFX/uniques + boot/music/map work; SHARE draft live
 
 ## Now
 
-_(empty — pick from Later)_
-
-| #   | Slice                 | Why it matters | Done when |
-| --- | --------------------- | -------------- | --------- |
-| ☐   | _(choose from Later)_ | —              | —         |
+| #   | Slice                      | Why it matters                                      | Done when                                                                                          |
+| --- | -------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| ☐   | **Hero facing walk paint** | Non-SE 8-dir walk still bobs from idle              | Painted walk cycles under `assets-src/sprites/facing/` processed into hero sheets; smoke hub intact |
 
 ## Next — verification & infra
 
@@ -251,8 +257,7 @@ or an external decision.
 
 ### Content & chase
 
-- **Share named uniques:** free note in `SHARE.md` (Lord's prize per biome boss)
-- **Hero facing walk paint** — non-SE rows still bob from idle; needs painted walk sources under `facing/`
+- **Hero facing walk paint** — queued in Now
 - **Fifth rift biome** — new floor pack + boss signature + craft sink
 - **Bounty board season 2** — weekly-ish rotating objectives (local clock)
 - **Stash / shared bank** — cross-character mats + gear parking (3 slots)
