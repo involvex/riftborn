@@ -107,9 +107,9 @@ Solo evenings, one shippable slice at a time. Prefer **feel → content → syst
 
 ## Now
 
-| #   | Slice                      | Why it matters                                      | Done when                                                                                          |
-| --- | -------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| ☐   | **Hero facing walk paint** | Non-SE 8-dir walk still bobs from idle              | Painted walk cycles under `assets-src/sprites/facing/` processed into hero sheets; smoke hub intact |
+| #   | Slice                      | Why it matters                         | Done when                                                                                           |
+| --- | -------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| ☐   | **Hero facing walk paint** | Non-SE 8-dir walk still bobs from idle | Painted walk cycles under `assets-src/sprites/facing/` processed into hero sheets; smoke hub intact |
 
 ## Next — verification & infra
 
